@@ -549,6 +549,66 @@ def test_scoring_silver_reports_agreement_and_leaves_abstentions_out(r2world, tm
     assert "accuracy" not in json.dumps({k: v for k, v in r.items() if k != "measure"})
 
 
+def test_c2_strata_missing_paper_and_error_table(r2world, tmp_path, monkeypatch):
+    """C2 (D-073): dev metrics per sample stratum; an item the extract does not identify is counted (a miss in 'all',
+    left out of 'identified'); the dev paper examples are scored against the paper's frame; the error table has no
+    corpus text; validation / test are never read by these tools."""
+    from hebloc.store.io import file_sha256
+
+    w = r2world
+    m = _extract(w, w["repo"], "all-verbs", "a")
+    folder = _folder(w, "a", m)
+    _resolve_all(w, folder, ("R0",))
+    final = tmp_path / "silverfinal"
+    (final / "dev").mkdir(parents=True)
+    cols = ["sample_id", "item_id", "instance_key", "split", "label_source", "silver_status", "is_target_verb", "locative",
+            "frame", "do", "pps"]
+    f = final / "dev" / "mikra_dev_silver.csv"
+    with open(f, "w", encoding="utf-8-sig", newline="") as fh:
+        wr = csv.DictWriter(fh, fieldnames=cols)
+        wr.writeheader()
+        wr.writerow({"sample_id": "mikra-r1b-x", "item_id": "MI0001", "instance_key": "mikra:d0:1:0|0|0", "split": "dev",
+                     "label_source": "ai", "silver_status": "agreed", "is_target_verb": "Y", "locative": "Y", "frame": "B"})
+        wr.writerow({"sample_id": "mikra-s1-y", "item_id": "MS0001", "instance_key": "mikra:d9:99:0|0|0", "split": "dev",
+                     "label_source": "ai", "silver_status": "agreed", "is_target_verb": "Y", "locative": "Y", "frame": "A"})
+        wr.writerow({"sample_id": "mikra-r1b-x", "item_id": "MI0003", "instance_key": "mikra:d0:12:0|0|0", "split": "dev",
+                     "label_source": "ai", "silver_status": "agreed", "is_target_verb": "Y", "locative": "Y", "frame": "A"})
+    frozen = tmp_path / "FROZEN_SILVER.json"
+    frozen.write_text(json.dumps({"jobs": {"sentence-mikra-dev": {"placed": {f.name: file_sha256(f)}}}}), encoding="utf-8")
+    r = S.score("mikra", "dev", folder, gold_dir=final, frozen_path=frozen)
+    full = r["sets"]["full"]
+    assert full["missing"] == {"n": 3, "n_missing": 1, "n_missing_by_gold": {"A": 1}}
+    st = full["strata"]
+    assert st["mikra-s1-y"]["n_missing"] == 1 and st["mikra-s1-y"]["variants"]["R0"]["A"]["fn"] == 1
+    assert st["mikra-s1-y"]["variants_identified"]["R0"]["n"] == 0
+    assert st["mikra-r1b-x"]["n_missing"] == 0 and st["mikra-r1b-x"]["variants"]["R0"]["n"] == 2
+    # the error table: one row per dev item, per-variant outcome, no forms
+    e = S.write_errors("mikra", folder, tmp_path / "err", git=GIT, gold_dir=final, frozen_path=frozen)
+    assert e["n_items"] == 3 and e["n_identified"] == 2
+    with open(tmp_path / "err" / "errors.csv", encoding="utf-8-sig") as fh:
+        er = {x["item_id"]: x for x in csv.DictReader(fh)}
+    assert er["MS0001"]["identified"] == "False" and er["MS0001"]["R0_outcome"] == "MISSING"
+    assert er["MI0001"]["R0_outcome"] and "form" not in er["MI0001"] and verify(tmp_path / "err") == []
+    # the dev paper examples (only status = dev rows are scored)
+    pp = tmp_path / "paper.csv"
+    with open(pp, "w", encoding="utf-8-sig", newline="") as fh:
+        wr = csv.DictWriter(fh, fieldnames=["instance_key", "entry_id", "frame", "where", "ref", "status", "frozen_split"])
+        wr.writeheader()
+        wr.writerow({"instance_key": "mikra:d0:1:0|0|0", "entry_id": "x", "frame": "B", "status": "dev"})
+        wr.writerow({"instance_key": "", "entry_id": "x", "frame": "A", "status": "not_identified"})
+        wr.writerow({"instance_key": "mikra:d0:12:0|0|0", "entry_id": "x", "frame": "A", "status": "excluded_frozen_test"})
+    p = S.score_paper(folder, paper_path=pp)
+    assert p["n"] == 1 and p["n_missing"] == 0 and p["variants"]["R0"]["n"] == 1
+    ep = S.write_errors("mikra", folder, tmp_path / "errp", git=GIT, paper=True, paper_path=pp)
+    assert ep["n_items"] == 1
+    # validation and test are never read by these tools (the CLI refuses; load_gold refuses validation)
+    from hebloc import cli
+
+    assert cli.main(["loc", "score", "--input", str(folder), "--split", "validation", "--errors", str(tmp_path / "x")]) == 2
+    assert cli.main(["loc", "score", "--input", str(folder), "--split", "test", "--paper"]) == 2
+    assert not (tmp_path / "x").exists()
+
+
 # ============================================================================================ Phase C build (C0, D-065)
 def test_i2_lemma_partner_python_equals_sql(r2world, tmp_path):
     """I-2: a LEMMA-ONLY match on a host that is a form of another template of the same root gets ~<root>.<T>; a form

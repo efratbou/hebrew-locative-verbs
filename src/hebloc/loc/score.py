@@ -218,10 +218,11 @@ def score(corpus: str, split: str, extract_folder: Path, *, variants: tuple[str,
         ident = {"n": len(id_rows), "target_Y": sum(1 for r in id_rows if r["is_target_verb"] == "Y")}
         ident["precision"] = ident["target_Y"] / ident["n"] if ident["n"] else None
         entry = {"identification": ident, "variants": {}, **({"abstained_excluded": len(abst)} if silver else {})}
+        preds: dict[str, dict] = {}
         for v in variants:
             if not (Path(extract_folder) / f"roles-{v}" / "manifest.json").exists():
                 continue
-            pred = _predictions(extract_folder, v, keys)
+            pred = preds[v] = _predictions(extract_folder, v, keys)
             pairs = [(_gold_frame(r), pred.get(r["instance_key"], {}).get("outcome", "MISSING")) for r in rows]
             entry["variants"][v] = frame_metrics(pairs)
             entry.setdefault("_correct", {})[v] = {r["item_id"]: g == pr for r, (g, pr) in zip(rows, pairs) if g in ("A", "B")}
@@ -239,6 +240,9 @@ def score(corpus: str, split: str, extract_folder: Path, *, variants: tuple[str,
                         pp_hit += pp.strip().partition(":")[0] in p["pp_heads"]
                 entry["extraction"] = {"do_recall": do_hit / do_n if do_n else None, "do_n": do_n,
                                        "pp_recall": pp_hit / pp_n if pp_n else None, "pp_n": pp_n}
+        if split == "dev" and preds:                 # C2 (D-073): per stratum, and items the extract does not identify
+            entry["strata"] = strata(rows, preds)
+            entry["missing"] = entry["strata"].pop("_all")
         res["sets"][name] = entry
     if final_test:
         led = _ledger(FINAL_LEDGER)
@@ -247,6 +251,143 @@ def score(corpus: str, split: str, extract_folder: Path, *, variants: tuple[str,
                        "variants": list(res["sets"][res["primary"]]["variants"])}
         atomic_write_json(led, FINAL_LEDGER)
     return res
+
+
+def strata(rows: list[dict], preds: dict[str, dict]) -> dict:
+    """C2 (D-073): frame metrics per ``sample_id`` (the frozen sample and each registered supplement), each on all of
+    its items and on the items the extract identifies. An item whose ``instance_key`` is not in the extract (e.g. a
+    supplement item drawn by a candidate that was not adopted) is counted in ``n_missing``: in the ``all`` metrics it
+    is a miss, in ``identified`` it is left out. ``_all`` = the same counts over every stratum."""
+    any_pred = next(iter(preds.values()))
+    out: dict = {}
+    groups = {"_all": rows}
+    for r in rows:
+        groups.setdefault(r.get("sample_id") or "", []).append(r)
+    for sid, srows in groups.items():
+        ident = [r for r in srows if r["instance_key"] in any_pred]
+        miss = [r for r in srows if r["instance_key"] not in any_pred]
+        out[sid] = {"n": len(srows), "n_missing": len(miss),
+                    "n_missing_by_gold": {g: sum(1 for r in miss if _gold_frame(r) == g) for g in sorted({_gold_frame(r) for r in miss})}}
+        if sid == "_all":
+            continue
+        for name, rr in (("variants", srows), ("variants_identified", ident)):
+            out[sid][name] = {v: frame_metrics([(_gold_frame(r), p.get(r["instance_key"], {}).get("outcome", "MISSING"))
+                                                for r in rr]) for v, p in preds.items()}
+    return out
+
+
+def score_paper(extract_folder: Path, *, variants: tuple[str, ...] = VARIANTS, paper_path: Path | None = None) -> dict:
+    """C2 (D-073): the resolver outcome per variant vs the paper's stated frame on the DEV paper examples (Mikra;
+    ``status = dev`` in ``mikra_paper_examples.csv``, which is read, never rewritten). Agreement with the paper's
+    frame (an independent reference), not accuracy. Examples the extract does not identify are counted."""
+    rows = [r for r in _paper_rows(paper_path) if r["status"] == "dev"]
+    keys = [r["instance_key"] for r in rows]
+    res = {"corpus": "mikra", "set": "paper examples (dev)", "n": len(rows),
+           "measure": "agreement with the paper's stated frame (dev examples) - not validated accuracy", "variants": {}}
+    present = None
+    for v in variants:
+        if not (Path(extract_folder) / f"roles-{v}" / "manifest.json").exists():
+            continue
+        pred = _predictions(extract_folder, v, keys)
+        present = present if present is not None else {k for k in keys if k in pred}
+        res["variants"][v] = frame_metrics([(r["frame"], pred.get(r["instance_key"], {}).get("outcome", "MISSING")) for r in rows])
+    res["n_missing"] = len(rows) - len(present or set()) if present is not None else None
+    return res
+
+
+def _paper_rows(paper_path: Path | None) -> list[dict]:
+    with open(Path(paper_path or PAPER_EXAMPLES), encoding="utf-8-sig", newline="") as fh:
+        return list(csv.DictReader(fh))
+
+
+#: the error table's instance columns (no corpus text: no form, no sentence)
+ERROR_INSTANCE_COLUMNS = ("verb_key", "unit_id", "lemma", "in_lexicon", "match_method", "voice", "has_do", "do_kind", "n_pp",
+                          "has_bare_np", "has_clausal_comp", "lone_min_complement", "function_class", "function_use", "flags",
+                          "piece_tree_valid", "n_pieces")
+
+
+def error_rows(items: list[dict], extract_folder: Path, *, variants: tuple[str, ...] = VARIANTS,
+               noun_types: dict | None = None) -> list[dict]:
+    """C2 (D-073): one row per scored DEV item (``items``: dicts with item_id, instance_key, gold_frame and any label
+    columns to keep) with the extractor fields, the arguments (slot, head lemma, its noun type in the frozen file,
+    preposition family, definiteness, antecedent) and, per variant, outcome / reason / decided_by / the resolver's
+    DO and PP types. Lemmas only, never forms or sentences. Validation and test items are never passed here."""
+    from hebloc.loc.nouns import load_types
+
+    folder = Path(extract_folder)
+    types = noun_types if noun_types is not None else load_types()
+    keys = sorted({r["instance_key"] for r in items if r.get("instance_key")})
+    con = connect()
+    con.register("want", pa.table({"instance_id": keys}, schema=pa.schema([("instance_id", pa.string())])))
+    inst = {r["instance_id"]: r for r in con.sql(f"""SELECT instance_id, {', '.join(ERROR_INSTANCE_COLUMNS)}
+        FROM read_parquet({_lst(_parts(folder, 'instances'))}) SEMI JOIN want USING (instance_id)""").to_arrow_table().to_pylist()}
+    args: dict[str, list[dict]] = {}
+    for a in con.sql(f"""SELECT instance_id, arg_idx, slot, do_kind, head_lemma, head_upos, is_pronoun, head_definite,
+            p_family, ante_lemma FROM read_parquet({_lst(_parts(folder, 'arguments'))}) SEMI JOIN want USING (instance_id)
+            ORDER BY instance_id, arg_idx""").to_arrow_table().to_pylist():
+        args.setdefault(a["instance_id"], []).append(a)
+    roles = {}
+    for v in variants:
+        if (folder / f"roles-{v}" / "manifest.json").exists():
+            roles[v] = {r["instance_id"]: r for r in con.sql(f"""SELECT instance_id, outcome, reason, decided_by, do_type, pp_type
+                FROM read_parquet({_lst(_parts(folder / f'roles-{v}', 'roles'))}) SEMI JOIN want USING (instance_id)""").to_arrow_table().to_pylist()}
+
+    def _arg(a: dict) -> str:
+        t = (types.get(a["head_lemma"] or "") or {}).get("type") or "-"
+        bits = [a["slot"], a["do_kind"] or "", a["head_lemma"] or "", a["head_upos"] or "", t, a["p_family"] or "",
+                "def" if a["head_definite"] else "", "pron" if a["is_pronoun"] else "", f"ante={a['ante_lemma']}" if a["ante_lemma"] else ""]
+        return f"{a['arg_idx']}:" + ":".join(bits).rstrip(":")
+
+    out = []
+    for it in items:
+        k = it.get("instance_key") or ""
+        i = inst.get(k)
+        row = {**it, "identified": i is not None}
+        for c in ERROR_INSTANCE_COLUMNS:
+            x = i.get(c) if i else None
+            row[c] = "; ".join(x) if isinstance(x, list) else x
+        row["arguments"] = " | ".join(_arg(a) for a in args.get(k, []))
+        for v, rv in roles.items():
+            r = rv.get(k) or {}
+            row[f"{v}_outcome"] = r.get("outcome", "MISSING")
+            row[f"{v}_reason"] = r.get("reason")
+            row[f"{v}_decided_by"] = "; ".join(r.get("decided_by") or [])
+            row[f"{v}_do_type"] = r.get("do_type")
+            row[f"{v}_pp_type"] = r.get("pp_type")
+            row[f"{v}_agrees"] = row[f"{v}_outcome"] == it["gold_frame"]
+        out.append(row)
+    return out
+
+
+def write_errors(corpus: str, extract_folder: Path, out: Path, *, git: dict, paper: bool = False,
+                 variants: tuple[str, ...] = VARIANTS, gold_dir: Path | None = None, frozen_path: Path | None = None,
+                 paper_path: Path | None = None) -> dict:
+    """C2 (D-073): the local error table of the DEV silver (``paper=False``) or of the dev paper examples (``paper``),
+    written to ``out/errors.csv`` with a manifest. Only the dev split exists here: validation and test are never read."""
+    if paper:
+        items = [{"corpus": "mikra", "set": "paper", "item_id": f"P{n:03d}", "instance_key": r["instance_key"],
+                  "entry_id": r["entry_id"], "ref": r["ref"], "where": r["where"], "gold_frame": r["frame"]}
+                 for n, r in enumerate((r for r in _paper_rows(paper_path) if r["status"] == "dev"), 1)]
+    else:
+        keep = ("sample_id", "item_id", "instance_key", "stratum", "silver_status", "is_target_verb", "member", "locative",
+                "frame", "do", "pps", "bare_np", "confidence", "evidence_rule", "abstain_reason")
+        items = [{"corpus": corpus, "set": "dev", **{c: r.get(c) for c in keep}, "abstained": SV.is_abstention(r),
+                  "gold_frame": _gold_frame(r)} for r in load_gold(corpus, "dev", gold_dir=gold_dir, frozen_path=frozen_path)]
+    rows = error_rows(items, extract_folder, variants=variants)
+    out = Path(out)
+    out.mkdir(parents=True, exist_ok=True)
+    cols = list(dict.fromkeys(c for r in rows for c in r))
+    with open(out / "errors.csv", "w", encoding="utf-8-sig", newline="") as fh:
+        wr = csv.DictWriter(fh, fieldnames=cols)
+        wr.writeheader()
+        wr.writerows(rows)
+    man = read_json(Path(extract_folder) / "manifest.json")
+    return write_manifest(out, what=f"C2 error table ({'dev paper examples' if paper else 'dev SILVER'}; local, never git)", git=git,
+                          source={"extract": man.get("output_id"), "extract_manifest_sha256": hashlib.sha256(
+                              (Path(extract_folder) / "manifest.json").read_bytes()).hexdigest()},
+                          extra={"corpus": corpus, "set": "paper" if paper else "dev", "n_items": len(rows),
+                                 "n_identified": sum(1 for r in rows if r["identified"]),
+                                 "variants": [v for v in variants if f"{v}_outcome" in cols]})
 
 
 def choose_variant(scores_by_corpus: dict[str, dict]) -> dict:

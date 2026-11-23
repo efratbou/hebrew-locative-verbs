@@ -741,6 +741,18 @@ def _cmd_loc_r2(args: argparse.Namespace) -> int:
                 return 0
             folder = _loc_folder(args)
             corpus = M.read_json(folder / "manifest.json")["corpus"]
+            if (args.paper or args.errors) and (args.final_test or (args.split or "dev") != "dev"):
+                print("REFUSED: --paper and --errors are dev only (validation and test are never read here)")
+                return 2
+            if args.paper and corpus != "mikra":
+                print("REFUSED: the paper examples are Mikra only")
+                return 2
+            if args.errors:
+                m = S.write_errors(corpus, folder, Path(args.errors), git=M.git_state(), paper=args.paper)
+                print(f"error table: {m['n_items']} items ({m['n_identified']} identified) -> {Path(args.errors) / 'errors.csv'}")
+            if args.paper:
+                _json(S.score_paper(folder))
+                return 0
             r = S.score(corpus, args.split or "dev", folder, final_test=args.final_test, label_source=args.label_source)
             _json({k: ({n: {kk: vv for kk, vv in e.items() if not kk.startswith("_")} for n, e in v.items()} if k == "sets" else v)
                    for k, v in r.items()})
@@ -1343,6 +1355,11 @@ def main(argv: list[str] | None = None) -> int:
         q.add_argument("--out", default=None, help="output root (default under data/loc/)")
         q.add_argument("--dev", action="store_true", help="(Ori) allow a dirty tree for a development run (recorded)")
         _loc_r2_options(q)
+        if name == "score":
+            q.add_argument("--paper", action="store_true",
+                           help="C2: score the DEV paper examples (Mikra) instead of the silver")
+            q.add_argument("--errors", default=None,
+                           help="C2: also write the local error table of the dev silver / dev paper examples to this folder")
         q.set_defaults(func=_cmd_loc, loc_group=name, loc_action=name, target=None)
     q = lsub.add_parser("silver", help="D-061: AI-only SILVER annotation (isolated workspaces, two passes, QC, freeze)")
     q.add_argument("loc_action", choices=list(SILVER_ACTIONS))
