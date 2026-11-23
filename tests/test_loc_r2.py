@@ -799,3 +799,160 @@ def test_exposure_covers_supplements_and_screen_readings(r2world, tmp_path, monk
                       draws_dir=tmp_path / "draws")
     hit = {(r["item_id"], r["level"]) for r in rows}
     assert ("MIS1001", "SENTENCE") in hit and not any(r["item_id"] == "MI0001" for r in rows)
+
+
+# ============================================================================================ C1 part 2 (D-071)
+def test_i3_per_key_equals_full_i3_on_named_keys_and_r1_elsewhere(tmp_path):
+    """D-071: I-3 applied to a set of entry ids gives exactly the full I-3 result on those entries and R1's on the
+    others; True / False are unchanged; an existing candidate id is unchanged without i3_keys."""
+    import hashlib
+
+    from hebloc.loc import ident as IDN
+
+    (tmp_path / "lex.yaml").write_text(I3_LEX, encoding="utf-8")
+    lex = L.load(tmp_path / "lex.yaml", tmp_path / "none.yaml")
+    inv = _inv([("צריך", "צריך", 60), ("צריך", "צריכ1", 1), ("צריך", "צריכ2", 1), ("מילא", "מלא", 10), ("מילא", "מילא", 10)])
+    r1, full = L.build_forms(lex, inv), L.build_forms(lex, inv, established_self_foreign=True)
+    only = L.build_forms(lex, inv, established_self_foreign=frozenset({"צרר.S"}))
+    other = L.build_forms(lex, inv, established_self_foreign=frozenset({"מלא.I"}))
+    assert only["forms"]["צרר.S"] == full["forms"]["צרר.S"] != r1["forms"]["צרר.S"]
+    assert other["forms"]["צרר.S"] == r1["forms"]["צרר.S"] and other["ambiguous"] == r1["ambiguous"]
+    every = L.build_forms(lex, inv, established_self_foreign=frozenset(e.id for e in lex.entries))
+    assert every["forms"] == full["forms"] and every["ambiguous"] == full["ambiguous"]
+    assert L.build_forms(lex, inv, established_self_foreign=frozenset())["forms"] == r1["forms"]
+    old = hashlib.sha256(f"{IDN.IDENT_VERSION}|I-3|a|b".encode()).hexdigest()[:10]
+    assert IDN.candidate_id(["I-3"], "a", "b") == f"I-3-{old}"                    # existing ids unchanged
+    p = IDN.candidate_id(["I-1", "I-3", "I-4"], "a", "b", ["צרר.S"])
+    assert p.startswith("I-1+I-3p+I-4-") and p != IDN.candidate_id(["I-1", "I-3", "I-4"], "a", "b", ["מלא.I"])
+
+
+def _cand_folder(path: Path, lex_yaml: str, forms_yaml: str, cands: list[str]) -> Path:
+    path.mkdir(parents=True)
+    (path / "locative_verbs.yaml").write_text(lex_yaml, encoding="utf-8")
+    (path / "locative_verb_forms.yaml").write_text(forms_yaml, encoding="utf-8")
+    (path / "manifest.json").write_text(json.dumps({"candidates": cands}), encoding="utf-8")
+    return path
+
+
+def test_ident_supplement_effects_attribution_dev_only_and_refusals(r2world, tmp_path, monkeypatch):
+    """D-071: each supplement dev item is re-identified by each candidate alone; precision per candidate x corpus;
+    only dev rows; R1 must not identify a supplement item; the drawn-from candidate must identify every item."""
+    from hebloc.loc import ident as IDN
+
+    w = r2world
+    lex1 = LEX_YAML.replace("{lemma: נשלח, voice: passive}]", "{lemma: נשלח, voice: passive}, {lemma: רואה, voice: active}]")
+    f4 = "meta: {lexicon_file_sha256: null}\nforms:\n  מלא.I: [ימלא, ראה]\n"
+    c1 = _cand_folder(tmp_path / "c" / "I-1", lex1, FORMS_YAML, ["I-1"])
+    c4 = _cand_folder(tmp_path / "c" / "I-4", LEX_YAML, f4, ["I-4"])
+    c14 = _cand_folder(tmp_path / "c" / "I-1+I-4", lex1, f4, ["I-1", "I-4"])
+    k4, k5, k7 = "mikra:d0:4:0|0|0", "mikra:d0:5:0|0|0", "mikra:d0:7:0|0|0"
+    sid = "mikra-s1-test"
+    gd = tmp_path / "gold"
+    sd = gd / "mikra" / sid
+    sd.mkdir(parents=True)
+    (sd / "manifest.json").write_text(json.dumps({"new_lexicon_sha256": IDN.load(c14).sha256}), encoding="utf-8")
+
+    def sample(rows):
+        with open(sd / "sample.csv", "w", encoding="utf-8", newline="") as f:
+            wr = csv.DictWriter(f, fieldnames=["item_id", "instance_key", "split", "candidate", "gold_stratum", "verb_key", "weight"])
+            wr.writeheader()
+            wr.writerows(rows)
+
+    base = [{"item_id": "MIS1001", "instance_key": k4, "split": "dev", "candidate": "I-1", "gold_stratum": "A", "verb_key": "שלח.S", "weight": 2},
+            {"item_id": "MIS1002", "instance_key": k5, "split": "dev", "candidate": "I-4", "gold_stratum": "A", "verb_key": "מלא.I", "weight": 1},
+            {"item_id": "MIS1003", "instance_key": k7, "split": "validation", "candidate": "I-4", "gold_stratum": "A", "verb_key": "x", "weight": 1}]
+    sample(base)
+    monkeypatch.setattr(G, "FROZEN_SUPPLEMENTS", {"mikra": {sid: {"items_sha256": "x"}}})
+    labels = {"mikra": [{"sample_id": sid, "instance_key": k4, "is_target_verb": "Y", "silver_status": "agreed", "split": "dev"},
+                        {"sample_id": sid, "instance_key": k5, "is_target_verb": "N", "silver_status": "abstained", "split": "dev"}]}
+    folders = {"I-1": c1, "I-4": c4, "I-1+I-4": c14}
+    m = IDN.supplement_effects(folders, w["repo"], w["lex"], git=GIT, labels=labels, gold_dir=gd, out=tmp_path / "o1")
+    s = m["summary"]["by_candidate"]
+    assert m["n_items"] == 2                                                     # the validation item is never read
+    assert (s["I-1:mikra"]["n"], s["I-1:mikra"]["Y"], s["I-1:mikra"]["passes"]) == (1, 1, True)
+    assert (s["I-4:mikra"]["n"], s["I-4:mikra"]["N"], s["I-4:mikra"]["passes"]) == (1, 1, False)   # abstained still read
+    assert s["I-1+I-4:mikra"]["n"] == 2 and s["I-1+I-4:mikra"]["precision"] == 0.5
+    assert s["I-1+I-4:mikra"]["weighted_precision"] == round(2 / 3, 4)
+    assert m["summary"]["by_stratum"]["I-1:mikra"] == {"n": 1, "Y": 1, "N": 0, "unknown": 0}
+    assert verify(tmp_path / "o1") == []
+    bad = {"mikra": labels["mikra"] + [{"sample_id": sid, "instance_key": k7, "is_target_verb": "Y", "split": "validation"}]}
+    with pytest.raises(IDN.IdentError):                                          # never another split
+        IDN.supplement_effects(folders, w["repo"], w["lex"], git=GIT, labels=bad, gold_dir=gd, out=tmp_path / "o2")
+    with pytest.raises(IDN.IdentError):                                          # the drawn-from candidate is required
+        IDN.supplement_effects({"I-1": c1, "I-4": c4}, w["repo"], w["lex"], git=GIT, labels=labels, gold_dir=gd, out=tmp_path / "o3")
+    sample(base + [{"item_id": "MIS1004", "instance_key": "mikra:d0:1:0|0|0", "split": "dev", "candidate": "I-1",
+                    "gold_stratum": "A", "verb_key": "מלא.I", "weight": 1}])
+    with pytest.raises(IDN.IdentError):                                          # R1 identifies it: not a new token
+        IDN.supplement_effects(folders, w["repo"], w["lex"], git=GIT, labels=labels, gold_dir=gd, out=tmp_path / "o4")
+    p = IDN._precision({"n": 5, "Y": 4, "N": 0, "unknown": 1})
+    assert p["passes"] and p["passes_unknown_Y"] and p["passes_unknown_N"] and not p["bound_flip"]
+    p = IDN._precision({"n": 4, "Y": 3, "N": 0, "unknown": 1})                   # 3/3 known; 3/4 = 0.75 if unknown = N
+    assert p["passes"] and not p["passes_unknown_N"] and p["bound_flip"]
+
+
+def test_ident_screen_tally_hash_checked_ids_equal_and_rule(tmp_path):
+    from hebloc.loc import ident as IDN
+    from hebloc.loc import silver as SV
+
+    items_sha = "c1965bbc54" + "0" * 54
+    d = tmp_path / "draws" / "mikra-screen-x"
+    d.mkdir(parents=True)
+    (d / "manifest.json").write_text(json.dumps({"kind": "screen", "corpus": "mikra", "items_sha256": items_sha,
+                                                 "affected": {"צרר.S": ["צריך"], "גלל.S": ["x"]}}), encoding="utf-8")
+    ids = [{"item_id": f"SC{i}", "instance_key": f"mikra:d0:{i}:0|0|0", "verb_key": "צרר.S|~form", "stratum": "צרר.S"} for i in range(5)]
+    with open(d / "ids.csv", "w", encoding="utf-8", newline="") as f:
+        wr = csv.DictWriter(f, fieldnames=["item_id", "instance_key", "verb_key", "stratum"])
+        wr.writeheader()
+        wr.writerows(ids)
+    jid = SV.job_id("instances", "mikra", purpose="screen", ids_sha256=items_sha)
+    fd = tmp_path / "final" / "other" / jid
+    fd.mkdir(parents=True)
+    sv = fd / f"{jid}_silver.csv"
+    labs = ["Y", "Y", "Y", "N", ""]
+
+    def write_silver(rows):
+        with open(sv, "w", encoding="utf-8", newline="") as f:
+            wr = csv.DictWriter(f, fieldnames=["item_id", "instance_key", "label_source", "is_target_verb", "member", "silver_status"])
+            wr.writeheader()
+            wr.writerows(rows)
+
+    write_silver([{"item_id": r["item_id"], "instance_key": r["instance_key"], "label_source": "ai", "is_target_verb": v,
+                   "member": "", "silver_status": "agreed"} for r, v in zip(ids, labs)])
+    fz = tmp_path / "FROZEN_SILVER.json"
+    with pytest.raises(IDN.IdentError):                                          # hash not recorded (SG2)
+        IDN.screen_tally([d], git=GIT, final_dir=tmp_path / "final", frozen_path=fz.with_name("none.json"), out=tmp_path / "o0")
+    fz.write_text(json.dumps({"jobs": {jid: {"placed": {sv.name: file_sha256(sv)}}}}), encoding="utf-8")
+    m = IDN.screen_tally([d], git=GIT, final_dir=tmp_path / "final", frozen_path=fz, out=tmp_path / "o1")
+    k = m["keys"]["צרר.S:mikra"]
+    assert (k["n"], k["Y"], k["unknown"], k["applies"], k["applies_unknown_Y"], k["bound_flip"]) == (5, 3, 1, True, False, True)
+    assert m["keys"]["גלל.S:mikra"]["n"] == 0 and m["keys"]["גלל.S:mikra"]["applies"] is None
+    assert verify(tmp_path / "o1") == []
+    write_silver([{"item_id": "SC9", "instance_key": "mikra:d0:9:0|0|0", "label_source": "ai", "is_target_verb": "Y",
+                   "member": "", "silver_status": "agreed"}])
+    fz.write_text(json.dumps({"jobs": {jid: {"placed": {sv.name: file_sha256(sv)}}}}), encoding="utf-8")
+    with pytest.raises(IDN.IdentError):                                          # items differ from the draw
+        IDN.screen_tally([d], git=GIT, final_dir=tmp_path / "final", frozen_path=fz, out=tmp_path / "o2")
+
+
+def test_ident_decide_both_corpora_and_voters():
+    from hebloc.loc import ident as IDN
+
+    def prec(y, n_, u=0):
+        return IDN._precision({"n": y + n_ + u, "Y": y, "N": n_, "unknown": u})
+
+    supp = {"by_candidate": {"I-1:mikra": prec(2, 0), "I-1:modern": prec(2, 1),            # 0.67 in Modern: fails
+                             "I-4:mikra": prec(9, 1), "I-4:modern": prec(8, 2)}}
+    def key(e, c, n, y, u=0):
+        return {f"{e}:{c}": {"entry": e, "corpus": c, "n": n, "Y": y, "N": n - y - u, "unknown": u,
+                             "applies": None if not n else y <= 3, "applies_unknown_Y": None if not n else y + u <= 3}}
+    scr = {**key("A.S", "mikra", 15, 1), **key("A.S", "modern", 15, 3),
+           **key("B.S", "mikra", 15, 0), **key("B.S", "modern", 15, 9),
+           **key("C.S", "mikra", 0, 0), **key("C.S", "modern", 15, 2, u=2),
+           **key("D.S", "mikra", 0, 0), **key("D.S", "modern", 0, 0)}
+    d = IDN.decide(supp, scr)
+    assert not d["I-1"]["adopted"] and d["I-4"]["adopted"]
+    assert d["i3_keys"] == ["A.S", "C.S"] and d["I-3"]["keys"]["D.S"]["no_voter"]
+    assert d["adopted"] == ["I-3", "I-4"]
+    assert any("C.S" in f for f in d["flags"])                                   # 2 + 2 unknown = 4 > 3: flagged
+    d2 = IDN.decide({"by_candidate": {"I-1:mikra": prec(2, 0), "I-4:mikra": prec(1, 0), "I-4:modern": prec(1, 0)}}, {})
+    assert not d2["I-1"]["adopted"] and any("I-1: no labelled item" in f for f in d2["flags"])   # no Modern item: cannot pass

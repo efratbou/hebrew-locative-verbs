@@ -583,6 +583,13 @@ def _loc_r2_options(q: argparse.ArgumentParser) -> None:
     q.add_argument("--candidate", default=None, help="ident build: I-1,I-2,I-3,I-4 (any combination; D-059 addendum)")
     q.add_argument("--variant-evidence", default=None, help="ident build I-1: the frozen variant job's paper_variants_evidence.csv (C1)")
     q.add_argument("--ordinal", type=int, default=1, help="gold supplement: the supplement number announced at G3 (s1, s2, ...)")
+    q.add_argument("--candidate-folder", action="append", default=None,
+                   help="ident supplement (C1 part 2, D-071): a candidate folder to re-identify the supplement dev items with "
+                        "(repeat; named by its candidate list)")
+    q.add_argument("--draws", action="append", default=None, help="ident screen (C1 part 2): an I-3 screen draw folder (repeat)")
+    q.add_argument("--i3-keys", default=None,
+                   help="ident build (D-071): apply I-3 only to these entry ids (comma-separated, or a decision.json from "
+                        "loc ident decide)")
 
 
 def _loc_folder(args: argparse.Namespace) -> "Path":
@@ -634,6 +641,41 @@ def _cmd_loc_r2(args: argparse.Namespace) -> int:
                 print(f"{k}: n={v['n']} effects={v['effects']} changed items, R1 wrong={v['changed_r1_wrong']}")
             print(f"-> {ident / 'dev'}  (dev split + dev paper examples only)")
             return 0
+        if group == "ident" and action == "supplement":
+            st = M.require_clean(args.dev)
+            if not args.candidate_folder:
+                print("REFUSED: ident supplement needs --candidate-folder <folder> (repeat: I-1, I-4, I-1+I-4)")
+                return 2
+            folders = {}
+            for f in map(Path, args.candidate_folder):
+                name = "+".join(M.read_json(f / "manifest.json")["candidates"])
+                if name in folders:
+                    print(f"REFUSED: two candidate folders for {name}")
+                    return 2
+                folders[name] = f
+            m = IDN.supplement_effects(folders, Source.make(args.source, args.package), r1_lex, git=st)
+            for k, v in m["summary"]["by_candidate"].items():
+                print(f"{k}: n={v['n']} Y={v['Y']} N={v['N']} unknown={v['unknown']} precision={v['precision']} "
+                      f"passes={v['passes']} (bounds {v['bound_unknown_N']}..{v['bound_unknown_Y']}; Wilson {v['wilson95']}; "
+                      f"weighted {v.get('weighted_precision')})")
+            print(f"-> {IDN.PART2_DIR / 'supplement'}  (supplement dev split only)")
+            return 0
+        if group == "ident" and action == "screen":
+            st = M.require_clean(args.dev)
+            if not args.draws:
+                print("REFUSED: ident screen needs --draws <screen draw folder> (repeat)")
+                return 2
+            m = IDN.screen_tally([Path(d) for d in args.draws], git=st)
+            for k, v in m["keys"].items():
+                print(f"{k}: n={v['n']} Y={v['Y']} N={v['N']} unknown={v['unknown']} applies={v['applies']}")
+            print(f"-> {IDN.PART2_DIR / 'screen'}")
+            return 0
+        if group == "ident" and action == "decide":
+            st = M.require_clean(args.dev)
+            m = IDN.decide_and_write(git=st)
+            print(f"adopted: {m['adopted']}; I-3 keys: {m['i3_keys']}; flags: {m['flags'] or 'none'}")
+            print(f"-> {IDN.PART2_DIR / 'decision'}  (Ori reviews; G4 freezes the file)")
+            return 0
         if group == "ident":
             from hebloc.loc import inventory as INV
 
@@ -643,9 +685,14 @@ def _cmd_loc_r2(args: argparse.Namespace) -> int:
             if missing:
                 print(f"REFUSED: inventories missing for {missing} (run: hebloc loc lexicon inventory)")
                 return 2
+            i3_keys = None
+            if args.i3_keys:
+                kp = Path(args.i3_keys)
+                i3_keys = (M.read_json(kp)["i3_keys"] if kp.suffix == ".json" and kp.exists()
+                           else [k.strip() for k in args.i3_keys.split(",") if k.strip()])
             m = IDN.build(IDN.parse_candidates(args.candidate), r1_lex, inv, git=st,
                           variant_evidence=Path(args.variant_evidence) if args.variant_evidence else None,
-                          inventory_info={"corpora": list(CORPORA), "git_commit": st["git_commit"]})
+                          inventory_info={"corpora": list(CORPORA), "git_commit": st["git_commit"]}, i3_keys=i3_keys)
             print(f"candidate {m['candidate_id']}: {m['n_changes']} entry x host changes {m['changes_by_kind']}; "
                   f"tokens on changed hosts {m['tokens_affected']}")
             print(f"-> {IDN.IDENT_DIR / m['candidate_id']}  (decided at C1 on dev silver; never the config)")
@@ -1233,9 +1280,10 @@ def main(argv: list[str] | None = None) -> int:
                                ("nouns", ["list", "merge"], "frequent-argument-noun list / merge reviewed types (Ori only)"),
                                ("units", ["inventory", "build", "review", "merge", "audit"],
                                 "R2 (D-059): tense-aware inventory, verb-unit map, review sheets, merge / audit (Ori only)"),
-                               ("ident", ["build", "dev"],
+                               ("ident", ["build", "dev", "supplement", "screen", "decide"],
                                 "Phase C (D-065): build an identification candidate folder (I-1 ... I-4); "
-                                "dev (C1, D-067): R1 vs the candidate (--ident) on the dev items + dev paper examples"),
+                                "dev (C1, D-067): R1 vs the candidate (--ident) on the dev items + dev paper examples; "
+                                "supplement / screen / decide (C1 part 2, D-071): the I-1 / I-4 / I-3 rules"),
                                ("draw", ["screen", "review", "template", "audit"],
                                 "Phase C (D-065): id lists for the new SILVER jobs (screen: G3, with Ori's approval)")):
         q = lsub.add_parser(name, help=hlp)

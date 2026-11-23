@@ -251,7 +251,7 @@ def looks_inflected(lem: str, own_space: set[str] = frozenset()) -> bool:
     return lem[:1] in ("ו", "ש") and lem[1:] in own_space
 
 
-def build_forms(lex: Lexicon, inventory, *, generated: str = FORMS_GENERATED_POLICY, established_self_foreign: bool = False,
+def build_forms(lex: Lexicon, inventory, *, generated: str = FORMS_GENERATED_POLICY, established_self_foreign: bool | frozenset[str] = False,
                 lemma_partners: bool = False) -> dict:
     """Fallback forms per entry from the pooled verb inventory (pyarrow table lemma, host, n, corpus); forms-v2.
 
@@ -311,8 +311,18 @@ def build_forms(lex: Lexicon, inventory, *, generated: str = FORMS_GENERATED_POL
         for lem, n in c.items():
             lemma_on_host[(lem, host)] = n
 
-    def self_share(lem: str, host: str) -> float:
-        if established_self_foreign:
+    # I-3 for every entry (True), for none (False), or only for the named entry ids (a set: C1 decides I-3 per key,
+    # D-071); entries are computed independently, so a named entry gets exactly the full I-3 result and the others R1's
+    if isinstance(established_self_foreign, (set, frozenset, list, tuple)):
+        i3_entries = frozenset(established_self_foreign)
+    else:
+        i3_entries = None
+
+    def i3_on(eid: str) -> bool:
+        return (eid in i3_entries) if i3_entries is not None else bool(established_self_foreign)
+
+    def self_share(lem: str, host: str, eid: str) -> float:
+        if i3_on(eid):
             return 0.0                           # I-3: an established self-copy is never neutral
         on = sum(lemma_on_host.get((lem, p + host), 0) for p in ("",) + PROCLITICS)
         return on / lemma_total[lem] if lemma_total[lem] else 0.0
@@ -361,7 +371,7 @@ def build_forms(lex: Lexicon, inventory, *, generated: str = FORMS_GENERATED_POL
             total = sum(c.values())
             foreign, simple_ev = {}, 0
             for lem, n in c.items():
-                if lem in mine or e.root in lexicon_lemma_roots.get(lem, ()) or neutral_lemma(lem, h, established, self_share(lem, h)):
+                if lem in mine or e.root in lexicon_lemma_roots.get(lem, ()) or neutral_lemma(lem, h, established, self_share(lem, h, e.id)):
                     continue
                 if simple_partner and lem in simple_forms:
                     simple_ev += n                       # the same root's Simple verb: a genuine ambiguity, never a drop
@@ -399,7 +409,7 @@ def build_forms(lex: Lexicon, inventory, *, generated: str = FORMS_GENERATED_POL
 
 
 def write_forms(lex: Lexicon, inventory, path: Path = FORMS_PATH, inventory_info: dict | None = None, *,
-                generated: str = FORMS_GENERATED_POLICY, established_self_foreign: bool = False,
+                generated: str = FORMS_GENERATED_POLICY, established_self_foreign: bool | frozenset[str] = False,
                 lemma_partners: bool = False, lexicon_path: Path | None = None, candidates: list[str] | None = None) -> dict:
     """Write a forms file. With the defaults it is the R1 file (byte-identical rule text); the Phase C options
     (``generated="clean_keys"``, ``established_self_foreign``, ``lemma_partners``) are written only into candidate
@@ -440,8 +450,10 @@ def write_forms(lex: Lexicon, inventory, path: Path = FORMS_PATH, inventory_info
     if candidates:     # Phase C candidate folder only (hebloc.loc.ident); the R1 file never has these keys
         if established_self_foreign:
             doc["meta"]["rule_version"] = FORMS_RULE_VERSION_I3
+        esf = (sorted(established_self_foreign) if isinstance(established_self_foreign, (set, frozenset, list, tuple))
+               else established_self_foreign)          # D-071: I-3 only for these entry ids
         doc["meta"]["candidates"] = list(candidates)
-        doc["meta"]["candidate_options"] = {"generated_forms": generated, "established_self_foreign": established_self_foreign,
+        doc["meta"]["candidate_options"] = {"generated_forms": generated, "established_self_foreign": esf,
                                             "lemma_partners": lemma_partners}
         header = ("# Phase C identification CANDIDATE (hebloc.loc.ident; D-059 addendum, D-065). Not the R1 config.\n" + header)
         if lemma_partners:

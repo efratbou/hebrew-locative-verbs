@@ -56,9 +56,15 @@ def parse_candidates(text: str) -> list[str]:
     return cands
 
 
-def candidate_id(cands: list[str], lexicon_sha: str, inventory_sha: str) -> str:
-    h = hashlib.sha256(f"{IDENT_VERSION}|{'+'.join(cands)}|{lexicon_sha}|{inventory_sha}".encode()).hexdigest()[:10]
-    return f"{'+'.join(cands)}-{h}"
+def candidate_id(cands: list[str], lexicon_sha: str, inventory_sha: str, i3_keys: list[str] | None = None) -> str:
+    """``i3_keys`` (D-071): I-3 applied only to these entries; the id then names ``I-3p`` and hashes the sorted key list.
+    Without it the id is exactly as before (every existing candidate keeps its id)."""
+    s = f"{IDENT_VERSION}|{'+'.join(cands)}|{lexicon_sha}|{inventory_sha}"
+    if i3_keys is not None:
+        s += "|i3_keys:" + ",".join(sorted(i3_keys))
+    h = hashlib.sha256(s.encode()).hexdigest()[:10]
+    name = "+".join("I-3p" if (c == "I-3" and i3_keys is not None) else c for c in cands)
+    return f"{name}-{h}"
 
 
 def inventory_fingerprint(inventory) -> str:
@@ -176,11 +182,21 @@ def changes(r1: L.Lexicon, cand: L.Lexicon, inventory) -> list[dict]:
 
 def build(cands: list[str], r1: L.Lexicon, inventory, *, git: dict, out_root: Path = IDENT_DIR,
           lexicon_path: Path = L.LEXICON_PATH, variant_evidence: Path | None = None, inventory_info: dict | None = None,
-          units_path: Path | None = None) -> dict:
+          units_path: Path | None = None, i3_keys: list[str] | None = None) -> dict:
     """Write one candidate folder (any combination of I-1 … I-4) from the CURRENT config lexicon and the pooled
-    inventory. Refused if the folder exists or the draft lexicon is invalid."""
+    inventory. Refused if the folder exists or the draft lexicon is invalid. ``i3_keys`` (D-071, C1 part 2): I-3 is
+    applied only to these entry ids (the keys whose sense screen passed); every other entry keeps R1's forms rule."""
     if "I-1" in cands and variant_evidence is None:
         raise IdentError("I-1 needs --variant-evidence <the frozen variant job's paper_variants_evidence.csv> (stage C1)")
+    if i3_keys is not None:
+        if "I-3" not in cands:
+            raise IdentError("--i3-keys needs I-3 in --candidate")
+        i3_keys = sorted(set(i3_keys))
+        if not i3_keys:
+            raise IdentError("--i3-keys is empty: build the candidate without I-3 instead")
+        unknown = sorted(set(i3_keys) - {e.id for e in r1.entries})
+        if unknown:
+            raise IdentError(f"--i3-keys names entries that are not in the lexicon: {unknown}")
     lex_text = Path(lexicon_path).read_text(encoding="utf-8")
     i1 = None
     if "I-1" in cands:
@@ -190,7 +206,7 @@ def build(cands: list[str], r1: L.Lexicon, inventory, *, git: dict, out_root: Pa
         lex_text, i1 = lexicon_v2_draft(lex_text, _read_csv(Path(variant_evidence)),
                                         links=U.load_raw(units_path).get("links") or {})
     lex_sha = hashlib.sha256(lex_text.encode("utf-8")).hexdigest()
-    cid = candidate_id(cands, lex_sha, inventory_fingerprint(inventory))
+    cid = candidate_id(cands, lex_sha, inventory_fingerprint(inventory), i3_keys)
     out = Path(out_root) / cid
     if (out / "manifest.json").exists():
         raise IdentError(f"{out} already exists (a candidate is built once; it is identical by design)")
@@ -209,9 +225,12 @@ def build(cands: list[str], r1: L.Lexicon, inventory, *, git: dict, out_root: Pa
     opts: dict = {}
     for c in cands:
         opts.update(OPTIONS.get(c, {}))
+    if i3_keys is not None:
+        opts["established_self_foreign"] = list(i3_keys)          # D-071: I-3 per key
+    esf = frozenset(i3_keys) if i3_keys is not None else bool(opts.get("established_self_foreign"))
     L.write_forms(draft, inventory, fpath, inventory_info, lexicon_path=lpath, candidates=cands,
                   generated=opts.get("generated", L.FORMS_GENERATED_POLICY),
-                  established_self_foreign=bool(opts.get("established_self_foreign")),
+                  established_self_foreign=esf,
                   lemma_partners=bool(opts.get("lemma_partners")))
     cand = L.load(lpath, fpath)
     ch = changes(r1, cand, inventory)
@@ -227,6 +246,7 @@ def build(cands: list[str], r1: L.Lexicon, inventory, *, git: dict, out_root: Pa
                                   "units_file_sha256": file_sha256(units_path) if units_path else None,
                                   "inventory": inventory_info or {}},
                           extra={"candidate_id": cid, "candidates": cands, "ident_version": IDENT_VERSION, "options": opts,
+                                 **({"i3_keys": i3_keys} if i3_keys is not None else {}),
                                  "r1_lexicon_sha256": r1.sha256, "candidate_lexicon_sha256": cand.sha256,
                                  "forms_rule": cand.forms_meta.get("rule_version"), "i1": i1,
                                  "changes_by_kind": dict(by_kind), "n_changes": len(ch),
@@ -365,3 +385,258 @@ def dev_effects(folder: Path, source, r1: L.Lexicon, *, git: dict, labels: dict[
                                            "r1_lexicon_sha256": r1.sha256, "source": source.kind,
                                            "labels": "dev SILVER via score.load_gold (frozen_file_ok)"},
                           extra={"summary": summ, "n_items": len(rows)})
+
+
+# ============================================================================================ C1 part 2 (D-071)
+# The pre-registered rules (D-059 addendum) applied to the supplement DEV silver and the I-3 sense screens, with the
+# readings Ori fixed at C1 part 2 (D-071):
+#   1. the lexicon / forms file is shared, so BOTH corpora must pass (I-1 / I-4: >= 0.80 in Mikra AND Modern; I-3: the
+#      rule holds in every corpus with screened instances of the key; a corpus with none does not vote);
+#   2. attribution by re-identification: candidate X's precision is over the supplement dev items that X ALONE
+#      identifies (the same identification function as dev_effects); the stratum labels are reported alongside;
+#   3. precision = the raw share (D-057's threshold); the calibrated-weight estimate and a Wilson interval are reported,
+#      never used for the decision;
+#   4. is_target_verb is read from every final row, whatever its silver_status (identification, as the scorer does);
+#      an empty value is left out and counted, and the decision is also shown under both bounds (unknown = Y / N).
+PRECISION_MIN = 0.80                    # D-059 addendum: "stratum dev precision in the supplement >= 0.80" (D-057)
+PART2_DIR = IDENT_DIR / "C1-part2"
+PART2_CORPORA = ("mikra", "modern")     # the two corpora with a frozen sample, a supplement and a screen
+
+
+def wilson(k: int, n: int, z: float = 1.96) -> list[float] | None:
+    if not n:
+        return None
+    p = k / n
+    d = 1 + z * z / n
+    c = (p + z * z / (2 * n)) / d
+    h = z * ((p * (1 - p) / n + z * z / (4 * n * n)) ** 0.5) / d
+    return [round(max(0.0, c - h), 4), round(min(1.0, c + h), 4)]
+
+
+def _tally(vals: list[str]) -> dict:
+    return {"n": len(vals), "Y": sum(v == "Y" for v in vals), "N": sum(v == "N" for v in vals),
+            "unknown": sum(v not in ("Y", "N") for v in vals)}
+
+
+def _precision(t: dict, weights: list[tuple[str, float]] | None = None) -> dict:
+    """Raw precision over the known labels, its bounds (unknown = N / unknown = Y), the rule at each, Wilson."""
+    y, k, u = t["Y"], t["Y"] + t["N"], t["unknown"]
+    p = y / k if k else None
+    lo = y / (k + u) if (k + u) else None
+    hi = (y + u) / (k + u) if (k + u) else None
+    out = {**t, "precision": None if p is None else round(p, 4), "bound_unknown_N": None if lo is None else round(lo, 4),
+           "bound_unknown_Y": None if hi is None else round(hi, 4), "wilson95": wilson(y, k),
+           "passes": p is not None and p >= PRECISION_MIN,
+           "passes_unknown_N": lo is not None and lo >= PRECISION_MIN,
+           "passes_unknown_Y": hi is not None and hi >= PRECISION_MIN}
+    if weights is not None:
+        wk = sum(w for v, w in weights if v in ("Y", "N"))
+        out["weighted_precision"] = round(sum(w for v, w in weights if v == "Y") / wk, 4) if wk else None
+    out["bound_flip"] = len({out["passes"], out["passes_unknown_N"], out["passes_unknown_Y"]}) > 1
+    return out
+
+
+def supplement_effects(candidates: dict[str, Path], source, r1: L.Lexicon, *, git: dict,
+                       labels: dict[str, list[dict]] | None = None, gold_dir: Path | None = None,
+                       out: Path = PART2_DIR / "supplement") -> dict:
+    """C1 part 2 (D-071): every DEV item of every registered supplement (gold.FROZEN_SUPPLEMENTS), re-identified by
+    R1 (must give no key: a supplement holds new tokens only) and by each named candidate folder (``name -> folder``,
+    the name being the candidate's ``+``-joined list). The candidate the supplement was drawn from (same lexicon
+    sha256 as the supplement manifest's ``new_lexicon_sha256``) must identify every item. Labels: the dev SILVER of
+    the supplement (``score.load_gold``, hash-checked; only the dev split can be read). Writes
+    ``supplement_effects.csv`` + ``summary.json`` + manifest (ids, keys, labels; no corpus text)."""
+    from hebloc.loc import gold as G
+    from hebloc.loc import identify as ID
+    from hebloc.loc import manifest as M
+    from hebloc.loc import score as S
+
+    gdir = Path(gold_dir or G.GOLD_DIR)
+    cands = {name: load(Path(f)) for name, f in sorted(candidates.items())}
+    idx = {name: ID.build_index(lex) for name, lex in cands.items()}
+    i1 = ID.build_index(r1)
+    items, sources, problems = [], {}, []
+    for corpus in sorted(G.FROZEN_SUPPLEMENTS):
+        for sid in sorted(G.FROZEN_SUPPLEMENTS[corpus]):
+            folder = gdir / corpus / sid
+            man = M.read_json(folder / "manifest.json")
+            drawn_from = [n for n, lex in cands.items() if lex.sha256 == man.get("new_lexicon_sha256")]
+            if not drawn_from:
+                problems.append(f"{sid}: none of the named candidates has its new lexicon "
+                                f"{str(man.get('new_lexicon_sha256', ''))[:12]}")
+            sources[sid] = {"corpus": corpus, "sample_csv_sha256": file_sha256(folder / "sample.csv"),
+                            "drawn_from": drawn_from[0] if drawn_from else None}
+            for r in _read_csv(folder / "sample.csv"):
+                if r["split"] != DEV_SPLIT:
+                    continue
+                items.append({"corpus": corpus, "sample_id": sid, "item_id": r["item_id"], "instance_key": r["instance_key"],
+                              "supplement_stratum": r["candidate"], "gold_stratum": r["gold_stratum"],
+                              "supplement_key": r["verb_key"], "weight": float(r["weight"])})
+    if problems:
+        raise IdentError("supplement effects refused:\n  " + "\n  ".join(problems))
+    if labels is None:
+        labels = {c: S.load_gold(c, DEV_SPLIT) for c in sorted({x["corpus"] for x in items})}
+    if any(r.get("split", DEV_SPLIT) != DEV_SPLIT for rows in labels.values() for r in rows):
+        raise IdentError("a label row of another split than dev was given: refused (D-057 / P8)")
+    lab = {(c, r.get("sample_id", ""), r["instance_key"]): r for c, rows in labels.items() for r in rows}
+    toks = _tokens_of(items, source)
+    rows = []
+    for x in items:
+        t = toks.get(x["instance_key"])
+        if t is None:
+            problems.append(f"token not found: {x['instance_key']}")
+            continue
+        if ID.identify(i1, *t):
+            problems.append(f"R1 identifies the supplement item {x['item_id']} (a supplement holds new tokens only)")
+        keys = {n: (ID.identify(ix, *t) or {}).get("verb_key", "") for n, ix in idx.items()}
+        df = sources[x["sample_id"]]["drawn_from"]
+        if not keys[df]:
+            problems.append(f"{x['item_id']}: the candidate it was drawn from ({df}) does not identify it")
+        g = lab.get((x["corpus"], x["sample_id"], x["instance_key"]))
+        rows.append({**{k: x[k] for k in ("corpus", "sample_id", "item_id", "instance_key", "supplement_stratum",
+                                         "gold_stratum", "supplement_key")},
+                     "lemma": t[0], "host": t[1], **{f"key[{n}]": keys[n] for n in sorted(keys)},
+                     "is_target_verb": (g or {}).get("is_target_verb", ""),
+                     "silver_status": (g or {}).get("silver_status", "missing"), "weight": x["weight"]})
+    if problems:
+        raise IdentError("supplement effects refused:\n  " + "\n  ".join(problems[:20]))
+    summ: dict = {"by_candidate": {}, "by_stratum": {}, "missing_labels": sum(r["silver_status"] == "missing" for r in rows)}
+    for corpus in sorted({r["corpus"] for r in rows}):
+        sub = [r for r in rows if r["corpus"] == corpus]
+        for n in sorted(cands):
+            mine = [r for r in sub if r[f"key[{n}]"]]
+            summ["by_candidate"][f"{n}:{corpus}"] = _precision(_tally([r["is_target_verb"] for r in mine]),
+                                                                [(r["is_target_verb"], r["weight"]) for r in mine])
+        for st in sorted({r["supplement_stratum"] for r in sub}):
+            summ["by_stratum"][f"{st}:{corpus}"] = _tally([r["is_target_verb"] for r in sub if r["supplement_stratum"] == st])
+    Path(out).mkdir(parents=True, exist_ok=True)
+    write_csv(pa.Table.from_pylist(rows), Path(out) / "supplement_effects.csv")
+    atomic_write_text(json.dumps(summ, ensure_ascii=False, indent=1), Path(out) / "summary.json")
+    return write_manifest(Path(out), what="C1 part 2: supplement DEV items re-identified per candidate (D-071)", git=git,
+                          source={"candidates": {n: {"folder": Path(f).name,
+                                                     "manifest_sha256": file_sha256(Path(f) / "manifest.json"),
+                                                     "lexicon_sha256": cands[n].sha256} for n, f in sorted(candidates.items())},
+                                  "supplements": sources, "r1_lexicon_sha256": r1.sha256, "source": source.kind,
+                                  "labels": "supplement dev SILVER via score.load_gold (frozen_file_ok)"},
+                          extra={"summary": summ, "n_items": len(rows), "threshold": PRECISION_MIN,
+                                 "readings": "D-071: attribution by re-identification; raw precision decides; "
+                                             "weighted + Wilson reported; unknown left out, both bounds shown"})
+
+
+def screen_tally(draws: list[Path], *, git: dict, final_dir: Path | None = None, frozen_path: Path | None = None,
+                 out: Path = PART2_DIR / "screen") -> dict:
+    """C1 part 2 (D-071): per I-3 screen draw folder, the received SILVER file of its job (``screen-<corpus>-<items
+    hash>``; hash-checked by ``frozen_file_ok`` and must belong to that job), whose items must equal the draw's
+    ``ids.csv`` exactly. Per key (the draw's ``stratum`` = the entry) and corpus: n, Y, N, unknown and the
+    pre-registered rule (the change applies when <= SCREEN_MAX_VERB are the verb), also with unknown = Y. A key the
+    draw lists as affected but with no instance is reported with n = 0 (it has no vote)."""
+    from hebloc.loc import draws as DR
+    from hebloc.loc import silver as SV
+
+    fdir = Path(final_dir or SV.FINAL_DIR)
+    fpath = Path(frozen_path or SV.FROZEN_PATH)
+    rows, sources, problems = [], {}, []
+    for d in sorted(Path(x) for x in draws):
+        ids, man = DR.read_ids(d)
+        if man.get("kind") != "screen":
+            problems.append(f"{d}: not a screen draw")
+            continue
+        corpus = man["corpus"]
+        jid = SV.job_id("instances", corpus, purpose="screen", ids_sha256=man["items_sha256"])
+        f = fdir / "other" / jid / f"{jid}_silver.csv"
+        if not f.exists():
+            problems.append(f"{f}: not received")
+            continue
+        ok, who = SV.frozen_file_ok(f, fpath)
+        if not ok or who != jid:
+            problems.append(f"{f.name}: refused ({who})")
+            continue
+        lab = _read_csv(f)
+        if any(r.get("label_source") != "ai" for r in lab):
+            problems.append(f"{f.name}: every SILVER row must have label_source = ai")
+        if sorted((r["item_id"], r["instance_key"]) for r in lab) != sorted((r["item_id"], r["instance_key"]) for r in ids):
+            problems.append(f"{f.name}: its items differ from the draw's ids.csv ({d.name})")
+            continue
+        by_id = {r["item_id"]: r for r in lab}
+        sources[d.name] = {"corpus": corpus, "job_id": jid, "silver_sha256": file_sha256(f),
+                           "ids_sha256": file_sha256(d / "ids.csv"), "items_sha256": man["items_sha256"],
+                           "affected": sorted(man.get("affected", {}))}
+        for r in ids:
+            g = by_id[r["item_id"]]
+            rows.append({"corpus": corpus, "draw_id": d.name, "item_id": r["item_id"], "instance_key": r["instance_key"],
+                         "entry": r["stratum"], "verb_key": r["verb_key"], "is_target_verb": g.get("is_target_verb", ""),
+                         "member": g.get("member", ""), "silver_status": g.get("silver_status", "")})
+    if problems:
+        raise IdentError("screen tally refused:\n  " + "\n  ".join(problems))
+    keys: dict = {}
+    for name, s in sorted(sources.items()):
+        corpus = s["corpus"]
+        for e in sorted({x["entry"] for x in rows if x["draw_id"] == name} | set(s["affected"])):
+            t = _tally([x["is_target_verb"] for x in rows if x["draw_id"] == name and x["entry"] == e])
+            y, u = t["Y"], t["unknown"]
+            keys[f"{e}:{corpus}"] = {**t, "entry": e, "corpus": corpus,
+                                     "applies": None if not t["n"] else y <= DR.SCREEN_MAX_VERB,
+                                     "applies_unknown_Y": None if not t["n"] else y + u <= DR.SCREEN_MAX_VERB,
+                                     "bound_flip": bool(t["n"]) and (y <= DR.SCREEN_MAX_VERB) != (y + u <= DR.SCREEN_MAX_VERB)}
+    Path(out).mkdir(parents=True, exist_ok=True)
+    write_csv(pa.Table.from_pylist(rows), Path(out) / "screen_items.csv")
+    atomic_write_text(json.dumps(keys, ensure_ascii=False, indent=1), Path(out) / "summary.json")
+    return write_manifest(Path(out), what="C1 part 2: the I-3 sense screens per key (D-071)", git=git,
+                          source={"draws": sources, "frozen_silver_sha256": file_sha256(fpath)},
+                          extra={"keys": keys, "n_items": len(rows), "max_verb": DR.SCREEN_MAX_VERB,
+                                 "rule": f"per key and corpus: the I-3 change applies when <= {DR.SCREEN_MAX_VERB} of the "
+                                         "screened instances are the verb (is_target_verb = Y); fewer than 15: decided on "
+                                         "what exists (D-070)"})
+
+
+def decide(supplement_summary: dict, screen_keys: dict, *, corpora: tuple[str, ...] = PART2_CORPORA) -> dict:
+    """The C1 part 2 decisions (D-071 readings). I-1 / I-4: adopted iff ``passes`` in EVERY corpus (a corpus with no
+    labelled item that the candidate alone identifies cannot pass). I-3: per key, the corpora with screened instances
+    vote; the change applies iff every voter applies it; a key with no voter keeps R1. Bound flips are listed."""
+    out: dict = {"I-1": {}, "I-4": {}, "I-3": {"keys": {}}, "flags": []}
+    for cand in ("I-1", "I-4"):
+        per = {c: supplement_summary["by_candidate"].get(f"{cand}:{c}") for c in corpora}
+        adopted = all(p is not None and p["passes"] for p in per.values())
+        out[cand] = {"per_corpus": per, "adopted": adopted,
+                     "adopted_unknown_N": all(p is not None and p["passes_unknown_N"] for p in per.values()),
+                     "adopted_unknown_Y": all(p is not None and p["passes_unknown_Y"] for p in per.values())}
+        if len({adopted, out[cand]["adopted_unknown_N"], out[cand]["adopted_unknown_Y"]}) > 1:
+            out["flags"].append(f"{cand}: the decision depends on the unknown labels")
+        for c, p in per.items():
+            if p is None or not (p["Y"] + p["N"]):
+                out["flags"].append(f"{cand}: no labelled item that it alone identifies in {c} (cannot pass)")
+    for e in sorted({v["entry"] for v in screen_keys.values()}):
+        votes = {v["corpus"]: v for v in screen_keys.values() if v["entry"] == e and v["n"]}
+        applies = bool(votes) and all(v["applies"] for v in votes.values())
+        applies_u = bool(votes) and all(v["applies_unknown_Y"] for v in votes.values())
+        out["I-3"]["keys"][e] = {"voters": {c: {k: v[k] for k in ("n", "Y", "N", "unknown", "applies")}
+                                            for c, v in sorted(votes.items())},
+                                 "applies": applies, "applies_unknown_Y": applies_u, "no_voter": not votes}
+        if applies != applies_u:
+            out["flags"].append(f"I-3 {e}: the decision depends on the unknown labels")
+    out["I-3"]["applied_keys"] = sorted(e for e, v in out["I-3"]["keys"].items() if v["applies"])
+    out["i3_keys"] = out["I-3"]["applied_keys"]
+    out["adopted"] = [c for c in ("I-1", "I-3", "I-4") if (out["i3_keys"] if c == "I-3" else out[c]["adopted"])]
+    return out
+
+
+def decide_and_write(*, git: dict, part2: Path = PART2_DIR) -> dict:
+    """Read the two summaries written by :func:`supplement_effects` and :func:`screen_tally`, apply :func:`decide`,
+    write ``<part2>/decision/decision.json`` + manifest."""
+    from hebloc.loc import manifest as M
+
+    sp, sc = Path(part2) / "supplement", Path(part2) / "screen"
+    for f in (sp / "manifest.json", sc / "manifest.json"):
+        if not f.exists():
+            raise IdentError(f"{f} not found: run loc ident supplement and loc ident screen first")
+    if M.verify(sp) or M.verify(sc):
+        raise IdentError("the supplement / screen outputs do not verify (loc verify): refused")
+    d = decide(json.loads((sp / "summary.json").read_text(encoding="utf-8")),
+               json.loads((sc / "summary.json").read_text(encoding="utf-8")))
+    out = Path(part2) / "decision"
+    out.mkdir(parents=True, exist_ok=True)
+    atomic_write_text(json.dumps(d, ensure_ascii=False, indent=1), out / "decision.json")
+    return write_manifest(out, what="C1 part 2: the I-1 / I-3 / I-4 decisions by the pre-registered rules (D-059 addendum; "
+                                    "readings D-071)", git=git,
+                          source={"supplement_manifest_sha256": file_sha256(sp / "manifest.json"),
+                                  "screen_manifest_sha256": file_sha256(sc / "manifest.json")},
+                          extra={"adopted": d["adopted"], "i3_keys": d["i3_keys"], "flags": d["flags"]})
