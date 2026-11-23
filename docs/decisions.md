@@ -1817,3 +1817,52 @@ Design: [m6_design.md](m6_design.md).
   byte comparison with `data/loc/ident/I-3p-ee9b370a92/`; R1 config and the pinned protocol files unchanged; `hebloc check`.
 - *Unchanged:* the D-059 rules; S56-v1; R1 (`config/locative_verbs.yaml`, `config/locative_verb_forms.yaml`); the frozen
   samples, supplements, noun lists and every frozen job; the pinned protocol files. Local commits, not pushed (G7).
+
+### D-073 · C2: resolver-r2.0 evaluated on the dev silver + the paper examples and kept unchanged for G5 (2026-11-23) · accepted P1 + P3 + P4, P2 rejected (Ori)
+- *Scope.* Stage C2 (STAGES.md §3), part 1 of 2 (Ori's choice at `start`: "Two parts"). Resolver-r2.0 is run
+  **unchanged** with `--ident frozen` (D-072) on Mikra and Modern and scored on the dev silver (frozen samples + the
+  supplements' dev) and the 50 dev paper examples. Part 2 (a fresh session, Plan Mode) implements only what Ori
+  approves here, before G5. Full figures: `docs/S56_R2.md` §9.
+- *The approved plan (recorded here: plan files are not durable).* Step 1 code: `loc score` per `sample_id` stratum
+  with `missing` counted, `--paper`, `--errors <dir>` (dev / paper only; refuse validation and test); tests; local commit
+  on a clean tree before the official runs (★ Ori approved: `ccb7b21`). Step 2: Mikra and Modern `loc extract --mode
+  all-verbs | lexicon --ident frozen`, `loc resolve --variant R0|R1|R2 --induce-from <all-verbs> --ident frozen`,
+  `loc verify`. Step 3: dev and paper scores + local error tables under `data/loc/c2/`. Step 4: error analysis on
+  structured fields, counterfactuals in the scratchpad only, proposals = this entry; rule zero never relaxed; no
+  config change. Step 5: determinism re-runs. Records + commit (★).
+- *Results (agreement with SILVER labels, not validated accuracy; macro-F1 over A/B, R0 / R1 / R2).* Mikra dev frozen
+  sample (96) 0.180 / 0.180 / 0.161; with the supplement (129) 0.137 / 0.137 / 0.123; paper (50) 0.431 / 0.431 /
+  0.415. Modern dev frozen sample (96) 0.487 / 0.506 / 0.506 (identified items, 70: 0.548 / 0.570 / 0.570); with the
+  supplement (128) 0.406 / 0.423 / 0.423. The supplement dev items are not identified by the frozen identification
+  (Mikra 33 / 34, Modern 32 / 32: drawn by the not-adopted `I-1+I-4` candidate); 25 Modern frozen-sample items are
+  NONPAPER (non-lexicon, §6) by design.
+- *Findings.* Of the gold A/B items (R0), Mikra 81 / Modern 47: agree 8 / 13; not identified 22 / 18; UNDETERMINED with an
+  ANIMATE / UNCLEAR / untyped DO or pair 20 / 11; no object attached by Dicta 13 / 2; object elided 5 / 1; wrong by the
+  DO-only rule 7 / 2 (Mikra: containers typed LOCATION that are the moved object); `several_typed_pps` 4 / 0; other 2 / 0.
+  The limits are identification scope, noun-type coverage (Mikra: ANIMATE; Modern: UNCLEAR) and the Mikra parse, not
+  the rule order. Counterfactuals (scratchpad): removing the DO-only LOCATION → B rule lowers every set (Mikra frozen
+  0.180 → 0.140, Modern identified 0.548 → 0.448, paper 0.431 → 0.396); removing both DO-only rules lowers them more
+  except the paper (0.408). "Several typed PPs of one type count as one PP" (S3) changes 4 Mikra items (2 right,
+  1 wrong, 1 still UNDETERMINED; Mikra frozen 0.180 → 0.210) and nothing in Modern or the paper.
+- *Proposals (Ori decides each).*
+  - **P1 (recommended): keep resolver-r2.0 and `config/locative_resolver.yaml` unchanged** for G5. No dev evidence
+    supports a rule change; the DO-only rules help on every set.
+  - **P2 (not recommended): S3** as resolver-r2.1. It rests on 3 Mikra items, makes one worse, and has no Modern or paper
+    evidence: adopting it would fit the dev.
+  - **P3 (recommended): no noun-type change from the dev errors.** `config/noun_types.yaml` v1 was frozen at O3 before
+    any dev silver was read; typing the lemmas found in the dev errors would tune on dev. The coverage limit (ANIMATE /
+    UNCLEAR heads, Dicta's Mikra objects) is reported with the results.
+  - **P4 (recommended): reporting.** The dev figures are reported per stratum and on identified items, next to the
+    pre-registered figure (the code is in `ccb7b21`). G5's metric and rule are unchanged.
+  - If P1, P3 and P4 are accepted, C2 part 2 is a record only (resolver-r2.0 frozen for G5; no code, no config); the
+    next stage is G5, which waits for the validation silver of both corpora (Efrat's E5 = incoming delivery 4).
+- *Decision (Ori, 2026-11-23, at the end of C2 part 1): P1, P3 and P4 accepted; P2 (S3) rejected.* So C2 part 2 is this
+  record: **resolver-r2.0 with `config/locative_resolver.yaml` as approved at STOP-B is the resolver G5 chooses among
+  (R0 / R1 / R2)**; `config/noun_types.yaml` v1 unchanged; no code. **C2 is complete.** Next: Efrat's E5 delivery
+  (incoming 4, the D-066 check) → R → G5 (`loc score --choose`, once, with `--ident frozen`).
+- *Checks.* 334 tests; `loc verify` OK on the 4 extracts, their 2 induced-score folders, 6 roles folders and 3 error-table folders; determinism: Mikra
+  16 / 16 files identical, Modern 270 / 270 + the induced scores identical; every manifest names the clean `ccb7b21`,
+  `lexicon_sha256` `74940f4a…`, units in force; `VALIDATION_CHOICE.json` and `FINAL_TEST.json` absent; no corpus text
+  opened.
+- *Unchanged:* `config/` (since `775f956`); the pinned protocol files (= `s56-r1.1`); `FROZEN_SILVER.json`; the frozen
+  samples, supplements and every frozen job; the D-059 rules; S56-v1. Nothing drawn; nothing pushed.

@@ -1,9 +1,31 @@
-# Session Handoff: stage 3 — G4 done (D-072: identification frozen next to R1, `--ident frozen`); next C2
+# Session Handoff: stage 3 — C2 done (D-073: resolver-r2.0 kept for G5); WAIT for Efrat's E5 → R → G5
 
 ## ★ CURRENT POSITION (read first; updated by every `end-of-session`)
 
 - **The ordered workflow is [STAGES.md](STAGES.md).** Every session: `start` (STAGES.md §1) → one stage →
   `end-of-session` (STAGES.md §2: CONTINUE / SEND TO PARTNER / WAIT).
+- **C2 DONE (2026-11-23, D-073). Ori accepted P1 + P3 + P4 and rejected P2 at the end of part 1, so part 2 is that
+  record only: resolver-r2.0 + its config go to G5 unchanged.** Next: **WAIT for Efrat's E5** (validation silver of both
+  corpora = incoming delivery 4, D-066 check) → R → **G5** (`loc score --choose`, once, `--ident frozen`; ★).
+  - `start` checks: clean tree; local `main` `775f956` 5 ahead of origin `4e9e29f` (by design); 333 tests; whoami Ori;
+    no new delivery. Ori's choice: C2 in two parts (part 1 = evaluate unchanged + proposals; part 2 = what Ori approves).
+  - **Code** (local commit `ccb7b21`, Ori approved; not pushed): `loc score` per `sample_id` stratum with `missing`
+    counted; `--paper` (50 dev paper examples); `--errors <dir>` (local error table, no corpus text). Dev / paper only.
+    1 test; 334 passed.
+  - **Runs** (clean `ccb7b21`, `--ident frozen`, units in force): `mikra-all-verbs-675e49f9dc`,
+    `mikra-lexicon-050bcb214f`, `modern-all-verbs-66a5e7f8a7`, `modern-lexicon-809d3c3aef`, roles R0 / R1 / R2 in each
+    lexicon folder; scores + error tables in `data/loc/c2/`. `loc verify` OK on all.
+  - **Results** (agreement with SILVER; macro-F1 R0 / R1 / R2): Mikra dev frozen 0.180 / 0.180 / 0.161; paper
+    0.431 / 0.431 / 0.415; Modern dev frozen 0.487 / 0.506 / 0.506. The supplement dev items are not identified by the
+    frozen identification (Mikra 33 / 34, Modern 32 / 32); Modern's 25 NONPAPER items are outside the lexicon by design.
+  - **Error causes:** identification scope, noun-type coverage (Mikra ANIMATE, Modern UNCLEAR), Dicta not attaching
+    Mikra objects; DO-only containers in Mikra (7). Counterfactuals: removing the DO-only rules lowers every set.
+  - **Determinism:** Mikra 16 / 16 and Modern 270 / 270 files identical (+ the induced scores).
+  - **Proposals (D-073):** P1 keep resolver-r2.0 + config (recommended); P2 S3 "same-type PPs count as one" (not
+    recommended: 3 Mikra items); P3 no noun-type change from dev (recommended); P4 report per stratum (recommended).
+    If P1 + P3 + P4: part 2 is a record only, then G5 waits for the validation silver (Efrat's E5 = delivery 4).
+  - Unchanged: `config/`, pinned protocol files (= `s56-r1.1`), `FROZEN_SILVER.json`; ledgers absent; nothing drawn
+    or pushed. No validation / test label read; no corpus text opened.
 - **G4 DONE (2026-11-23, D-072). Next: C2** (fresh session, Plan Mode, ★ plan approval): resolver development on the
   dev silver + the paper examples, every run with `--ident frozen`.
   - `start` checks: clean tree; local `main` 2 ahead of origin (`7215748`, `9c0e8eb`, unpushed by design); 331 tests;

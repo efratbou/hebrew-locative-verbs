@@ -40,7 +40,11 @@ decide`, `build --i3-keys` in local commit `7215748`, NOT pushed.
 **2026-11-23: G4 DONE** (D-072): the identification is frozen NEXT TO R1 in `config/ident/I-3p-ee9b370a92/` (`lexicon-v2`
 = R1's lexicon bytes, `forms-v3` = I-3 on 6 keys; `lexicon_sha256` `74940f4a…`; R1's config files and `826929…`
 unchanged); use **`--ident frozen`**. Local commits `51e7a5c` + `8567f0a`, NOT pushed (G7).
-**Next: C2** (Plan Mode): resolver development on the dev silver + the paper examples, with `--ident frozen`.
+**2026-11-23: C2 DONE** (D-073): resolver-r2.0 run unchanged with `--ident frozen` on Mikra + Modern and scored on the
+dev silver + the paper examples (`docs/S56_R2.md` §9); code `loc score` strata / `--paper` / `--errors` in local commit
+`ccb7b21`, NOT pushed. Ori accepted P1 + P3 + P4 (keep resolver-r2.0 and its config for G5; no noun-type change from
+dev; report per stratum) and rejected P2.
+**Next: WAIT for Efrat's E5** (validation silver = incoming delivery 4, D-066 check) → R → **G5** (`--choose`, once).
 - **THE ORDERED WORKFLOW IS `docs/STAGES.md`** (both people, through §5 and §6 completion): every session starts with
   `start` (STAGES.md §1: sync, checks, the next eligible stage) and ends with `end-of-session` (STAGES.md §2: update
   the docs, then exactly one of CONTINUE / SEND TO PARTNER / WAIT). One stage per session. Plan files are not durable:
