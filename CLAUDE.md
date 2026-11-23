@@ -37,7 +37,10 @@ transfer `data/outbox/ori-g3/` → Efrat (M3); tag `s56-r1.3`.
 **2026-11-23: C1 part 2 DONE** (D-071): I-1 and I-4 NOT adopted (pass in Mikra, fail in Modern: 0.700 / 0.692 < 0.80;
 both corpora must pass); I-3 applies to 6 keys → candidate `I-3p-ee9b370a92`. Code `loc ident supplement | screen |
 decide`, `build --i3-keys` in local commit `7215748`, NOT pushed.
-**Next: ★ G4** (Plan Mode): freeze `forms-v3` from `I-3p-ee9b370a92` and `lexicon-v2` = R1's lexicon (file level) → C2.
+**2026-11-23: G4 DONE** (D-072): the identification is frozen NEXT TO R1 in `config/ident/I-3p-ee9b370a92/` (`lexicon-v2`
+= R1's lexicon bytes, `forms-v3` = I-3 on 6 keys; `lexicon_sha256` `74940f4a…`; R1's config files and `826929…`
+unchanged); use **`--ident frozen`**. Local commits `51e7a5c` + `8567f0a`, NOT pushed (G7).
+**Next: C2** (Plan Mode): resolver development on the dev silver + the paper examples, with `--ident frozen`.
 - **THE ORDERED WORKFLOW IS `docs/STAGES.md`** (both people, through §5 and §6 completion): every session starts with
   `start` (STAGES.md §1: sync, checks, the next eligible stage) and ends with `end-of-session` (STAGES.md §2: update
   the docs, then exactly one of CONTINUE / SEND TO PARTNER / WAIT). One stage per session. Plan files are not durable:

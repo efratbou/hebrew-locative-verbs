@@ -67,8 +67,16 @@ only orders the approved work, names who hands what to whom, and says when the n
     - **I-3 applies to 6 keys** (כפר.S, צרר.S, רוה.C, נזל.C, גלל.S, ידה.I; ידה.I on one Modern instance) and not to 7.
     - Decided candidate **`I-3p-ee9b370a92`** (10 entry × host changes; dev: only MO0252 dropped, silver N).
     - Code: local commit `7215748` (`loc ident supplement | screen | decide`, `build --i3-keys`; 331 tests), not pushed.
-  - Next: **★ G4** (Ori, file level): freeze `forms-v3` from `I-3p-ee9b370a92` and `lexicon-v2` = R1's lexicon (D-071
-    proposal). Then C2.
+  - **G4 done (2026-11-23, D-072):** the identification is frozen **next to R1**, in `config/ident/I-3p-ee9b370a92/`
+    (byte copies of the decided candidate + a new manifest; registry `ident.FROZEN_IDENTIFICATION`). `lexicon-v2` =
+    R1's lexicon bytes; `forms-v3` = R1 + I-3 on the 6 keys (10 changes). The frozen `lexicon_sha256` is `74940f4a…`;
+    R1's config files and its `826929…` are unchanged (the frozen samples, supplements, noun lists and Efrat's checks
+    depend on them).
+    - Use: **`--ident frozen`** (verified on every use) on every R2 run from C2 on; defaults unchanged (decided at G7).
+    - Local commits `51e7a5c` (code: `loc ident freeze`, `--ident frozen`, `lexicon check --ident`; R1 steps refuse
+      `--ident`; `config/ident/** -text`; 2 tests) and `8567f0a` (the folder + D-072); not pushed (G7).
+  - Next: **C2** (Plan Mode, ★ plan approval): resolver development on the dev silver + the paper examples, with
+    `--ident frozen`.
   - Efrat's E5 validation delivery will be incoming delivery **4**: the D-066 receipt check (`accepted_stop = "D-066"`
     on `sentence-modern-validation` only) applies to it.
 - §6: Efrat has done EF, E3 and **E4** (delivery 2 received). Her next stage is **E5** (validation silver); after P2's
@@ -167,7 +175,7 @@ Claude Code does these steps in order and shows each result.
 | **G2** | O3, C0, dev silver of **both** corpora + the anchor received (R) and QC-passed | — | — | — | ★ APPROVAL → C1 | **approved 2026-11-22 (Ori)**; prerequisites verified (SG2 hashes of the 3 received files, frozen configs, pinned files, tests, `hebloc check`); no label read |
 | **C1** | G2 | Identification candidates I-0 … I-5 on dev silver + the paper examples, by the **pre-registered rules** (D-059 addendum) | Each rule applied exactly as written | A decision record per candidate | ★ G3 if a supplement or sense screen is needed, else ★ G4 | **dev part DONE 2026-11-23 (D-067)**: I-2 not adopted (9 / 28 = 32.1%); I-1 / I-4 need the supplement and I-3 the screen → G3; their decisions are completed after ES → R. Local commits `78d4a7e`, `f946d2a` (not pushed). **Part 2 DONE 2026-11-23 (D-071)**: I-1, I-4 not adopted (Modern 0.700 / 0.692 < 0.80; Mikra passes); I-3 on 6 keys → candidate `I-3p-ee9b370a92`; local commit `7215748` (not pushed) |
 | **G3** | C1 needs a supplement / screen | Ori approves each draw (decision id): the supplement first (`loc gold supplement --ident <I-1+I-4 candidate> --ordinal <n> --approval …`, then registered in `gold.FROZEN_SUPPLEMENTS`), then the I-3 screen (`loc draw screen --ident <I-3 candidate> --approval …`). Push the code + tag **`s56-r1.3`** (pinned protocol files byte-identical to `s56-r1.1`; `s56-r1.2` is the D-062 fix) + an announcement in §6 with the ids, counts and `items_sha256` | `git diff --quiet s56-r1.1 s56-r1.3 -- annotation/S56_SILVER_PROTOCOL.md annotation/S56_GUIDELINE.md annotation/silver/prompts/ annotation/silver/worked_examples.csv annotation/silver/anchor_ids.csv` (D-065; replaces the D-064 `annotation/` pathspec, which also refused additions) | **SEND TO PARTNER** (§8 M3) | DEP: Efrat's ES delivery → R → C1 | **done 2026-11-23** (D-068 … D-070): supplements `mikra-s1-e134ad4c7e`, `modern-s1-62013e6a05` (registered, `8a40026`); screens `mikra-screen-a9094f8c5a`, `modern-screen-220e9ec385`; transfer `data/outbox/ori-g3/` |
-| **G4** | C1 complete | Freeze `lexicon-v2` / `forms-v3` (P5 decided here, file level) | Tests; `loc lexicon check`; `loc verify` | Commit (★) | ★ APPROVAL → C2 | |
+| **G4** | C1 complete | Freeze `lexicon-v2` / `forms-v3` (P5 decided here, file level) | Tests; `loc lexicon check`; `loc verify` | Commit (★) | ★ APPROVAL → C2 | **done 2026-11-23 (D-072)**: frozen next to R1 in `config/ident/I-3p-ee9b370a92/` (`lexicon_sha256` `74940f4a…`; R1 `826929…` unchanged); use `--ident frozen`; local commits `51e7a5c`, `8567f0a` (not pushed) |
 | **C2** | G4 | Resolver development on dev silver + the paper examples | Determinism | Commit | DEP: validation silver (E5) received → G5 | |
 | **G5** | C2, validation silver of both corpora received | `loc score --choose` (once; ledger) | Ledger `annotation/gold/VALIDATION_CHOICE.json` written | Commit (★) | DEP: test silver (E6) received → G6 | |
 | **G6** | G5, test silver of both corpora received | `loc score --final-test` once per corpus; the BHSA identification sensitivity run; the paper replication; determinism; repo = package; then the Mikra class / identity audit ids (`loc draw audit --input <Mikra extract> --variant <chosen>`, D-065) | Ledgers; all checks | Results in `docs/S56_R2.md` (★); the audit draw folder → **SEND TO PARTNER** (§8 M9) | ★ APPROVAL → G7 | |

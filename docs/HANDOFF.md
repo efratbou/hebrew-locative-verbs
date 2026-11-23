@@ -1,11 +1,33 @@
-# Session Handoff: stage 3 — C1 part 2 done (D-071: I-1, I-4 not adopted; I-3 on 6 keys); next ★ G4
+# Session Handoff: stage 3 — G4 done (D-072: identification frozen next to R1, `--ident frozen`); next C2
 
 ## ★ CURRENT POSITION (read first; updated by every `end-of-session`)
 
 - **The ordered workflow is [STAGES.md](STAGES.md).** Every session: `start` (STAGES.md §1) → one stage →
   `end-of-session` (STAGES.md §2: CONTINUE / SEND TO PARTNER / WAIT).
-- **C1 part 2 DONE (2026-11-23, D-071). Next: ★ G4** (fresh session, Plan Mode): Ori freezes `forms-v3` from
-  `I-3p-ee9b370a92` and `lexicon-v2` = R1's lexicon (file level), then C2.
+- **G4 DONE (2026-11-23, D-072). Next: C2** (fresh session, Plan Mode, ★ plan approval): resolver development on the
+  dev silver + the paper examples, every run with `--ident frozen`.
+  - `start` checks: clean tree; local `main` 2 ahead of origin (`7215748`, `9c0e8eb`, unpushed by design); 331 tests;
+    whoami Ori; no new delivery.
+  - **Why next to R1, not over it:** `lexicon_sha256` hashes both config files, and R1's `826929…` keys the frozen
+    samples (redraw refused on another id), the supplement ids, the noun-list ids, `loc ident dev`'s R1 self-check,
+    Efrat's T1/T2 `items_match` and a test. So R1's `config/locative_verbs.yaml` + `config/locative_verb_forms.yaml`
+    stay byte-identical, and the frozen identification is a separate folder.
+  - **Frozen:** `config/ident/I-3p-ee9b370a92/` = byte copies of the candidate's `locative_verbs.yaml` (= R1's bytes:
+    `lexicon-v2`), `locative_verb_forms.yaml` (`forms-v3`: I-3 on כפר.S, צרר.S, רוה.C, נזל.C, גלל.S, ידה.I; 10 changes)
+    and `changes.csv`, plus a new `manifest.json` (no local path; the candidate manifest's sha256 `3b4d02fd…` recorded;
+    clean commit `51e7a5c`). `lexicon_sha256` `74940f4a…` (= the candidate's). `.gitattributes`: `config/ident/** -text`.
+  - **Code** (local commit `51e7a5c`): registry `ident.FROZEN_IDENTIFICATION`; `loc ident freeze --ident <candidate>
+    --approval D-072` (once; refused unless exactly the registered candidate with R1's lexicon bytes); `--ident frozen`
+    (every hash re-checked on use); `loc lexicon check --ident`; R1 steps (`gold sample`, `nouns list`, `lexicon forms`,
+    …) now refuse `--ident` instead of ignoring it; `loc ident dev` refuses the frozen copy. 2 tests; 332 passed.
+  - **Folder + D-072:** local commit `8567f0a`. Neither commit is pushed (push at G7).
+  - **Checks:** `loc lexicon check` OK (R1 `826929…`) and `--ident frozen` OK (`74940f4a…`); `loc verify` OK; byte
+    comparison with `data/loc/ident/I-3p-ee9b370a92/` identical; R1 config and pinned protocol files unchanged;
+    `hebloc check` OK. No silver label read; nothing drawn.
+  - **Open for G7:** the R2 defaults stay R1; G7 decides whether they switch to the frozen identification or Efrat's
+    E8 commands name `--ident frozen` (EFRAT §9.3).
+  - Pending (unchanged): Efrat's E5 delivery = incoming 4 (the D-066 check); ES part 2 after her E6.
+- **C1 part 2 DONE (2026-11-23, D-071).**
   - `start` checks: clean tree, HEAD = origin/main = `4e9e29f`; 327 tests passed; whoami Ori; no new delivery.
   - **Ori's readings (AskUserQuestion):** both corpora must pass (the lexicon / forms file is shared); attribution by
     re-identifying each supplement dev item with the I-1-only and I-4-only candidates. Raw share decides; weighted and
