@@ -34,8 +34,10 @@ I-1/I-4 need the supplement and I-3 the sense screen. Two C0 fixes in local comm
 transfer `data/outbox/ori-g3/` → Efrat (M3); tag `s56-r1.3`.
 **2026-11-23: R DONE (delivery 3 = ES part 1):** the supplement dev silver (Modern 36, Mikra 34) and the screens
 (Modern 181, Mikra 59) were received, their hashes recorded in `FROZEN_SILVER.json`; no labels read.
-**Next: C1 part 2** (Plan Mode, ★ plan approval): complete the I-1 / I-3 / I-4 decisions by the pre-registered rules
-(no code applies them yet) → ★ G4.
+**2026-11-23: C1 part 2 DONE** (D-071): I-1 and I-4 NOT adopted (pass in Mikra, fail in Modern: 0.700 / 0.692 < 0.80;
+both corpora must pass); I-3 applies to 6 keys → candidate `I-3p-ee9b370a92`. Code `loc ident supplement | screen |
+decide`, `build --i3-keys` in local commit `7215748`, NOT pushed.
+**Next: ★ G4** (Plan Mode): freeze `forms-v3` from `I-3p-ee9b370a92` and `lexicon-v2` = R1's lexicon (file level) → C2.
 - **THE ORDERED WORKFLOW IS `docs/STAGES.md`** (both people, through §5 and §6 completion): every session starts with
   `start` (STAGES.md §1: sync, checks, the next eligible stage) and ends with `end-of-session` (STAGES.md §2: update
   the docs, then exactly one of CONTINUE / SEND TO PARTNER / WAIT). One stage per session. Plan files are not durable:

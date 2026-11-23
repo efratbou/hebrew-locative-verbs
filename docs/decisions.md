@@ -1717,3 +1717,61 @@ Design: [m6_design.md](m6_design.md).
   This matches `annotation/silver/r2/PROTOCOL_R2.md`: the screen is drawn by Ori. The STAGES.md ES row is corrected.
 - *Unchanged:* the D-059 rules; S56-v1; `config/`; the pinned protocol files (= `s56-r1.1`); the frozen samples and
   every frozen job. No dev / validation / test silver was read: the draws read none.
+
+### D-071 · C1 part 2: I-1 and I-4 not adopted; I-3 applies to 6 keys; the readings of the two rules (2026-11-23) · accepted (Ori: C1 part 2 plan + two readings + the build)
+- *Scope.* Stage C1 part 2 (STAGES.md §3), after delivery 3 (ES part 1). The pre-registered rules (D-059 addendum) were
+  applied to the supplement **dev** silver (`mikra-s1-e134ad4c7e` 34, `modern-s1-62013e6a05` 36) and to the two I-3
+  screens (`screen-mikra-c1965bbc54` 59, `screen-modern-367a8ebb9f` 181), each file hash-checked against
+  `FROZEN_SILVER.json`. No validation or test label was read (the supplements' validation / test parts have not been
+  annotated yet).
+- *Readings (Ori, AskUserQuestion in the plan session; the rules themselves are unchanged).*
+  1. **Corpora.** The lexicon / forms file is shared by all corpora, so **both corpora must pass**: I-1 / I-4 are
+     adopted only if ≥ 0.80 in Mikra AND Modern. A key's I-3 change applies only if ≤ 3 are the verb in every corpus
+     that has screened instances of it; a corpus with none does not vote.
+  2. **Attribution by re-identification.** Each supplement dev item is identified again with the I-1-only candidate
+     (`I-1-e08d8a56f7`) and the I-4-only candidate (`I-4-be620958c0`), with the same function as `loc ident dev`.
+     Candidate X's precision is over the dev items X alone identifies. The supplement's stratum labels (I-1 / I-4 /
+     I-1+I-4, from the combined candidate's match method) are reported alongside.
+  - From earlier precedents (stated in the plan): the **raw share** decides (D-057's 0.80); the calibrated-`weight`
+    estimate and a Wilson 95% interval are reported only. `is_target_verb` is read from every final row whatever its
+    `silver_status` (identification, as the scorer does, D-066); an empty value is left out and counted, with both
+    bounds shown (D-067). There were **no empty values**, so no bound changes any decision.
+- *Code (local commit `7215748`, Ori approved; not pushed).* `loc ident supplement | screen | decide`
+  (`hebloc.loc.ident.supplement_effects`, `screen_tally`, `decide`); `lexicon.build_forms` accepts a set of entry ids for
+  I-3 (`True` / `False` unchanged); `loc ident build --i3-keys` (the id then names `I-3p`; every existing id is
+  unchanged). 4 tests; 331 passed.
+- *I-1 and I-4 (rule: precision ≥ 0.80 in both corpora).*
+
+  | Candidate | Mikra | Modern | Decision |
+  |---|---|---|---|
+  | I-1 | 6 / 7 = 0.857 (Wilson 0.49–0.97; weighted 0.83) | 7 / 10 = 0.700 (0.40–0.89; 0.72) | **not adopted** |
+  | I-4 | 24 / 29 = 0.828 (0.65–0.92; 0.85) | 18 / 26 = 0.692 (0.50–0.84; 0.78) | **not adopted** |
+  | I-1+I-4 (descriptive) | 28 / 34 = 0.824 | 25 / 36 = 0.694 | — |
+
+  R1's lexicon and its generated-forms policy stay. `lexicon-v2` = R1's lexicon unchanged (the P5 evidence is not
+  applied).
+- *I-3 (rule: per key, the change applies when ≤ 3 of the screened instances are the verb).*
+  - **Applies (6 keys):** כפר.S (Mikra 0 / 15, Modern 0 / 15), צרר.S (1 / 9, 0 / 15), רוה.C (0 / 3, 0 / 15), נזל.C (0 / 2,
+    0 / 15), גלל.S (Modern 0 / 15), ידה.I (Modern **0 / 1**).
+  - **Does not apply (7 keys):** לקח.S and נשא.S (15 / 15 in both), זרה.I, זרה.S, זרק.S, צפן.S (Modern 15 / 15), צפה.I
+    (Modern 7 / 15).
+  - Decided candidate **`I-3p-ee9b370a92`** (R1 + I-3 on the 6 keys, built from the clean `7215748`): 10 entry × host
+    changes (8 removed, 2 zone changes), exactly the full I-3 rows of those keys. The largest: צריך leaves צרר.S (Modern
+    39,138 tokens); מורה leaves רוה.C (1,609); אוזל leaves נזל.C (303). On the dev items (`loc ident dev`) it changes one
+    item: MO0252 (צריך) is dropped, and its silver says it is not the verb.
+- *Stated limitations (reported with G4).*
+  - ידה.I is decided on one Modern instance (D-070: "decided on what exists"); its change touches one Modern token.
+  - The I-1 evidence is small (7 / 10 items), as D-068 foresaw.
+  - I-4 passes in Mikra, the corpus it was meant for (blank-lemma verbs), and is dropped only through Modern under
+    reading 1. Using it for Mikra alone would need a corpus-specific lexicon: a methodology change, not made.
+  - A supplement measures new tokens only; I-1's removals were not measured (moot: I-1 is not adopted).
+  - The supplement's validation / test items (Mikra 86, Modern 84) stay in the frozen design; Efrat annotates them in ES
+    part 2, as announced, for the later scoring of the frozen sample + supplement.
+  - `I-3-506d93726d` was built under `ident-c0`; a rebuild under `ident-c1` gets another id with an identical
+    `changes.csv` (checked in scratch).
+- *Checks.* 331 tests; R1 forms regenerated = the config's content; rebuilt `I-1+I-4-fc200448c2` (same id) and I-3
+  (identical `changes.csv`); I-3 per key on all 13 keys = full I-3; `loc verify` OK on `C1-part2/{supplement,screen,
+  decision}`, `I-3p-ee9b370a92` and its `dev/`; `config/` and the pinned protocol files unchanged.
+- *Proposal for G4 (Ori decides, file level):* freeze `forms-v3` from `I-3p-ee9b370a92` and `lexicon-v2` = R1's lexicon.
+- *Unchanged:* the D-059 rules; S56-v1; `config/`; the frozen samples, supplements and every frozen job; the pinned protocol
+  files; the stage order (C1 → G4 → C2).

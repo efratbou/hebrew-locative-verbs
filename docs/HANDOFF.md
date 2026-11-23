@@ -1,11 +1,31 @@
-# Session Handoff: stage 3 — R done (delivery 3 = ES part 1 received); next C1 part 2 (Plan Mode) → ★ G4
+# Session Handoff: stage 3 — C1 part 2 done (D-071: I-1, I-4 not adopted; I-3 on 6 keys); next ★ G4
 
 ## ★ CURRENT POSITION (read first; updated by every `end-of-session`)
 
 - **The ordered workflow is [STAGES.md](STAGES.md).** Every session: `start` (STAGES.md §1) → one stage →
   `end-of-session` (STAGES.md §2: CONTINUE / SEND TO PARTNER / WAIT).
-- **R DONE (2026-11-23): delivery 3 = Efrat's ES part 1. Next: C1 part 2** (fresh session, Plan Mode, ★ plan
-  approval) → ★ G4.
+- **C1 part 2 DONE (2026-11-23, D-071). Next: ★ G4** (fresh session, Plan Mode): Ori freezes `forms-v3` from
+  `I-3p-ee9b370a92` and `lexicon-v2` = R1's lexicon (file level), then C2.
+  - `start` checks: clean tree, HEAD = origin/main = `4e9e29f`; 327 tests passed; whoami Ori; no new delivery.
+  - **Ori's readings (AskUserQuestion):** both corpora must pass (the lexicon / forms file is shared); attribution by
+    re-identifying each supplement dev item with the I-1-only and I-4-only candidates. Raw share decides; weighted and
+    Wilson reported; no `is_target_verb` was empty.
+  - **Code** (local commit `7215748`, Ori approved; not pushed): `loc ident supplement | screen | decide`,
+    `loc ident build --i3-keys` (I-3 per key; `lexicon.build_forms` takes a set of entry ids). 4 tests; 331 passed.
+    Scratch checks: R1 forms content regenerates identically; rebuilt candidates give identical `changes.csv`; I-3 on
+    all 13 keys = full I-3.
+  - **Results** (`data/loc/ident/C1-part2/`; `loc verify` OK):
+    - I-1: Mikra 6 / 7 = 0.857, Modern 7 / 10 = 0.700 → **not adopted**.
+    - I-4: Mikra 24 / 29 = 0.828, Modern 18 / 26 = 0.692 → **not adopted** (it passes in Mikra, its target corpus).
+    - I-3 applies to כפר.S, צרר.S, רוה.C, נזל.C, גלל.S, ידה.I (ידה.I on 1 Modern instance); not to לקח.S, נשא.S, זרה.I,
+      זרה.S, זרק.S, צפן.S, צפה.I (7 / 15).
+  - **Decided candidate `I-3p-ee9b370a92`** (built from the clean `7215748`): 10 entry × host changes = the full I-3 rows
+    of the 6 keys (צריך leaves צרר.S: 39,138 Modern tokens). Dev effects: only MO0252 dropped (silver N).
+  - Read: the supplement dev silver and the screens only (hash-checked). No validation or test label. `config/`,
+    the pinned protocol files and every frozen job unchanged.
+  - Pending (unchanged): ES part 2 (supplement validation / test) after Efrat's E6; her E5 delivery = incoming 4
+    (the D-066 check).
+- **R DONE (2026-11-23): delivery 3 = Efrat's ES part 1.**
   - Checks: tree clean, HEAD = origin/main = `2e8d660`; whoami Ori.
   - The download `data/efrat-s6-2/efrat-s6/` (kept unchanged) was copied byte-identically (525 / 525 files) to
     `data/incoming/efrat-s6/3/`. The `DELIVERY.json` sha256 is `002ae182…2572`, as Ori expected. 256 / 256 file hashes
