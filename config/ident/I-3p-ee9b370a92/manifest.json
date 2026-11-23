@@ -1,0 +1,65 @@
+{
+  "methodology": "S56-v1",
+  "what": "the frozen identification for R2 (D-072, G4): lexicon-v2 + forms-v3, next to R1 (the config files stay R1)",
+  "created_utc": "2026-11-23T16:05:01+00:00",
+  "git_commit": "51e7a5c4af732a5416bc8a99700b73d1ec762839",
+  "git_tag": null,
+  "git_describe": "s56-r1.3-4-g51e7a5c",
+  "dirty": false,
+  "dev_override": false,
+  "source": {
+    "candidate_id": "I-3p-ee9b370a92",
+    "candidate_manifest_sha256": "3b4d02fde67bb47f2287c0d6d041e2ee26fac20adf8e98ad16c5a6445bf3e0bf",
+    "candidate_git_commit": "72157486a54c7a385bf21442bb850f76e1da50db",
+    "candidate_ident_version": "ident-c1",
+    "candidate_created_utc": "2026-11-23T15:20:14+00:00"
+  },
+  "decision": "D-072",
+  "approval": "D-072",
+  "stage": "G4",
+  "lexicon_version": "lexicon-v2",
+  "forms_rule": "forms-v3",
+  "i3_keys": [
+    "גלל.S",
+    "ידה.I",
+    "כפר.S",
+    "נזל.C",
+    "צרר.S",
+    "רוה.C"
+  ],
+  "lexicon_sha256": "74940f4a88a9ac089b317d46689a0dc294f93ab335a91b846b2b520ea3a30074",
+  "r1_lexicon_sha256": "826929982d216049a488ab9fcd5c091b7b4d4673f228a85e9ed7cbdb5e792c59",
+  "changes_by_kind": {
+    "removed": 8,
+    "zone_changed": 2
+  },
+  "n_changes": 10,
+  "tokens_affected": {
+    "mikra": 33,
+    "hazal": 2292,
+    "medieval": 1269,
+    "haskala": 1003,
+    "modern": 41736
+  },
+  "versions": {
+    "python": "3.12.10",
+    "pyarrow": "25.0.1",
+    "duckdb": "2.0.0",
+    "pyyaml": "6.0.3",
+    "pandas": "3.0.2"
+  },
+  "files": {
+    "changes.csv": {
+      "sha256": "7d35217f49869fc217799643ae08ae19802052763f19579e5b70dbf399471ab9",
+      "bytes": 1096
+    },
+    "locative_verb_forms.yaml": {
+      "sha256": "cde20d2eda0bc8d17cf19f86eec80ffa8e8d0faf84031d5702e08e396cbb2716",
+      "bytes": 207755
+    },
+    "locative_verbs.yaml": {
+      "sha256": "2c703641262622d3ad2442da6abda9ba895cccd239a1551d0f572b522416f89a",
+      "bytes": 100819
+    }
+  }
+}

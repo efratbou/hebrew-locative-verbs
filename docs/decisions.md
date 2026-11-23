@@ -1775,3 +1775,45 @@ Design: [m6_design.md](m6_design.md).
 - *Proposal for G4 (Ori decides, file level):* freeze `forms-v3` from `I-3p-ee9b370a92` and `lexicon-v2` = R1's lexicon.
 - *Unchanged:* the D-059 rules; S56-v1; `config/`; the frozen samples, supplements and every frozen job; the pinned protocol
   files; the stage order (C1 → G4 → C2).
+
+### D-072 · G4: the identification frozen next to R1 (`lexicon-v2` + `forms-v3`, `--ident frozen`) (2026-11-23) · accepted (Ori: the G4 plan)
+- *Scope.* Stage G4 (STAGES.md §3), after C1 part 2 (D-071). Its proposal is taken as written: `forms-v3` from the decided
+  candidate `I-3p-ee9b370a92`, and `lexicon-v2` = R1's lexicon unchanged (the P5 variant evidence is not applied: I-1 not
+  adopted). No silver label was read; nothing was drawn.
+- *Where it is frozen: NEXT TO R1, not over it.* `lexicon_sha256` hashes both config files, and R1's value (`826929…`)
+  keys the frozen samples (`gold.draw` refuses another id), the supplement ids, the noun-list ids, the R1 self-check of
+  `loc ident dev`, Efrat's T1 / T2 `items_match` checks and the test `test_r1_lexicon_unchanged_since_the_frozen_draw`.
+  S56_R1 also says a later lexicon change never redraws a sample, and D-065 that R1 stays the default. Overwriting
+  `config/locative_verb_forms.yaml` would break all of these (and `loc lexicon forms` has no forms-v3 path: a rerun would
+  silently write forms-v2 back). So:
+  - `config/locative_verbs.yaml` and `config/locative_verb_forms.yaml` stay **R1, byte-identical**.
+  - The frozen identification is the folder **`config/ident/I-3p-ee9b370a92/`**: `locative_verbs.yaml`,
+    `locative_verb_forms.yaml`, `changes.csv` = **byte copies** of the candidate (so its `lexicon_sha256` stays the
+    candidate's `74940f4a…`, the value the supplement records match), plus a new `manifest.json` written by the freeze
+    (the candidate's own manifest holds a local absolute path and is not copied; its sha256 `3b4d02fd…` is recorded).
+  - Registry `hebloc.loc.ident.FROZEN_IDENTIFICATION` (decision, candidate id, file sha256s, both lexicon hashes, the six
+    keys), the same pattern as `gold.FROZEN_SUPPLEMENTS`. `loc ident freeze --ident <candidate> --approval D-072` makes
+    the copy once (refused unless the source is exactly the registered candidate and its lexicon is R1's bytes);
+    **`--ident frozen`** resolves to the folder after checking every hash (refused on any difference).
+  - `.gitattributes`: `config/ident/** -text` (the lexicon copy is CRLF and hashed byte for byte, like
+    `config/locative_verbs.yaml`).
+- *What `lexicon-v2` / `forms-v3` are.* `lexicon-v2` = R1's lexicon bytes (sha `2c703641…`); its `meta.lexicon_version`
+  still reads `r1`, deliberately: the bytes are hashed, and the name `lexicon-v2` is the registry's. `forms-v3` = R1's
+  forms rule plus I-3 (`established_self_foreign`) on כפר.S, צרר.S, רוה.C, נזל.C, גלל.S, ידה.I: 10 entry × host changes
+  (8 hosts removed: גולה, יידי, יכפר, אוזל, צור, צריך, מורה, תורה; 2 partner changes: אצרה, ארו). The forms file keeps the
+  candidate's header line ("CANDIDATE … Not the R1 config"), which is true, because the bytes are the decision.
+- *Use.* From C2 on, every R2 run that identifies verbs (`loc extract | resolve | classify | stats`) names
+  `--ident frozen`. The defaults are unchanged (plain `loc extract` = R1). Whether the R2 default switches, or Efrat's
+  E8 commands name `--ident frozen`, is written at G7 with EFRAT_SECTION_6 §9.3. `loc lexicon check --ident frozen`
+  checks the frozen lexicon; every R1 step (`gold sample`, `nouns list`, `lexicon forms`, …) refuses `--ident` instead of
+  ignoring it. `loc ident dev` refuses the frozen copy (it writes into the candidate folder).
+- *Limitations carried from D-071 (reported with the R2 results).* ידה.I is decided on one Modern instance (it touches
+  one Modern token); the I-1 evidence is small (7 / 10 items); I-4 passes in Mikra, its target corpus, and is dropped only
+  through Modern under reading 1 (a corpus-specific lexicon would be a methodology change, not made); a supplement
+  measures new tokens only.
+- *Checks.* Tests (2 new: the freeze on a synthetic candidate with its refusals; the real folder = registry, lexicon
+  bytes = R1, R1 hash unchanged, forms-v3, R1 → frozen differences = the 10 rows of `changes.csv` on the six keys);
+  `loc lexicon check` (R1, `826929…`) and `--ident frozen` (`74940f4a…`); `loc verify config/ident/I-3p-ee9b370a92`;
+  byte comparison with `data/loc/ident/I-3p-ee9b370a92/`; R1 config and the pinned protocol files unchanged; `hebloc check`.
+- *Unchanged:* the D-059 rules; S56-v1; R1 (`config/locative_verbs.yaml`, `config/locative_verb_forms.yaml`); the frozen
+  samples, supplements, noun lists and every frozen job; the pinned protocol files. Local commits, not pushed (G7).

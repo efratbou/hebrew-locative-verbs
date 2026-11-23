@@ -1,0 +1,11 @@
+﻿"entry","host","change","r1","candidate","lemma_partners","n_mikra","n_hazal","n_medieval","n_haskala","n_modern","n_total"
+"גלל.S","גולה","removed","ambiguous:~form","absent","",0,152,42,21,51,266
+"ידה.I","יידי","removed","ambiguous:~form ~ידה.S","absent","",0,0,0,0,1,1
+"כפר.S","יכפר","removed","ambiguous:~form ~כיפר ~כפרה ~מכפר","absent","",17,257,98,38,41,451
+"נזל.C","אוזל","removed","ambiguous:~form","absent","",2,5,0,3,303,313
+"צרר.S","אצרה","zone_changed","ambiguous:~form","ambiguous:~form ~אוצר ~אצרה","",3,1,1,4,388,397
+"צרר.S","צור","removed","ambiguous:~form","absent","",5,79,13,26,49,172
+"צרר.S","צריך","removed","ambiguous:~form","absent","",2,1270,584,386,39138,41380
+"רוה.C","ארו","zone_changed","ambiguous:~form ~באר ~ביאר ~רוה.S","ambiguous:~form ~בארו ~ביאר ~רוה.S","",1,12,11,14,0,38
+"רוה.C","מורה","removed","ambiguous:~form","absent","",2,504,495,487,1609,3097
+"רוה.C","תורה","removed","ambiguous:~form ~אפשר ~הורה","absent","",1,12,25,24,156,218
