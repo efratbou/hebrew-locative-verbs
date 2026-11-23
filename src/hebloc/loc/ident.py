@@ -3,9 +3,12 @@
 A candidate is a FOLDER ``data/loc/ident/<candidate id>/`` holding its own ``locative_verbs.yaml`` and
 ``locative_verb_forms.yaml`` (the same file names as the config, so ``Lexicon.sha256`` is comparable), ``changes.csv``
 (what differs from R1, per entry x host, with token counts; lemmas and forms only, no corpus text) and
-``manifest.json`` (the rules, inputs and hashes). It never touches ``config/``: R1 stays the default everywhere, and a
-candidate is used only by naming its folder (``--ident <folder>`` on ``loc extract | resolve | classify | stats |
-gold supplement``).
+``manifest.json`` (the rules, inputs and hashes). It never touches the R1 config files: R1 stays the default
+everywhere, and a candidate is used only by naming its folder (``--ident <folder>`` on ``loc extract | resolve |
+classify | stats | gold supplement``).
+
+G4 (D-072) freezes the decided candidate NEXT TO R1, in ``config/ident/<candidate id>/`` (``freeze``; registry
+``FROZEN_IDENTIFICATION``), byte-identical to the candidate; it is used as ``--ident frozen`` (verified by ``frozen``).
 
 The candidates (the rules are fixed; they are DECIDED on dev silver at C1, never here):
 - I-1 ``lexicon-v2`` draft: the P5 variant evidence (frozen job ``variant``) applied where both passes agree;
@@ -31,8 +34,8 @@ import yaml
 
 from hebloc.loc import lexicon as L
 from hebloc.loc.manifest import write_csv, write_manifest
-from hebloc.paths import DATA_DIR
-from hebloc.store.io import atomic_write_text, file_sha256
+from hebloc.paths import CONFIG_DIR, DATA_DIR
+from hebloc.store.io import atomic_write_text, file_sha256, read_json
 
 IDENT_VERSION = "ident-c1"      # c1 (D-067): the I-1 draft maps the variant job's chosen base to its lexicon id
 IDENT_DIR = DATA_DIR / "loc" / "ident"
@@ -267,6 +270,107 @@ def lexicon_paths(folder: Path | None) -> tuple[Path, Path]:
     if folder is None:
         return L.LEXICON_PATH, L.FORMS_PATH
     return Path(folder) / LEXICON_NAME, Path(folder) / FORMS_NAME
+
+
+# ============================================================================================ G4: the frozen identification
+FROZEN_ROOT = CONFIG_DIR / "ident"
+FROZEN_NAME = "frozen"          # --ident frozen
+#: G4 (D-072): the identification frozen for R2. It sits NEXT TO R1 (config/locative_verbs.yaml +
+#: config/locative_verb_forms.yaml stay byte-identical: their lexicon_sha256 keys the frozen samples, the supplements and
+#: the noun lists). The files are byte copies of the candidate decided at C1 part 2 (D-071), so ``lexicon_sha256`` is
+#: the candidate's. ``lexicon-v2`` = R1's lexicon bytes (its ``meta.lexicon_version`` stays ``r1``: the bytes are
+#: hashed); ``forms-v3`` = I-3 on the six keys whose sense screen passed.
+FROZEN_IDENTIFICATION = {
+    "decision": "D-072",
+    "candidate_id": "I-3p-ee9b370a92",
+    "candidate_manifest_sha256": "3b4d02fde67bb47f2287c0d6d041e2ee26fac20adf8e98ad16c5a6445bf3e0bf",
+    "lexicon_version": "lexicon-v2",
+    "forms_rule": "forms-v3",
+    "i3_keys": ["גלל.S", "ידה.I", "כפר.S", "נזל.C", "צרר.S", "רוה.C"],
+    "files": {LEXICON_NAME: "2c703641262622d3ad2442da6abda9ba895cccd239a1551d0f572b522416f89a",
+              FORMS_NAME: "cde20d2eda0bc8d17cf19f86eec80ffa8e8d0faf84031d5702e08e396cbb2716",
+              "changes.csv": "7d35217f49869fc217799643ae08ae19802052763f19579e5b70dbf399471ab9"},
+    "lexicon_sha256": "74940f4a88a9ac089b317d46689a0dc294f93ab335a91b846b2b520ea3a30074",
+    "r1_lexicon_sha256": "826929982d216049a488ab9fcd5c091b7b4d4673f228a85e9ed7cbdb5e792c59",
+}
+
+
+def frozen_folder(reg: dict = FROZEN_IDENTIFICATION, root: Path = FROZEN_ROOT) -> Path:
+    return Path(root) / reg["candidate_id"]
+
+
+def frozen(reg: dict = FROZEN_IDENTIFICATION, root: Path = FROZEN_ROOT) -> Path:
+    """The frozen identification folder, after checking every file against the registry (refused on any mismatch)."""
+    folder = frozen_folder(reg, root)
+    if not (folder / "manifest.json").exists():
+        raise IdentError(f"{folder} does not exist: the identification is not frozen yet (G4: loc ident freeze)")
+    bad = [n for n, sha in reg["files"].items() if not (folder / n).exists() or file_sha256(folder / n) != sha]
+    if bad:
+        raise IdentError(f"the frozen identification {folder} differs from the registry ({reg['decision']}): {bad}")
+    lex = L.load(folder / LEXICON_NAME, folder / FORMS_NAME)
+    if lex.sha256 != reg["lexicon_sha256"]:
+        raise IdentError(f"the frozen identification's lexicon_sha256 is {lex.sha256}, not {reg['lexicon_sha256']}")
+    return folder
+
+
+def resolve_folder(ident: str | None) -> Path | None:
+    """``--ident``: None (R1, the config), ``frozen`` (the G4 identification, verified) or a candidate folder."""
+    if not ident:
+        return None
+    return frozen() if ident == FROZEN_NAME else Path(ident)
+
+
+def freeze(src: Path, *, approval: str, git: dict, reg: dict = FROZEN_IDENTIFICATION, root: Path = FROZEN_ROOT,
+           r1_lexicon_path: Path = L.LEXICON_PATH) -> dict:
+    """G4 (D-072): copy the decided candidate's files, byte for byte, to ``config/ident/<candidate id>/`` and write a
+    new manifest (the candidate's own manifest holds local absolute paths; only its sha256 is recorded). Refused
+    unless the approval names the registry's decision, the source is exactly the registered candidate (its manifest
+    and every file hash), its lexicon is R1's lexicon byte for byte (lexicon-v2 = R1), and nothing is frozen yet."""
+    src = Path(src)
+    if approval != reg["decision"]:
+        raise IdentError(f"--approval must be Ori's decision {reg['decision']} (got {approval!r})")
+    mp = src / "manifest.json"
+    if not mp.exists():
+        raise IdentError(f"{src} is not a candidate folder")
+    if file_sha256(mp) != reg["candidate_manifest_sha256"]:
+        raise IdentError(f"{mp} is not the registered candidate's manifest ({reg['candidate_id']})")
+    man = read_json(mp)
+    if man.get("candidate_id") != reg["candidate_id"]:
+        raise IdentError(f"{src} is candidate {man.get('candidate_id')}, not {reg['candidate_id']}")
+    bad = [n for n, sha in reg["files"].items()
+           if not (src / n).exists() or file_sha256(src / n) != sha or (man.get("files") or {}).get(n, {}).get("sha256") != sha]
+    if bad:
+        raise IdentError(f"the candidate's files differ from the registry / its manifest: {bad}")
+    if (src / LEXICON_NAME).read_bytes() != Path(r1_lexicon_path).read_bytes():
+        raise IdentError("the candidate's lexicon is not R1's lexicon byte for byte (lexicon-v2 = R1's lexicon, D-071)")
+    dest = frozen_folder(reg, root)
+    if dest.exists():
+        raise IdentError(f"{dest} already exists (the identification is frozen once)")
+    dest.mkdir(parents=True)
+    try:
+        for n in reg["files"]:
+            shutil.copyfile(src / n, dest / n)
+        lex = L.load(dest / LEXICON_NAME, dest / FORMS_NAME)
+        if lex.sha256 != reg["lexicon_sha256"]:
+            raise IdentError(f"the frozen lexicon_sha256 is {lex.sha256}, not {reg['lexicon_sha256']}")
+        if lex.forms_meta.get("rule_version") != reg["forms_rule"]:
+            raise IdentError(f"the forms rule is {lex.forms_meta.get('rule_version')}, not {reg['forms_rule']}")
+        if L.forms_stale(lex, dest / LEXICON_NAME):
+            raise IdentError("the forms file was generated from another lexicon")
+    except Exception:
+        shutil.rmtree(dest)
+        raise
+    return write_manifest(dest, what=f"the frozen identification for R2 ({reg['decision']}, G4): {reg['lexicon_version']} + "
+                                     f"{reg['forms_rule']}, next to R1 (the config files stay R1)", git=git,
+                          source={"candidate_id": reg["candidate_id"], "candidate_manifest_sha256": reg["candidate_manifest_sha256"],
+                                  "candidate_git_commit": man.get("git_commit"), "candidate_ident_version": man.get("ident_version"),
+                                  "candidate_created_utc": man.get("created_utc")},
+                          extra={"decision": reg["decision"], "approval": approval, "stage": "G4",
+                                 "lexicon_version": reg["lexicon_version"], "forms_rule": reg["forms_rule"],
+                                 "i3_keys": list(reg["i3_keys"]), "lexicon_sha256": lex.sha256,
+                                 "r1_lexicon_sha256": reg["r1_lexicon_sha256"],
+                                 "changes_by_kind": man.get("changes_by_kind"), "n_changes": man.get("n_changes"),
+                                 "tokens_affected": man.get("tokens_affected")})
 
 
 # ============================================================================================ C1: dev effects

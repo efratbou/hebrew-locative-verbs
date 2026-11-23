@@ -956,3 +956,74 @@ def test_ident_decide_both_corpora_and_voters():
     assert any("C.S" in f for f in d["flags"])                                   # 2 + 2 unknown = 4 > 3: flagged
     d2 = IDN.decide({"by_candidate": {"I-1:mikra": prec(2, 0), "I-4:mikra": prec(1, 0), "I-4:modern": prec(1, 0)}}, {})
     assert not d2["I-1"]["adopted"] and any("I-1: no labelled item" in f for f in d2["flags"])   # no Modern item: cannot pass
+
+
+# ============================================================================================ G4 (D-072)
+def test_ident_freeze_byte_copy_registry_and_refusals(r2world, tmp_path):
+    """D-072: the decided candidate is copied byte for byte next to R1, with a new manifest (no local paths); refused
+    for another approval, another candidate, a tampered file, a lexicon that is not R1's, or a second freeze; the frozen
+    folder is verified against the registry on every use."""
+    from hebloc.loc import ident as IDN
+    from hebloc.store.io import read_json
+
+    w = r2world
+    inv = _inv([("מילא", "מלא", 10), ("מילא", "מילא", 10), ("שלח", "שלח", 20)])
+    m = IDN.build(["I-2"], w["lex"], inv, git=GIT, out_root=tmp_path / "ident", lexicon_path=tmp_path / "lex.yaml")
+    src = tmp_path / "ident" / m["candidate_id"]
+    cand = IDN.load(src)
+    names = (IDN.LEXICON_NAME, IDN.FORMS_NAME, "changes.csv")
+    reg = {"decision": "D-TEST", "candidate_id": m["candidate_id"],
+           "candidate_manifest_sha256": file_sha256(src / "manifest.json"), "lexicon_version": "lexicon-v2",
+           "forms_rule": cand.forms_meta["rule_version"], "i3_keys": [], "files": {n: file_sha256(src / n) for n in names},
+           "lexicon_sha256": cand.sha256, "r1_lexicon_sha256": w["lex"].sha256}
+    kw = {"git": GIT, "reg": reg, "root": tmp_path / "cfg", "r1_lexicon_path": tmp_path / "lex.yaml"}
+    with pytest.raises(IDN.IdentError):
+        IDN.frozen(reg, tmp_path / "cfg")                                       # not frozen yet
+    with pytest.raises(IDN.IdentError):
+        IDN.freeze(src, approval="D-OTHER", **kw)                               # another decision
+    other = tmp_path / "other.yaml"
+    other.write_bytes((tmp_path / "lex.yaml").read_bytes() + b"\n")
+    with pytest.raises(IDN.IdentError):
+        IDN.freeze(src, approval="D-TEST", **{**kw, "r1_lexicon_path": other})  # lexicon-v2 must be R1's bytes
+    assert not (tmp_path / "cfg").exists() or not any((tmp_path / "cfg").iterdir())
+    mf = IDN.freeze(src, approval="D-TEST", **kw)
+    dest = IDN.frozen(reg, tmp_path / "cfg")
+    assert all((dest / n).read_bytes() == (src / n).read_bytes() for n in names)
+    assert IDN.load(dest).sha256 == cand.sha256 == mf["lexicon_sha256"] and verify(dest) == []
+    man = (dest / "manifest.json").read_text(encoding="utf-8")
+    assert str(tmp_path) not in man and str(tmp_path).replace("\\", "\\\\") not in man      # no local paths
+    assert read_json(dest / "manifest.json")["source"]["candidate_manifest_sha256"] == reg["candidate_manifest_sha256"]
+    with pytest.raises(IDN.IdentError):
+        IDN.freeze(src, approval="D-TEST", **kw)                                # frozen once
+    with open(dest / IDN.FORMS_NAME, "ab") as f:
+        f.write(b"# edited\n")
+    with pytest.raises(IDN.IdentError):
+        IDN.frozen(reg, tmp_path / "cfg")                                       # verified on every use
+    shutil.rmtree(tmp_path / "cfg")
+    with open(src / "changes.csv", "ab") as f:
+        f.write(b"x\n")
+    with pytest.raises(IDN.IdentError):
+        IDN.freeze(src, approval="D-TEST", **kw)                                # a tampered source
+    assert not (tmp_path / "cfg" / m["candidate_id"]).exists()
+
+
+def test_frozen_identification_is_r1_lexicon_plus_the_i3_rows():
+    """D-072 (G4): the frozen folder matches its registry; lexicon-v2 = R1's lexicon bytes; R1 (the config) is unchanged;
+    the forms differ from R1 by exactly the rows of changes.csv, all on the six I-3 keys."""
+    from hebloc.loc import ident as IDN
+
+    reg = IDN.FROZEN_IDENTIFICATION
+    if not (IDN.frozen_folder() / "manifest.json").exists():
+        pytest.skip("the identification is not frozen yet (G4)")
+    folder = IDN.frozen()
+    assert (folder / IDN.LEXICON_NAME).read_bytes() == L.LEXICON_PATH.read_bytes()
+    r1, fz = L.load(), IDN.load(folder)
+    assert r1.sha256 == reg["r1_lexicon_sha256"] and fz.sha256 == reg["lexicon_sha256"]
+    assert fz.forms_meta["rule_version"] == "forms-v3" == reg["forms_rule"] and not L.forms_stale(fz, folder / IDN.LEXICON_NAME)
+    assert verify(folder) == []
+    got = [(r["entry"], r["host"], r["change"], r["r1"], r["candidate"])
+           for r in IDN.changes(r1, fz, pa.table({"host": [], "n": [], "corpus": []}))]
+    with open(folder / "changes.csv", encoding="utf-8-sig", newline="") as f:
+        want = [(r["entry"], r["host"], r["change"], r["r1"], r["candidate"]) for r in csv.DictReader(f)]
+    assert sorted(got) == sorted(want) and len(want) == 10
+    assert sorted({e for e, *_ in want}) == sorted(reg["i3_keys"])

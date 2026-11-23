@@ -578,8 +578,9 @@ def _loc_r2_options(q: argparse.ArgumentParser) -> None:
     q.add_argument("--label-source", default="silver", choices=["silver", "human"],
                    help="score: SILVER labels (default, D-061) or human gold; never mixed")
     q.add_argument("--ident", default=None,
-                   help="Phase C (D-065): an identification CANDIDATE folder (hebloc loc ident build) instead of the R1 config; "
-                        "gold supplement: the new lexicon; draw screen: the I-3 candidate")
+                   help="Phase C (D-065): an identification CANDIDATE folder (hebloc loc ident build) instead of the R1 config, "
+                        "or 'frozen' = the G4 identification (D-072, config/ident/); gold supplement: the new lexicon; "
+                        "draw screen: the I-3 candidate; ident freeze: the decided candidate; lexicon check: check that lexicon")
     q.add_argument("--candidate", default=None, help="ident build: I-1,I-2,I-3,I-4 (any combination; D-059 addendum)")
     q.add_argument("--variant-evidence", default=None, help="ident build I-1: the frozen variant job's paper_variants_evidence.csv (C1)")
     q.add_argument("--ordinal", type=int, default=1, help="gold supplement: the supplement number announced at G3 (s1, s2, ...)")
@@ -627,7 +628,18 @@ def _cmd_loc_r2(args: argparse.Namespace) -> int:
               RP.ReportError, S.ScoreError, M.ReleaseRefusal, FileNotFoundError, IDN.IdentError, DR.DrawError)
     try:
         r1_lex = L.load()
-        ident = Path(args.ident) if getattr(args, "ident", None) else None
+        if group == "ident" and action == "freeze":
+            st = M.require_clean(args.dev)
+            if not args.ident or args.ident == IDN.FROZEN_NAME or not args.approval:
+                print("REFUSED: ident freeze needs --ident <the decided candidate folder> and --approval <Ori's decision id>")
+                return 2
+            m = IDN.freeze(Path(args.ident), approval=args.approval, git=st)
+            print(f"frozen {m['source']['candidate_id']} ({m['lexicon_version']} + {m['forms_rule']}; lexicon_sha256 "
+                  f"{m['lexicon_sha256']}); R1 stays {m['r1_lexicon_sha256']}")
+            print(f"-> {IDN.frozen_folder()}  (use: --ident {IDN.FROZEN_NAME})")
+            return 0
+        # D-072: --ident frozen = the G4 identification (verified against its registry); else a candidate folder
+        ident = IDN.resolve_folder(getattr(args, "ident", None))
         # D-065: a Phase C candidate is used only when its folder is named; R1 (the config) stays the default
         use_cand = ident is not None and not (group == "gold" and action == "supplement") and group != "draw"
         lex = IDN.load(ident) if use_cand else r1_lex
@@ -635,6 +647,9 @@ def _cmd_loc_r2(args: argparse.Namespace) -> int:
             st = M.require_clean(args.dev)
             if ident is None:
                 print("REFUSED: ident dev needs --ident <candidate folder>")
+                return 2
+            if args.ident == IDN.FROZEN_NAME:
+                print("REFUSED: ident dev writes into the candidate folder; name the data/loc/ident candidate, not the frozen copy")
                 return 2
             m = IDN.dev_effects(ident, Source.make(args.source, args.package), r1_lex, git=st)
             for k, v in m["summary"].items():
@@ -959,6 +974,7 @@ def _cmd_loc(args: argparse.Namespace) -> int:
     import pyarrow as pa
 
     from hebloc.loc import gold as G
+    from hebloc.loc import ident as IDN
     from hebloc.loc import inventory as INV
     from hebloc.loc import lexicon as L
     from hebloc.loc import manifest as M
@@ -992,6 +1008,15 @@ def _cmd_loc(args: argparse.Namespace) -> int:
                   + (f" -> {', '.join(r.get('written', []))}" if r.get("written") else ""))
             return 0 if r["ok"] else 1
         lex = L.load()
+        lex_path = L.LEXICON_PATH
+        if getattr(args, "ident", None):
+            # D-072: only `lexicon check` takes --ident (the R1 steps below never use a candidate: refused, not ignored)
+            if not (group == "lexicon" and action == "check"):
+                print(f"REFUSED: --ident is not used by loc {group} {action} (R1 step)")
+                return 2
+            folder = IDN.resolve_folder(args.ident)
+            lex, lex_path = IDN.load(folder), folder / IDN.LEXICON_NAME
+            print(f"lexicon of {folder}")
         source = Source.make(args.source, args.package)
         if group == "lexicon" and action == "inventory":
             corpora = list(CORPORA) if args.corpus in (None, "all") else [args.corpus]
@@ -1028,8 +1053,8 @@ def _cmd_loc(args: argparse.Namespace) -> int:
             return 0
         if group == "lexicon" and action == "check":
             probs = L.problems(lex) + L.count_problems(lex)
-            if L.forms_stale(lex):
-                probs.append("config/locative_verb_forms.yaml was generated from another version of the lexicon "
+            if L.forms_stale(lex, lex_path):
+                probs.append(f"the forms file next to {lex_path} was generated from another version of the lexicon "
                              "(Ori: hebloc loc lexicon forms)")
             c = L.counts(lex)
             print(f"lexicon_sha256 {lex.sha256}\n{c['n_entries']} entries; core totals {c['totals']} "
@@ -1081,7 +1106,7 @@ def _cmd_loc(args: argparse.Namespace) -> int:
             print(f"list {m['list_id']}: {m['n_to_label']} nouns to label ({m['n_included']} included of {m['n_lemmas']}; "
                   f"coverage {m['coverage_of_included']:.1%} of {m['argument_tokens']:,} argument tokens)")
             return 0
-    except (SourceError, L.LexiconError, G.GoldError, N.NounsError, M.ReleaseRefusal) as e:
+    except (SourceError, L.LexiconError, G.GoldError, N.NounsError, M.ReleaseRefusal, IDN.IdentError) as e:
         print(f"REFUSED: {e}")
         return 2
     raise SystemExit(f"unknown loc command {group} {action}")
@@ -1280,10 +1305,11 @@ def main(argv: list[str] | None = None) -> int:
                                ("nouns", ["list", "merge"], "frequent-argument-noun list / merge reviewed types (Ori only)"),
                                ("units", ["inventory", "build", "review", "merge", "audit"],
                                 "R2 (D-059): tense-aware inventory, verb-unit map, review sheets, merge / audit (Ori only)"),
-                               ("ident", ["build", "dev", "supplement", "screen", "decide"],
+                               ("ident", ["build", "dev", "supplement", "screen", "decide", "freeze"],
                                 "Phase C (D-065): build an identification candidate folder (I-1 ... I-4); "
                                 "dev (C1, D-067): R1 vs the candidate (--ident) on the dev items + dev paper examples; "
-                                "supplement / screen / decide (C1 part 2, D-071): the I-1 / I-4 / I-3 rules"),
+                                "supplement / screen / decide (C1 part 2, D-071): the I-1 / I-4 / I-3 rules; "
+                                "freeze (G4, D-072): the decided candidate -> config/ident/ (--ident, --approval)"),
                                ("draw", ["screen", "review", "template", "audit"],
                                 "Phase C (D-065): id lists for the new SILVER jobs (screen: G3, with Ori's approval)")):
         q = lsub.add_parser(name, help=hlp)
