@@ -1087,3 +1087,89 @@ def test_frozen_identification_is_r1_lexicon_plus_the_i3_rows():
         want = [(r["entry"], r["host"], r["change"], r["r1"], r["candidate"]) for r in csv.DictReader(f)]
     assert sorted(got) == sorted(want) and len(want) == 10
     assert sorted({e for e, *_ in want}) == sorted(reg["i3_keys"])
+
+
+# ============================================================================================ G6 (D-075)
+def _bw(w, cons, sp="subs", lex=None, vs=None):
+    """A BHSA word dict as ``pilot.bhsa.ortho_groups`` reads it (one word per orthographic word)."""
+    return {"w": w, "g_cons_utf8": cons, "qere_utf8": None, "trailer_utf8": " ", "qere_trailer_utf8": None,
+            "sp": sp, "language": "Hebrew", "lex_utf8": lex, "vs": vs}
+
+
+def _dt(sid, w, surface, upos, lemma):
+    return {"sent_id": sid, "piece_idx": 0, "word_idx": w, "sent_word_idx": w, "ws_idx": w, "surface": surface,
+            "upos": upos, "lemma": lemma, "lemma_blank": False, "host": surface, "prefix": None}
+
+
+def test_bhsa_override_rule(r2world):
+    from hebloc.loc import bhsa_ident as BI
+
+    lex = r2world["lex"]
+    truth_ix, mapped = BI.truth_index(lex, {"שלח.S": {"שלח"}, "שלח.I": {"שלח"}, "מלא.I": {"מלא"}})
+    assert mapped == {"שלח.S", "שלח.I", "מלא.I"} and truth_ix[("שלח", "piel")] == {"שלח.I"}
+    fz = lambda m, k=None: {"verb_key": k or "|".join(m), "members": m, "tilde": [], "match_method": "lemma", "voice": "active"}
+    toks = {"s1": [_dt("s1", 0, "שלח", "VERB", "שלח"), _dt("s1", 1, "ספר", "NOUN", "ספר")],      # rekeyed by BHSA
+            "s2": [_dt("s2", 0, "ימלא", "NOUN", "ימלא"), _dt("s2", 1, "מים", "NOUN", "מים")],      # non-VERB added
+            "s3": [_dt("s3", 0, "שלח", "VERB", "שלח"), _dt("s3", 1, "יד", "NOUN", "יד")],          # BHSA: not a verb
+            "s4": [_dt("s4", 0, "שלח", "VERB", "שלח"), _dt("s4", 1, "ספר", "NOUN", "ספר")],        # verse not aligned
+            "s5": [_dt("s5", 0, "רץ", "VERB", "רץ"), _dt("s5", 1, "ספר", "NOUN", "ספר")]}          # unmapped entry kept
+    frozen = {("s1", 0, 0): fz(["שלח.I", "שלח.S"]), ("s3", 0, 0): fz(["שלח.S"]), ("s4", 0, 0): fz(["שלח.S"]),
+              ("s5", 0, 0): fz(["רוץ.S"])}
+    words = {"s1": [_bw(1, "שלח", "verb", "שלח", "piel"), _bw(2, "ספר")],
+             "s2": [_bw(1, "ימלא", "verb", "מלא", "pual"), _bw(2, "מים")],
+             "s3": [_bw(1, "שלח", "subs", "שלח"), _bw(2, "יד")],
+             "s4": [_bw(1, "אבג"), _bw(2, "דהו"), _bw(3, "זחט")],
+             "s5": [_bw(1, "רץ", "verb", "רוץ", "qal"), _bw(2, "ספר")]}
+    rows, c = BI.override_rows(toks, frozen, words, truth_ix, mapped, BI.lemma_voices(lex))
+    by = {(r["sent_id"], r["word_idx"]): r for r in rows}
+    assert by[("s1", 0)]["verb_key"] == "שלח.I" and by[("s1", 0)]["origin"] == "bhsa" and by[("s1", 0)]["voice"] == "active"
+    assert by[("s2", 0)]["verb_key"] == "מלא.I" and by[("s2", 0)]["voice"] == "passive"     # by the BHSA stem
+    assert ("s3", 0) not in by                                                              # dropped: BHSA says no verb
+    assert by[("s4", 0)]["origin"] == "frozen:verse_not_aligned"
+    assert by[("s5", 0)]["origin"] == "frozen:unmapped_entries"
+    assert c["bhsa_rekeyed"] == 1 and c["added_non_verb"] == 1 and c["dropped_not_true"] == 1
+    assert c["verses_not_aligned"] == 1 and c["rows"] == 4
+    assert rows == sorted(rows, key=lambda r: (r["sent_id"], r["piece_idx"], r["word_idx"]))
+
+
+def _override_folder(w, rows, lex_sha) -> Path:
+    from hebloc.loc import bhsa_ident as BI
+    from hebloc.loc.manifest import write_manifest
+
+    d = w["tmp"] / "ovr"
+    d.mkdir()
+    pq.write_table(pa.Table.from_pylist(rows, schema=BI.OVERRIDE_SCHEMA), d / BI.OVERRIDE_FILE)
+    write_manifest(d, what="test override", git=GIT, source=None, extra={"override_id": "t", "lexicon_sha256": lex_sha})
+    return d
+
+
+def test_extract_with_bhsa_override_and_deterministic_classes(r2world):
+    from hebloc.loc import bhsa_ident as BI
+
+    w = r2world
+    umap = U.UnitMap.load(w["umap_path"], allow_unaudited=True)
+    o = lambda u, wi, k: {"sent_id": f"mikra:d0:{u}:0", "piece_idx": 0, "word_idx": wi, "verb_key": k, "members": k.split("|"),
+                          "tilde": [], "match_method": "bhsa", "voice": "active", "origin": "bhsa"}
+    # שלח (unit 2) rekeyed to שלח.S; a NOUN token (unit 1, המיכל) taken; יש + צריך (units 6, 7) as one key: two function classes
+    ovr = _override_folder(w, [o(1, 2, "מלא.I"), o(2, 0, "שלח.S"), o(6, 0, "מלא.I"), o(7, 0, "מלא.I")], w["lex"].sha256)
+    base = _extract(w, w["repo"], "lexicon", "base")
+    m = X.extract("mikra", w["repo"], w["lex"], umap, w["flist"], mode="lexicon", git=GIT, out_root=w["tmp"] / "b",
+                  progress=False, ident_override=ovr)
+    assert "-bhsa-" in m["output_id"] and m["output_id"] != base["output_id"]
+    assert base["output_id"] == X.output_id("mikra", "lexicon", w["lex"], umap, w["flist"], None)   # default ids unchanged
+    inst = {r["instance_id"]: r for r in _table(_folder(w, "b", m), "instances")}
+    assert set(inst) == {"mikra:d0:1:0|0|2", "mikra:d0:2:0|0|0", "mikra:d0:6:0|0|0", "mikra:d0:7:0|0|0"}
+    assert inst["mikra:d0:1:0|0|2"]["upos"] == "NOUN" and inst["mikra:d0:2:0|0|0"]["verb_key"] == "שלח.S"
+    with pytest.raises(X.ExtractError):
+        X.extract("modern", w["repo"], w["lex"], umap, w["flist"], mode="lexicon", git=GIT, out_root=w["tmp"] / "m",
+                  progress=False, ident_override=ovr)
+    # classes: function_class of a key with two function classes is deterministic (sorted, '|'), and compare() runs
+    folder, bfolder = _folder(w, "base", base), _folder(w, "b", m)
+    for f in (folder, bfolder):
+        R.resolve(f, "R0", w["lex"], R.load_config(), git=GIT, noun_types_path=w["types"], progress=False)
+        C.classify(f, "R0", w["lex"], R.load_config(), git=GIT, progress=False)
+    prof = [r for r in pq.read_table(bfolder / "classes-R0" / "verb_profiles.parquet").to_pylist() if r["verb_key"] == "מלא.I"]
+    assert prof and all(r["function_class"] == "EXISTENTIAL|MODAL_IMPERSONAL" for r in prof if r["view"] == "full")
+    s = BI.compare(folder, bfolder, "R0", git=GIT)
+    assert {"frozen", "bhsa", "class_changed", "verdict_changed", "conclusion_changes"} <= set(s)
+    assert (bfolder / "compare-R0" / "comparison.csv").exists() and verify(bfolder / "compare-R0") == []

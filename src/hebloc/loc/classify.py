@@ -119,8 +119,8 @@ def classify(extract_folder: Path, variant: str, lex: Lexicon, cfg: dict, *, git
                            count(*) FILTER (WHERE reason = 'partitive') AS n_a_partitive,
                            count(*) FILTER (WHERE reason = 'bare_np') AS n_b_bare_np,
                            count(*) FILTER (WHERE function_use) AS n_function_use,
-                           any_value(function_class) AS function_class, bool_or(in_lexicon) AS in_lexicon,
-                           any_value(paper_class) AS paper_class,
+                           string_agg(DISTINCT function_class, '|' ORDER BY function_class) AS function_class, bool_or(in_lexicon) AS in_lexicon,
+                           min(paper_class) AS paper_class,
                            list_concat(list_transform({_ids("outcome = 'A'")}[1:{N_IDS}], lambda z: 'A:' || z),
                                        list_transform({_ids("outcome = 'B'")}[1:{N_IDS}], lambda z: 'B:' || z),
                                        list_transform({_ids("outcome = 'NON_LOCATIVE'")}[1:{N_IDS}], lambda z: 'NON_LOCATIVE:' || z),
@@ -177,7 +177,7 @@ def classify(extract_folder: Path, variant: str, lex: Lexicon, cfg: dict, *, git
                         d AS (SELECT verb_key, head_lemma, count(*) AS n_do FROM x WHERE slot = 'DO' GROUP BY ALL),
                         p AS (SELECT verb_key, p_family, head_lemma, count(*) AS n_p FROM x WHERE slot = 'PP' GROUP BY ALL),
                         s AS (SELECT p.verb_key, p.p_family, p.head_lemma, d.n_do, p.n_p FROM p JOIN d USING (verb_key, head_lemma)),
-                        e AS (SELECT s.verb_key, s.p_family, (list(DISTINCT x.instance_id))[1:200] AS ids
+                        e AS (SELECT s.verb_key, s.p_family, (list_sort(list(DISTINCT x.instance_id)))[1:200] AS ids
                               FROM s JOIN x ON x.verb_key = s.verb_key AND x.head_lemma = s.head_lemma
                                             AND (x.slot = 'DO' OR x.p_family = s.p_family) GROUP BY ALL)
                         SELECT '{level}' AS level, '{view}' AS view, s.verb_key, s.p_family, count(*) AS n_swap_nouns,

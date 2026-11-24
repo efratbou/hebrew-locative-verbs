@@ -78,11 +78,14 @@ class ExtractError(Exception):
     pass
 
 
-def output_id(corpus: str, mode: str, lex: Lexicon, umap: UnitMap, flist: FunctionList, runs: list[str] | None) -> str:
-    """Depends on the code version, corpus, mode, the three maps and the run scope — never on the data source."""
+def output_id(corpus: str, mode: str, lex: Lexicon, umap: UnitMap, flist: FunctionList, runs: list[str] | None,
+              override_sha256: str | None = None) -> str:
+    """Depends on the code version, corpus, mode, the three maps and the run scope — never on the data source.
+    G6 (D-075): a BHSA identification override adds its sha256 and the ``bhsa`` tag (default ids unchanged)."""
     key = "|".join([EXTRACT_VERSION, corpus, mode, lex.sha256, str(umap.sha256), str(umap.audit.get("status")),
-                    str(umap.allow_unaudited), str(flist.sha256), ",".join(sorted(runs or []))])
-    return f"{corpus}-{mode}-{hashlib.sha256(key.encode()).hexdigest()[:10]}"
+                    str(umap.allow_unaudited), str(flist.sha256), ",".join(sorted(runs or []))]
+                   + ([f"override:{override_sha256}"] if override_sha256 else []))
+    return f"{corpus}-{mode}{'-bhsa' if override_sha256 else ''}-{hashlib.sha256(key.encode()).hexdigest()[:10]}"
 
 
 def _lexkey_table(lex: Lexicon, keys: list[str]) -> pa.Table:
@@ -118,10 +121,18 @@ def _match_sql(a: str, b: str) -> str:
     return f"({a} IS NOT NULL AND {b} IS NOT NULL AND ({a} = {b} OR {a} LIKE '%,%' OR {b} LIKE '%,%'))"
 
 
-def run_tables(con, source: Source, run, corpus: str, lex: Lexicon, umap: UnitMap, flist: FunctionList) -> tuple[pa.Table, pa.Table]:
-    """The instances and arguments of one run, all VERB tokens (the caller filters for lexicon mode)."""
+def run_tables(con, source: Source, run, corpus: str, lex: Lexicon, umap: UnitMap, flist: FunctionList,
+               ident_override: pa.Table | None = None) -> tuple[pa.Table, pa.Table]:
+    """The instances and arguments of one run, all VERB tokens (the caller filters for lexicon mode).
+    ``ident_override`` (G6, D-075; the BHSA sensitivity run only): the identification rows to use instead of the
+    lexicon rule; its tokens are taken even when Dicta did not tag them VERB."""
     con.execute(f"CREATE OR REPLACE TEMP TABLE tok AS SELECT * FROM {source.tokens_sql(run)}")
-    con.execute(f"CREATE OR REPLACE TEMP TABLE idn AS {ID.identify_sql('tok')}")
+    if ident_override is None:
+        con.execute(f"CREATE OR REPLACE TEMP TABLE idn AS {ID.identify_sql('tok')}")
+    else:
+        con.register("_ovr", ident_override)
+        con.execute("CREATE OR REPLACE TEMP TABLE idn AS SELECT o.* FROM _ovr o SEMI JOIN tok USING (sent_id, piece_idx, word_idx)")
+        con.unregister("_ovr")
     lemmas = [r[0] for r in con.sql("SELECT DISTINCT lemma FROM tok WHERE upos = 'VERB' AND lemma IS NOT NULL "
                                     "AND NOT coalesce(lemma_blank, false)").fetchall()]
     con.register("lem_in", _lemma_table(lemmas, umap, flist))
@@ -137,7 +148,7 @@ def run_tables(con, source: Source, run, corpus: str, lex: Lexicon, umap: UnitMa
                l.function_class,
                CASE WHEN i.verb_key IS NOT NULL THEN i.voice WHEN {blank} THEN 'unknown' ELSE coalesce(l.map_voice, 'unknown') END AS voice
         FROM tok t LEFT JOIN idn i USING (sent_id, piece_idx, word_idx) LEFT JOIN lem l ON l.lemma = t.lemma
-        WHERE t.upos = 'VERB'""")
+        WHERE t.upos = 'VERB'{" OR i.verb_key IS NOT NULL" if ident_override is not None else ""}""")
     con.execute(f"CREATE OR REPLACE TEMP TABLE a AS {TR.arguments_sql('v', 'tok')}")
     con.execute("""CREATE OR REPLACE TEMP TABLE ch AS
         SELECT v.sent_id, v.piece_idx, v.word_idx,
@@ -249,16 +260,29 @@ def _write_table(t: pa.Table, path: Path) -> None:
 
 
 def extract(corpus: str, source: Source, lex: Lexicon, umap: UnitMap, flist: FunctionList, *, mode: str, git: dict,
-            out_root: Path = OUT_DIR, runs: list[str] | None = None, progress: bool = True) -> dict:
+            out_root: Path = OUT_DIR, runs: list[str] | None = None, progress: bool = True,
+            ident_override: Path | None = None) -> dict:
     if mode not in MODES:
         raise ExtractError(f"mode must be one of {MODES}")
+    ovr = ovr_sha = ovr_info = None
+    if ident_override is not None:          # G6 (D-075): the BHSA identification sensitivity run (Mikra, lexicon mode)
+        from hebloc.loc import bhsa_ident as BI
+        from hebloc.store.io import read_json
+
+        if corpus != "mikra" or mode != "lexicon":
+            raise ExtractError("a BHSA identification override is for Mikra in lexicon mode only (D-075)")
+        ovr, ovr_sha = BI.load_override(Path(ident_override))
+        om = read_json(Path(ident_override) / "manifest.json")
+        if om.get("lexicon_sha256") != lex.sha256:
+            raise ExtractError("the override was built with another lexicon (use the same --ident)")
+        ovr_info = {"override_id": om.get("override_id"), "override_sha256": ovr_sha, "counts": om.get("counts")}
     all_runs = source.runs(corpus)
     names = [r.run_id for r in all_runs]
     if runs:
         unknown = sorted(set(runs) - set(names))
         if unknown:
             raise ExtractError(f"unknown runs for {corpus}: {unknown}")
-    oid = output_id(corpus, mode, lex, umap, flist, runs)
+    oid = output_id(corpus, mode, lex, umap, flist, runs, ovr_sha)
     folder = Path(out_root) / corpus / oid
     if (folder / "manifest.json").exists():
         raise ExtractError(f"{folder} already exists (an output is written once; its id fixes its inputs)")
@@ -274,7 +298,7 @@ def extract(corpus: str, source: Source, lex: Lexicon, umap: UnitMap, flist: Fun
             continue
         if progress:
             print(f"  extract {corpus} ({mode}): {run.run_id}", flush=True)
-        inst, args = run_tables(con, source, run, corpus, lex, umap, flist)
+        inst, args = run_tables(con, source, run, corpus, lex, umap, flist, ident_override=ovr)
         if mode == "lexicon":      # a pure filter of the all-verbs rows: same rows, same order (§5.3 design rule)
             inst = inst.filter(pc.field("in_lexicon"))
             args = args.filter(pc.is_in(args["instance_id"], value_set=inst["instance_id"]))
@@ -295,7 +319,8 @@ def extract(corpus: str, source: Source, lex: Lexicon, umap: UnitMap, flist: Fun
                               "lexicon_sha256": lex.sha256, "forms_rule": lex.forms_meta.get("rule_version"),
                               "units": umap.describe(), "functions": flist.describe(),
                               "scope": {"runs": done, "complete": not runs or sorted(done) == sorted(names)},
-                              "csv_max_rows": CSV_MAX_ROWS, "counts": counts, "methodology": METHODOLOGY})
+                              "csv_max_rows": CSV_MAX_ROWS, "counts": counts, "methodology": METHODOLOGY,
+                              **({"ident_override": ovr_info} if ovr_info else {})})
     return m
 
 

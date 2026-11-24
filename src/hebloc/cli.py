@@ -588,6 +588,8 @@ def _loc_r2_options(q: argparse.ArgumentParser) -> None:
                    help="ident supplement (C1 part 2, D-071): a candidate folder to re-identify the supplement dev items with "
                         "(repeat; named by its candidate list)")
     q.add_argument("--draws", action="append", default=None, help="ident screen (C1 part 2): an I-3 screen draw folder (repeat)")
+    q.add_argument("--bhsa-override", default=None,
+                   help="extract (G6, D-075): a BHSA identification override folder (loc ident bhsa); Mikra lexicon mode only")
     q.add_argument("--i3-keys", default=None,
                    help="ident build (D-071): apply I-3 only to these entry ids (comma-separated, or a decision.json from "
                         "loc ident decide)")
@@ -620,12 +622,14 @@ def _cmd_loc_r2(args: argparse.Namespace) -> int:
     from hebloc.loc.source import Source, SourceError
     from hebloc.paths import CORPORA
 
+    from hebloc.loc import bhsa_ident as BI
     from hebloc.loc import draws as DR
     from hebloc.loc import ident as IDN
 
     group, action = args.loc_group, args.loc_action
     errors = (SourceError, L.LexiconError, U.UnitsError, X.ExtractError, R.ResolveError, C.ClassifyError,
-              RP.ReportError, S.ScoreError, M.ReleaseRefusal, FileNotFoundError, IDN.IdentError, DR.DrawError)
+              RP.ReportError, S.ScoreError, M.ReleaseRefusal, FileNotFoundError, IDN.IdentError, DR.DrawError,
+              BI.BhsaIdentError)
     try:
         r1_lex = L.load()
         if group == "ident" and action == "freeze":
@@ -690,6 +694,23 @@ def _cmd_loc_r2(args: argparse.Namespace) -> int:
             m = IDN.decide_and_write(git=st)
             print(f"adopted: {m['adopted']}; I-3 keys: {m['i3_keys']}; flags: {m['flags'] or 'none'}")
             print(f"-> {IDN.PART2_DIR / 'decision'}  (Ori reviews; G4 freezes the file)")
+            return 0
+        if group == "ident" and action == "bhsa":
+            st = M.require_clean(args.dev)
+            if args.ident != IDN.FROZEN_NAME:
+                print("REFUSED: ident bhsa needs --ident frozen (the G4 identification it is compared with; D-075)")
+                return 2
+            m = BI.build(lex, git=st)
+            print(f"{m['override_id']}: {m['counts']}")
+            print(f"-> {BI.OUT_DIR / m['override_id']}  (G6 sensitivity run only; never the config)")
+            return 0
+        if group == "ident" and action == "bhsa-compare":
+            st = M.require_clean(args.dev)
+            if not args.input or len(args.input) != 2:
+                print("REFUSED: ident bhsa-compare needs --input <frozen extract> --input <BHSA extract>")
+                return 2
+            _json(BI.compare(Path(args.input[0]), Path(args.input[1]), args.variant or "R0", git=st))
+            print(f"-> {Path(args.input[1]) / ('compare-' + (args.variant or 'R0'))}")
             return 0
         if group == "ident":
             from hebloc.loc import inventory as INV
@@ -879,6 +900,7 @@ def _cmd_loc_r2(args: argparse.Namespace) -> int:
             umap = U.UnitMap.load(allow_unaudited=args.provisional_units)
             m = X.extract(args.corpus, source, lex, umap, U.FunctionList.load(), mode=args.mode, git=st,
                           runs=[x for x in (args.runs or "").split(",") if x] or None,
+                          ident_override=Path(args.bhsa_override) if args.bhsa_override else None,
                           **({"out_root": Path(args.out)} if args.out else {}))
             print(f"{m['output_id']}: {m['counts']['instances']:,} instances, {m['counts']['arguments']:,} arguments; "
                   f"units: audit {m['units']['audit']}, auto links in force {m['units']['auto_links_in_force']}")
@@ -1317,11 +1339,12 @@ def main(argv: list[str] | None = None) -> int:
                                ("nouns", ["list", "merge"], "frequent-argument-noun list / merge reviewed types (Ori only)"),
                                ("units", ["inventory", "build", "review", "merge", "audit"],
                                 "R2 (D-059): tense-aware inventory, verb-unit map, review sheets, merge / audit (Ori only)"),
-                               ("ident", ["build", "dev", "supplement", "screen", "decide", "freeze"],
+                               ("ident", ["build", "dev", "supplement", "screen", "decide", "freeze", "bhsa", "bhsa-compare"],
                                 "Phase C (D-065): build an identification candidate folder (I-1 ... I-4); "
                                 "dev (C1, D-067): R1 vs the candidate (--ident) on the dev items + dev paper examples; "
                                 "supplement / screen / decide (C1 part 2, D-071): the I-1 / I-4 / I-3 rules; "
-                                "freeze (G4, D-072): the decided candidate -> config/ident/ (--ident, --approval)"),
+                                "freeze (G4, D-072): the decided candidate -> config/ident/ (--ident, --approval); "
+                                "bhsa / bhsa-compare (G6, D-075): the BHSA identification sensitivity run (Mikra)"),
                                ("draw", ["screen", "review", "template", "audit"],
                                 "Phase C (D-065): id lists for the new SILVER jobs (screen: G3, with Ori's approval)")):
         q = lsub.add_parser(name, help=hlp)
