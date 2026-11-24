@@ -1973,3 +1973,76 @@ Design: [m6_design.md](m6_design.md).
   before G7.
 - *Next.* G7 (CHECKPOINT 2). Efrat: EA. The audit result comes back to R and is
   reported as error analysis.
+  - *Superseded in part by D-076 (2026-11-24):* G7 and EA are paused until Ori decides after D2.
+
+### D-076 · A §5 diagnostic track before G7: D1 (diagnosis) + D2 (pre-registered robustness views); G7, D3, D4 and EA paused (2026-11-24) · accepted for D1 + D2 only (Ori)
+- *Why.* The G6 agreement with SILVER is low (clean R0 macro-F1 Mikra 0.156, Modern 0.230). Ori asked whether this
+  comes from fixable pipeline limits, methodological choices, label quality or limits of the task, and wants §5
+  made scientifically stronger, not F1 inflated. A read-only diagnosis in Plan Mode (dev silver, dev paper examples,
+  the anchor, unlabelled extracts, BHSA, sample design, reported aggregates; no validation or test item opened)
+  found:
+  - B1: the evaluation design includes strata the frozen identification cannot find (the supplement; Modern
+    NONPAPER);
+  - B2: UNDETERMINED dominates;
+  - B3: decided frames have low precision, mostly from the DO-only / partitive rules;
+  - B4: identity verdicts are fragile (most COUNTEREXAMPLEs rest on one role-PP instance);
+  - B5: Mikra identification is weak (vs BHSA);
+  - B6: Mikra DO extraction is weak, and the reported extraction recall has a scoring artefact;
+  - B7: silver agrees with the paper on the anchor 44 / 46;
+  - B8: uncertainty is large and clustered by verb.
+  Full text: `docs/S56_R2.md` §12.
+- *Decision (Ori).*
+  - **Approved: D1 and D2 only**, under every existing gate.
+  - **Paused: G7, D3 (pipeline changes), D4 (a new independent evaluation) and EA.**
+  - The G6 audit package (`data/outbox/ori-g6/`, `mikra-audit-0d6606657f`) **was already delivered to Efrat** (M9).
+    EA is on hold until Ori decides after D2. The package and the draw are unchanged.
+  - All annotation and evaluation stay AI-based (D-061); no human annotation is introduced.
+  - No push.
+  - G5 / G6 results, ledgers, frozen jobs, configs and the resolver are unchanged: D1 / D2 only read them.
+- *D1 (diagnostic record).* New read-only module `hebloc.loc.diagnose` (CLI `loc diagnose`), writing
+  `data/loc/diagnose/` (local, with a manifest).
+  - It reproduces the diagnosis from permitted inputs only:
+    - dev silver (`score.load_gold(..., 'dev')`);
+    - the dev paper examples;
+    - the anchor (`silver.anchor_agreement`, the protocol's reliability measure, never run before);
+    - unlabelled extracts, roles, classes and the BHSA extract;
+    - the reported validation / test aggregates (`VALIDATION_CHOICE.json`, `data/loc/g6/*-test.score.json`).
+  - It never reads validation or test labels.
+- *D2 (robustness views; definitions fixed HERE, before computing).* All views use the existing R0 outputs, at the
+  PRIMARY level (unit, full view, scope all, k = 1). The primary results stay primary.
+  - (a) **Identity at a minimum evidence m ∈ {1, 2, 3}.**
+    - A frame's families are the role-PP families (as `classify`: the Location PP in A, the Locatum PP in B; OTHER by
+      exact preposition) with ≥ m instances.
+    - Verdict: IDENTITY_ATTESTED if the two sets intersect; COUNTEREXAMPLE if both are non-empty and disjoint;
+      NOT_TESTABLE otherwise.
+    - Applied to keys whose primary class is A/B. m = 1 must reproduce `identity_verdict` exactly (a self-check).
+    - Also a **dominant-family view**: per frame, the most frequent family (ties kept as a set); SAME if the sets
+      intersect; with counts and shares.
+  - (b) **Evidence tiers for classes.** A "strong" class from the complementary + bare_np instances only, by the
+    `classify` precedence restricted to A / B (A/B, A, B, else NO_STRONG_EVIDENCE). It is compared with the paper
+    class and with the all-rule class.
+    - Weak rules = `do_only_*` and `partitive`.
+    - *Clarification, made after a scratch trial run and before the official run:* "a change under view (b)"
+      compares frame classes only. A primary class with no A / B frame (NON_LOCATIVE, AMBIGUOUS,
+      INSUFFICIENT_EVIDENCE at k = 1) counts as NO_STRONG_EVIDENCE.
+    - Reason: the trial counted every such key as "changed" (237 Mikra keys), which inflated C1. The trial's C1 share
+      was 0.52; it is not used.
+  - (c) **Extraction recall conditional on identification** (dev): a passive subject counts as a hit when its head
+    index equals the silver's `do` index (the guideline allows an index or `subject`).
+  - (d) **Per-stratum and identified-only figures** (dev), with verb-clustered bootstrap 95% CIs (clusters = the
+    sample's `cap_key`; 2,000 resamples; fixed seed).
+  - (e) **The profile of the 807-item Mikra audit draw** from the local `audit_key.csv` (pipeline outcomes only):
+    - each item's resolver reason;
+    - whether its key's audited class or verdict changes under view (a) at m = 2 or view (b);
+    - whether it is the single contrary instance of its key.
+- *Recommendation criteria (fixed HERE).* The criterion values are not computed yet. One input, the share of
+  single-instance counterexamples, was seen during the diagnosis (B4).
+  - **"Improve first (D3), then a smaller re-drawn audit"** if either holds:
+    - **C1:** ≥ 50% of the 807 audit items are decided by a weak rule, or belong to a key whose audited class or
+      verdict changes under view (a, m = 2) or view (b);
+    - **C2:** ≥ 50% of the Mikra COUNTEREXAMPLEs are not COUNTEREXAMPLE at m = 2.
+  - Otherwise: **"run EA now on the frozen R0 outputs"**.
+  - The recommendation is advice. D3, D4, G7 and EA each start only with Ori's separate approval.
+- *Checks.* Full tests; `loc verify` on `data/loc/diagnose/`; `FINAL_TEST.json` (`2d7897b3…`),
+  `VALIDATION_CHOICE.json` (`5aba011b…`), `FROZEN_SILVER.json`, `config/`, the frozen jobs and the G6 outputs are
+  unchanged.

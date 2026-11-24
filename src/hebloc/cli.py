@@ -552,7 +552,7 @@ def _cmd_stats(args: argparse.Namespace) -> int:
     raise SystemExit(f"unknown stats action {args.action!r}")
 
 
-LOC_R2_GROUPS = ("units", "extract", "resolve", "classify", "swap", "stats", "score", "ident", "draw")
+LOC_R2_GROUPS = ("units", "extract", "resolve", "classify", "swap", "stats", "score", "ident", "draw", "diagnose")
 
 
 def _loc_r2_options(q: argparse.ArgumentParser) -> None:
@@ -631,6 +631,25 @@ def _cmd_loc_r2(args: argparse.Namespace) -> int:
               RP.ReportError, S.ScoreError, M.ReleaseRefusal, FileNotFoundError, IDN.IdentError, DR.DrawError,
               BI.BhsaIdentError)
     try:
+        if group == "diagnose":        # D-076: D1 + D2, read-only on every frozen artefact; dev silver only
+            from hebloc.loc import diagnose as DG
+
+            st = M.require_clean(args.dev)
+            ext, bhsa = {}, None
+            for f in map(Path, args.input or []):
+                man = M.read_json(f / "manifest.json")
+                if man.get("ident_override"):
+                    bhsa = f
+                else:
+                    ext[man["corpus"]] = f
+            if not ext:
+                print("REFUSED: loc diagnose run needs --input <G6 extract> (repeat: mikra, modern; the BHSA extract optional)")
+                return 2
+            res = DG.run(ext, bhsa_extract=bhsa, audit_draw=Path(args.draws[0]) if args.draws else None, git=st,
+                         variant=args.variant or "R0")
+            _json(res.get("recommendation") or {"note": "no audit draw given: no recommendation"})
+            print(f"-> {DG.OUT_DIR / (DG.DIAG_VERSION + '-' + (st.get('git_commit') or 'nogit')[:7])}")
+            return 0
         r1_lex = L.load()
         if group == "ident" and action == "freeze":
             st = M.require_clean(args.dev)
@@ -1345,6 +1364,9 @@ def main(argv: list[str] | None = None) -> int:
                                 "supplement / screen / decide (C1 part 2, D-071): the I-1 / I-4 / I-3 rules; "
                                 "freeze (G4, D-072): the decided candidate -> config/ident/ (--ident, --approval); "
                                 "bhsa / bhsa-compare (G6, D-075): the BHSA identification sensitivity run (Mikra)"),
+                               ("diagnose", ["run"],
+                                "D-076: D1 + D2 diagnostic record and robustness views (dev silver, paper, anchor, unlabelled "
+                                "extracts, reported aggregates; never validation / test labels)"),
                                ("draw", ["screen", "review", "template", "audit"],
                                 "Phase C (D-065): id lists for the new SILVER jobs (screen: G3, with Ori's approval)")):
         q = lsub.add_parser(name, help=hlp)

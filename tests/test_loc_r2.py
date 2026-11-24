@@ -1173,3 +1173,39 @@ def test_extract_with_bhsa_override_and_deterministic_classes(r2world):
     s = BI.compare(folder, bfolder, "R0", git=GIT)
     assert {"frozen", "bhsa", "class_changed", "verdict_changed", "conclusion_changes"} <= set(s)
     assert (bfolder / "compare-R0" / "comparison.csv").exists() and verify(bfolder / "compare-R0") == []
+
+
+# ============================================================================================ D-076 (diagnosis)
+def test_diagnose_reads_dev_only_and_do_rule():
+    from hebloc.loc import diagnose as DG
+
+    for split in ("validation", "test"):
+        with pytest.raises(DG.DiagnoseError):
+            DG.read_dev("mikra", split)                                     # never validation / test labels
+    info = {"do_idx": {"3"}, "subj_idx": {"5"}, "suffix": True, "pp_idx": set()}
+    assert DG.do_hit("3", info) == (True, True)
+    assert DG.do_hit("5", info) == (False, True)                            # passive subject index: the scorer's artefact
+    assert DG.do_hit("subject", info) == (True, True) and DG.do_hit("suffix", info) == (True, True)
+    assert DG.do_hit("7", info) == (False, False) and DG.do_hit("3", None) == (False, False)
+    assert DG._frame_class("INSUFFICIENT_EVIDENCE") == "NO_STRONG_EVIDENCE" and DG._frame_class("A/B") == "A/B"
+
+
+def test_diagnose_views_reproduce_primary_identity_and_bootstrap_is_deterministic(r2world):
+    from hebloc.loc import diagnose as DG
+
+    w = r2world
+    m = _extract(w, w["repo"], "lexicon", "base")
+    folder = _folder(w, "base", m)
+    R.resolve(folder, "R0", w["lex"], R.load_config(), git=GIT, noun_types_path=w["types"], progress=False)
+    C.classify(folder, "R0", w["lex"], R.load_config(), git=GIT, progress=False)
+    con = DG._views(folder, "R0")
+    rows, summ = DG.identity_views(con)
+    assert summ["m1_reproduces_primary"] and summ["m1_mismatches"] == []
+    assert all(r["m2"] in ("IDENTITY_ATTESTED", "COUNTEREXAMPLE", "NOT_TESTABLE") for r in rows)
+    crow, csum = DG.class_views(con)
+    assert csum["keys"] == len(crow) and all(r["class_strong"] in ("A", "B", "A/B", "NO_STRONG_EVIDENCE") for r in crow)
+    prof = DG.extract_profile(con)
+    assert prof["decided_AB"] >= prof["decided_by_weak_rules"]
+    items = [{"item_id": f"i{n}", "cap_key": f"k{n % 4}", "abstained": False, "gold_frame": g, "outcome": o}
+             for n, (g, o) in enumerate([("A", "A"), ("B", "UNDETERMINED"), ("A", "B"), ("B", "B"), ("A", "A"), ("B", "A")] * 3)]
+    assert DG.clustered_f1(items) == DG.clustered_f1(items) and DG.clustered_f1(items)["clusters"] == 4
