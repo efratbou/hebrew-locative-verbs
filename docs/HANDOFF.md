@@ -1,10 +1,23 @@
-# Session Handoff: stage 3 — D3 approved (D-077); D3a (pre-registration) done; next D3b; G7 / D4 / EA paused
+# Session Handoff: stage 3 — D3 (D-077): D3a + D3b done (S1 / S2 failed AC2 → off); next D3c; G7 / D4 / EA paused
 
 ## ★ CURRENT POSITION (read first; updated by every `end-of-session`)
 
 - **The ordered workflow is [STAGES.md](STAGES.md).** Every session: `start` (STAGES.md §1) → one stage →
   `end-of-session` (STAGES.md §2: CONTINUE / SEND TO PARTNER / WAIT).
-- **D3 APPROVED (2026-11-24, D-077); D3a DONE (docs only). Next: D3b. G7, D4 and EA stay PAUSED.**
+- **D3b DONE (2026-11-24; Ori accepted the AC2 result). Next: D3c (noun types v2). G7, D4 and EA stay PAUSED.**
+  - **Built:** code `7fbf80e` (local, not pushed): `morph.analyses` / `decide`, the opt-in `extract --extract-version
+    r2.1` (S1 / S2 on Mikra only, by Ori's decision), `loc ident bhsa-morph`, `score` `do_recall_corrected`; 360 tests.
+  - **Regression:** the r2.0 re-extract = `mikra-lexicon-050bcb214f`, table for table.
+  - **AC2** (`data/loc/ident/bhsa-morph/mikra-bhsa-morph-9fd6a6aae6/`): S1 precision 0.805 < 0.95; S2 0.731, active
+    subset 0.571 → fallback scope 0.200 < 0.90.
+    - **Both components are OFF, not tuned or retried.** extract-r2.1 = r2.0 rows + `do_source` / `voice_source`.
+    - Mikra suffix-object recall stays at Dicta's 0.19.
+  - **Records:** D-077 addendum (two transposed hash abbreviations corrected; the files are unchanged);
+    `docs/S56_R2.md` §13.1.
+  - **In D3e:** L1 = L0 for extraction. Any gain must come from D3c / D3d.
+  - **Evaluation build:** `data/loc/mikra/mikra-lexicon-r21-8bcb9d883a` (S1 + S2 on) is the AC2 input only, never the
+    candidate.
+- **D3 APPROVED (2026-11-24, D-077); D3a DONE (docs only).**
   - D3 builds a versioned candidate **r2.1** next to the frozen r2.0 and touches no frozen artefact (hashes in D-077).
     - D3b: `extract-r2.1` (Mikra object suffixes and nif'al voice from lexicon-guided morphology, checked against
       BHSA `prs` / `vs`; AC2: precision ≥ 0.95 / 0.90, else the component is dropped).

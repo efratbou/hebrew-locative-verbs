@@ -70,7 +70,13 @@ delivered; EA on hold, Ori tells Efrat). All annotation stays AI-based.
 - evidence tiers with strong-first classes.
 
 Frozen artefacts stay byte-identical (hashes in D-077). No validation or test read; no push. **D3a (pre-registration)
-DONE; next: D3b.**
+DONE.** **D3b DONE (2026-11-24; Ori accepted):**
+- `extract-r2.1` S1 / S2 (Mikra only, Ori) failed AC2 against BHSA: S1 precision 0.805 < 0.95; S2 0.731, fallback
+  scope 0.200.
+- So both are **OFF, never tuned or retried**: r2.1 extraction = r2.0 rows + source columns.
+- Code `7fbf80e` (local, NOT pushed); `docs/S56_R2.md` §13.1.
+
+**Next: D3c (noun types v2).**
 - **THE ORDERED WORKFLOW IS `docs/STAGES.md`** (both people, through §5 and §6 completion): every session starts with
   `start` (STAGES.md §1: sync, checks, the next eligible stage) and ends with `end-of-session` (STAGES.md §2: update
   the docs, then exactly one of CONTINUE / SEND TO PARTNER / WAIT). One stage per session. Plan files are not durable:

@@ -2070,10 +2070,11 @@ Design: [m6_design.md](m6_design.md).
       - manifest `98fde84f…26e3`;
       - `locative_verbs.yaml` `2c703641…f89a`;
       - `locative_verb_forms.yaml` `cde20d2e…2716`;
-      - `changes.csv` `7d35217f…b9ab`.
+      - `changes.csv` `7d35217f…1ab9` (corrected at D3b: first written `…b9ab`, a transposition).
     - `annotation/gold/VALIDATION_CHOICE.json` `5aba011b…ed5f5`, `FINAL_TEST.json` `2d7897b3…1bb0`, `EXPOSURE.csv`
       `89bce2a6…6a61`;
-    - `annotation/silver/FROZEN_SILVER.json` `268033c5…bcd8`;
+    - `annotation/silver/FROZEN_SILVER.json` `268033c5…cbd8` (corrected at D3b: first written `…bcd8`, a
+      transposition);
     - the pinned protocol files (`git diff --quiet s56-r1.1 HEAD -- <pinned list>`);
     - the frozen extracts `mikra-lexicon-050bcb214f` (manifest `c2ed4d24…7d9e`) and `modern-lexicon-809d3c3aef`
       (manifest `775474ac…8bfdb`), with their roles / classes / reports (`loc verify`);
@@ -2223,3 +2224,51 @@ Design: [m6_design.md](m6_design.md).
   - the hashes above;
   - pinned protocol files = `s56-r1.1`;
   - `src/` and `config/` unchanged (docs only).
+- *Addendum, D3b (2026-11-24; Ori accepted the result in the same session).*
+  - **Scope (Ori, Plan Mode):** S1 and S2 apply to **Mikra only**, the only corpus where AC2 can measure them. On any
+    other corpus extract-r2.1 writes the r2.0 rows plus the source columns (`extract.MORPH_CORPORA`).
+  - **Reading of "every analysis under every member entry" (fixed in the approved plan, before any run):**
+    - each member entry must have at least one analysis of the host, else no decision;
+    - `~` partners are not entries and are ignored.
+  - **Code:** local commit `7fbf80e` (not pushed).
+    - `morph.analyses()` / `decide()` read one generator. `forms()` is unchanged: its golden sha256 `908386f5…4810` was
+      recorded before the refactor and is tested.
+    - `extract --extract-version r2.1` (`--s2-scope`, `--no-s1`): S2 runs before the arguments, S1 after them; the
+      columns `do_source` / `voice_source` are added.
+    - `hebloc.loc.bhsa_morph` + `loc ident bhsa-morph`.
+    - `score` `extraction.do_recall_corrected`.
+    - 360 tests.
+  - **AC1 part:** the r2.0 Mikra re-extract has the same id `mikra-lexicon-050bcb214f`, and its instances and
+    arguments tables equal the frozen ones.
+  - **The evaluation build** `mikra-lexicon-r21-8bcb9d883a` (S1 on, S2 all):
+    - S1 added 583 suffix objects, and S2 decided 26 voices (12 changed);
+    - every changed row has a morph source, and the arguments of untouched instances are identical;
+    - a repeat build is byte-identical.
+  - **AC2 result** (`data/loc/ident/bhsa-morph/mikra-bhsa-morph-9fd6a6aae6/`; 11,851 aligned instances):
+
+    | Measure | Precision | Recall |
+    |---|---|---|
+    | Dicta's suffix flag (baseline) | 0.748 (220/294) | 0.189 |
+    | S1 | **0.805** (462/574) | 0.396 |
+    | Dicta ∪ S1 | 0.786 | 0.584 |
+    | S2, all decisions | 0.731 (19/26) | — |
+    | S2, active-lemma tokens | 0.571 (4/7) → the fallback applies | — |
+    | S2, `unknown` / `mixed` scope | **0.200** (1/5) | — |
+
+    → **S1 OFF** (< 0.95) and **S2 OFF** (< 0.90 in the fallback scope). The pre-registered extract-r2.1 flags are
+    `s1 = false`, `s2_scope = off`, so on Mikra r2.1 = the r2.0 rows plus the source columns.
+  - **Causes (descriptive only; nothing was re-decided):**
+    - S1:
+      - 95 of its 112 errors are finite verbs without a suffix. The generator reads a cohortative ה as a suffix
+        (אזמרה, ואשלחה) and some nif'al forms as imperfect + suffix.
+      - 13 errors are non-verbs (identification errors).
+      - 86 of the 112 errors are on keys with a `~` partner. On keys without one, precision is still 0.939 (399/425)
+        < 0.95: the outcome does not depend on the reading above.
+    - S2: all 7 errors are `passive` on BHSA qal forms.
+  - **Ori's decision:** the result is accepted; both components stay off. They are **not tuned or retried** (D-077:
+    "a failing component is switched off, never tuned"). D3c is next (AUTO). D4, G7 and EA stay paused; no push.
+  - **Correction:** two abbreviated hashes above were transposed (`changes.csv`, `FROZEN_SILVER.json`).
+    - The files are unchanged: `config/` and `annotation/` show no diff from `ef1414a`.
+    - The frozen ident manifest records `changes.csv` in full as `7d35217f…471ab9`.
+    - `FROZEN_SILVER.json` was last committed in `0f23d7e`.
+    - Every other D-077 hash matched.
