@@ -1507,6 +1507,7 @@ def test_d3c_noun_type_registry(tmp_path):
     from hebloc.loc import nouns as N
 
     assert N.types_file("v1") == N.NOUN_TYPES_PATH                    # the frozen v1 (O3) matches its registered sha
+    assert N.types_file("v2") == N.NOUN_TYPES_V2_PATH                 # the approved v2 (D3c) matches its registered sha
     f = tmp_path / "nt.yaml"
     f.write_text("nouns: []\n", encoding="utf-8")
     reg = {"v2": {"path": f, "decision": "t", "sha256": None}}
@@ -1561,9 +1562,15 @@ def test_d3c_r3_coverage_cut():
     assert all(N.CUT_R3[c] == {"coverage": 0.95, "max_rows": 2000} for c in ("hazal", "medieval", "haskala", "modern"))
 
 
-def test_d3c_resolve_refuses_unregistered_v2(r21world):
+def test_d3c_resolve_refuses_unregistered_or_changed_v2(r21world, monkeypatch):
+    from hebloc.loc import nouns as N
+
     m, _, _ = _x21(r21world, "off", version="r2.1", s1=False, s2_scope="off")
     folder = r21world["tmp"] / "off" / "mikra" / m["output_id"]
+    monkeypatch.setitem(N.NOUN_TYPE_VERSIONS, "v2", {**N.NOUN_TYPE_VERSIONS["v2"], "sha256": None})
     with pytest.raises(R.ResolveError, match="not registered"):
+        R.resolve(folder, "R0", r21world["lex"], R.load_config(), git=GIT, progress=False, noun_types="v2")
+    monkeypatch.setitem(N.NOUN_TYPE_VERSIONS, "v2", {**N.NOUN_TYPE_VERSIONS["v2"], "sha256": "0" * 64})
+    with pytest.raises(R.ResolveError, match="differs"):
         R.resolve(folder, "R0", r21world["lex"], R.load_config(), git=GIT, progress=False, noun_types="v2")
     assert not (folder / "roles-R0.ntv2").exists()

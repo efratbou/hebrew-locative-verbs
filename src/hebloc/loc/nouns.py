@@ -239,7 +239,9 @@ NOUN_TYPES_V2_PATH = CONFIG_DIR / "noun_types_v2.yaml"
 NOUN_TYPE_VERSIONS = {
     "v1": {"path": NOUN_TYPES_PATH, "decision": "O3 (D-061)",
            "sha256": "88fb829e997efa8eceeed0c2316e15f87a0fa365fe52218f2f3d632322ee6b99"},
-    "v2": {"path": NOUN_TYPES_V2_PATH, "decision": "D-077 (D3c)", "sha256": None},
+    # D3c (2026-11-24, approved by Ori): the 5 r2 jobs (O3 order) + noun-mikra-r3 under conflict rule v2
+    "v2": {"path": NOUN_TYPES_V2_PATH, "decision": "D-077 (D3c)",
+           "sha256": "c9ddbac692a5774825c6d970909261714cb3cdab9688f790708ac0c9d15c7d69"},
 }
 LIST_VERSION_R3 = "nouns-r3"
 #: D-077 cuts of the nouns-r3 lists (lemmas absent from v1 only): Mikra every untyped lemma; the others 95% of the
