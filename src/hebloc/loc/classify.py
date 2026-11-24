@@ -16,6 +16,17 @@ only ``function_use`` tokens, never whole lemmas) x k (1 primary; 2, 3 sensitivi
   no PP in that role, so they never decide identity; other PPs alongside are not counterexamples (fn 15). The
   residual family OTHER is compared by its exact preposition (``OTHER:עם`` is not ``OTHER:תחת``; D-060).
 - The prepositions are read here only as OUTCOMES of instances whose roles were decided without them (rule zero).
+
+CLASSIFY-R2.1 (D-077, D3d) is used exactly when the roles were written by resolver-r2.1. The classify version follows
+the roles: r2.0 roles get classify-r2.0, unchanged.
+- **Strong-first class.** At each k, if a key has at least one strong-tier A / B instance, the class is the same
+  precedence applied to its strong counts. Otherwise the class comes from its weak counts, with
+  ``class_basis = weak_only`` when there is weak A / B evidence. With no A / B evidence the result is that of r2.0.
+- **Added columns.** ``class_all_evidence`` is the r2.0 class on all evidence. ``n_a_strong`` / ``n_b_strong`` /
+  ``n_a_weak`` / ``n_b_weak`` give the evidence counts.
+- **Identity.** ``identity_verdict_m2`` uses strict families with at least 2 role-PP instances, as in
+  ``diagnose.identity_views``. The identity logic is unchanged: verdicts only for the (strong-first) A/B class, and
+  families only from complementary instances.
 """
 
 from __future__ import annotations
@@ -27,11 +38,13 @@ import pyarrow as pa
 from hebloc.loc import METHODOLOGY
 from hebloc.loc.lexicon import Lexicon
 from hebloc.loc.manifest import write_csv, write_manifest
-from hebloc.loc.resolve import _lst, _parts, _q, resolver_id
+from hebloc.loc.resolve import RESOLVER_VERSION, RESOLVER_VERSION_R21, _lst, _parts, _q, resolver_id
 from hebloc.loc.source import connect
 from hebloc.store.io import atomic_write_parquet, file_sha256, read_json
 
 CLASSIFY_VERSION = "classify-r2.0"
+CLASSIFY_VERSION_R21 = "classify-r2.1"
+IDENTITY_M2 = 2
 CLASSES = ("A/B", "A", "B", "NON_LOCATIVE", "AMBIGUOUS", "INSUFFICIENT_EVIDENCE")
 LEVELS = {"unit": "unit_id", "lemma": "verb_key"}
 VIEWS = {"full": "in_full_view", "curated": "in_curated_view"}
@@ -62,16 +75,42 @@ def _identity_sql(fa: str, fb: str) -> str:
             f"WHEN len({fa}) > 0 AND len({fb}) > 0 THEN 'COUNTEREXAMPLE' ELSE 'NOT_TESTABLE' END")
 
 
+def _r21_profile_sql(kcol: str, where: str) -> tuple[str, str, str, str]:
+    """classify-r2.1 additions to the profile query: the m = 2 family table, the tier counts and their columns."""
+    fam2_cte = f""",
+                    fam2 AS (SELECT key, list_distinct(list(f) FILTER (WHERE outcome = 'A' AND n >= {IDENTITY_M2})) AS fa2,
+                                    list_distinct(list(f) FILTER (WHERE outcome = 'B' AND n >= {IDENTITY_M2})) AS fb2
+                             FROM (SELECT {kcol} AS key, rp.outcome AS outcome, rp.p_family AS f, count(*) AS n
+                                   FROM j JOIN rp USING (instance_id) WHERE {where} GROUP BY ALL) GROUP BY key)"""
+    counts = (" count(*) FILTER (WHERE outcome = 'A' AND tier = 'strong') AS n_a_strong,"
+              " count(*) FILTER (WHERE outcome = 'B' AND tier = 'strong') AS n_b_strong,"
+              " count(*) FILTER (WHERE outcome = 'A' AND tier = 'weak') AS n_a_weak,"
+              " count(*) FILTER (WHERE outcome = 'B' AND tier = 'weak') AS n_b_weak,")
+    cols = (", coalesce(any_value(fam2.fa2), []::VARCHAR[]) AS fa2, coalesce(any_value(fam2.fb2), []::VARCHAR[]) AS fb2")
+    return fam2_cte, counts, cols, " LEFT JOIN fam2 USING (key)"
+
+
 def _ids(cond: str) -> str:
     return (f"(list(instance_id ORDER BY sha256('{ID_SALT}' || instance_id)) FILTER (WHERE {cond}))")
 
 
 def classify(extract_folder: Path, variant: str, lex: Lexicon, cfg: dict, *, git: dict, progress: bool = True) -> dict:
+    """Classes of ``roles-<variant>`` written to ``classes-<variant>``; ``variant`` is a roles tag (``R0``, ``R0.ntv2``,
+    ``R0.r21.ntv2``, D-077). The version follows the roles' resolver; ``cfg`` must be that resolver's config."""
     folder = Path(extract_folder)
     xman = read_json(folder / "manifest.json")
     rfolder = folder / f"roles-{variant}"
     if not (rfolder / "manifest.json").exists():
         raise ClassifyError(f"no roles for {variant} in {folder} (run: hebloc loc resolve)")
+    rman = read_json(rfolder / "manifest.json")
+    rversion = rman.get("resolver_version", RESOLVER_VERSION)
+    if rversion not in (RESOLVER_VERSION, RESOLVER_VERSION_R21):
+        raise ClassifyError(f"roles-{variant}: unknown resolver version {rversion!r}")
+    if (cfg.get("meta") or {}).get("version") != rversion:
+        raise ClassifyError(f"roles-{variant} were written by {rversion}; the config given is "
+                            f"{(cfg.get('meta') or {}).get('version')!r} (load_config(resolver=...))")
+    r21 = rversion == RESOLVER_VERSION_R21
+    rid = rman.get("resolver_id") or resolver_id(variant)
     out = folder / f"classes-{variant}"
     if (out / "manifest.json").exists():
         raise ClassifyError(f"{out} already exists")
@@ -83,7 +122,8 @@ def classify(extract_folder: Path, variant: str, lex: Lexicon, cfg: dict, *, git
     con.execute(f"CREATE OR REPLACE TEMP VIEW roles AS SELECT * FROM read_parquet({_lst(_parts(rfolder, 'roles'))})")
     con.execute("""CREATE OR REPLACE TEMP TABLE j AS
         SELECT i.instance_id, i.unit_id, i.verb_key, i.in_lexicon, i.paper_class, i.in_full_view, i.in_curated_view,
-               i.function_class, i.function_use, i.has_do, i.signature, r.outcome, r.reason, r.locatum_arg_idx, r.location_arg_idx
+               i.function_class, i.function_use, i.has_do, i.signature, r.outcome, r.reason, r.locatum_arg_idx, r.location_arg_idx"""
+                + (", r.tier" if r21 else "") + """
         FROM inst i JOIN roles r USING (instance_id)""")
     # the PP in the deciding role of a FULL frame instance: the Location in A, the Locatum in B
     # identity compares families; the residual OTHER bucket is compared by its exact preposition (עם is not תחת)
@@ -101,6 +141,7 @@ def classify(extract_folder: Path, variant: str, lex: Lexicon, cfg: dict, *, git
                 if progress:
                     print(f"  classify {variant}: {level} / {view} / {scope}", flush=True)
                 where = f"{vcol} AND {scond}"
+                fam2_cte, r21_counts, fam2_cols, fam2_join = _r21_profile_sql(kcol, where) if r21 else ("", "", "", "")
                 prof = con.sql(f"""
                     WITH s AS (SELECT {kcol} AS key, * FROM j WHERE {where}),
                     fam AS (SELECT {kcol} AS key, list_distinct(list(rp.p_family) FILTER (WHERE rp.outcome = 'A')) AS fa,
@@ -110,14 +151,14 @@ def classify(extract_folder: Path, variant: str, lex: Lexicon, cfg: dict, *, git
                                    count(*) FILTER (WHERE rp.outcome = 'B' AND rp.p_exact = 'מן') AS b_min_full,
                                    count(*) FILTER (WHERE rp.outcome = 'B' AND rp.p_exact = 'מ') AS b_min_prefix,
                                    {_ids("rp.outcome = 'A'")}[1:3] AS ids_a_pp, {_ids("rp.outcome = 'B'")}[1:3] AS ids_b_pp
-                            FROM j JOIN rp USING (instance_id) WHERE {where} GROUP BY 1)
+                            FROM j JOIN rp USING (instance_id) WHERE {where} GROUP BY 1){fam2_cte}
                     SELECT s.key, count(*) AS n_tokens, count(*) FILTER (WHERE has_do) AS n_with_object,
                            count(*) FILTER (WHERE outcome = 'A') AS n_a, count(*) FILTER (WHERE outcome = 'B') AS n_b,
                            count(*) FILTER (WHERE outcome = 'NON_LOCATIVE') AS n_nonlocative,
                            count(*) FILTER (WHERE outcome = 'AMBIGUOUS') AS n_ambiguous,
                            count(*) FILTER (WHERE outcome = 'UNDETERMINED') AS n_undetermined,
                            count(*) FILTER (WHERE reason = 'partitive') AS n_a_partitive,
-                           count(*) FILTER (WHERE reason = 'bare_np') AS n_b_bare_np,
+                           count(*) FILTER (WHERE reason = 'bare_np') AS n_b_bare_np,{r21_counts}
                            count(*) FILTER (WHERE function_use) AS n_function_use,
                            string_agg(DISTINCT function_class, '|' ORDER BY function_class) AS function_class, bool_or(in_lexicon) AS in_lexicon,
                            min(paper_class) AS paper_class,
@@ -128,8 +169,8 @@ def classify(extract_folder: Path, variant: str, lex: Lexicon, cfg: dict, *, git
                            coalesce(any_value(fam.fa), []::VARCHAR[]) AS fa, coalesce(any_value(fam.fb), []::VARCHAR[]) AS fb,
                            coalesce(any_value(fam.a_min_full), 0) AS a_min_full, coalesce(any_value(fam.a_min_prefix), 0) AS a_min_prefix,
                            coalesce(any_value(fam.b_min_full), 0) AS b_min_full, coalesce(any_value(fam.b_min_prefix), 0) AS b_min_prefix,
-                           coalesce(any_value(fam.ids_a_pp), []::VARCHAR[]) AS ids_a_pp, coalesce(any_value(fam.ids_b_pp), []::VARCHAR[]) AS ids_b_pp
-                    FROM s LEFT JOIN fam USING (key) GROUP BY s.key""").to_arrow_table()
+                           coalesce(any_value(fam.ids_a_pp), []::VARCHAR[]) AS ids_a_pp, coalesce(any_value(fam.ids_b_pp), []::VARCHAR[]) AS ids_b_pp{fam2_cols}
+                    FROM s LEFT JOIN fam USING (key){fam2_join} GROUP BY s.key""").to_arrow_table()
                 con.register("prof", prof)
                 if scope == "all":
                     tabs["verb_profiles"].append(con.sql(f"""SELECT '{level}' AS level, '{view}' AS view, key AS verb_key, n_tokens, n_with_object,
@@ -139,15 +180,25 @@ def classify(extract_folder: Path, variant: str, lex: Lexicon, cfg: dict, *, git
                     cls, basis = _class_sql("n_a", "n_b", "n_nonlocative", "n_ambiguous", "n_with_object", k, m)
                     cls_np, _ = _class_sql("(n_a - n_a_partitive)", "n_b", "n_nonlocative", "n_ambiguous", "n_with_object", k, m)
                     fa_l = "list_distinct(list_concat(fa, CASE WHEN list_contains(fa, 'AL') THEN ['B'] ELSE []::VARCHAR[] END))"
+                    cls_x, basis_x, c_extra, sel_cae, sel_counts, sel_m2 = cls, basis, "", "", "", ""
+                    if r21:             # D-077: strong-first; the r2.0 class kept as class_all_evidence
+                        sa = "(CASE WHEN n_a_strong + n_b_strong > 0 THEN n_a_strong ELSE n_a_weak END)"
+                        sb = "(CASE WHEN n_a_strong + n_b_strong > 0 THEN n_b_strong ELSE n_b_weak END)"
+                        cls_x, basis_x = _class_sql(sa, sb, "n_nonlocative", "n_ambiguous", "n_with_object", k, m)
+                        basis_x = (f"CASE WHEN n_a_strong + n_b_strong = 0 AND n_a_weak + n_b_weak > 0 THEN 'weak_only' "
+                                   f"ELSE {basis_x} END")
+                        c_extra, sel_cae = f", {cls} AS class_all_evidence", " class_all_evidence,"
+                        sel_counts = " n_a_strong, n_b_strong, n_a_weak, n_b_weak,"
+                        sel_m2 = f"\n                               CASE WHEN class = 'A/B' THEN {_identity_sql('fa2', 'fb2')} END AS identity_verdict_m2,"
                     tabs["verb_classes"].append(con.sql(f"""
-                        WITH c AS (SELECT *, {cls} AS class, {basis} AS class_basis, {cls_np} AS class_without_partitive FROM prof)
-                        SELECT '{level}' AS level, '{view}' AS view, '{scope}' AS scope, {k} AS k, key AS verb_key, class, class_basis,
-                               class_without_partitive, n_tokens, n_with_object, n_a, n_b, n_nonlocative, n_ambiguous, n_undetermined,
+                        WITH c AS (SELECT *, {cls_x} AS class, {basis_x} AS class_basis, {cls_np} AS class_without_partitive{c_extra} FROM prof)
+                        SELECT '{level}' AS level, '{view}' AS view, '{scope}' AS scope, {k} AS k, key AS verb_key, class, class_basis,{sel_cae}
+                               class_without_partitive, n_tokens, n_with_object, n_a, n_b,{sel_counts} n_nonlocative, n_ambiguous, n_undetermined,
                                n_a_partitive, n_b_bare_np, n_function_use, function_class, in_lexicon, paper_class,
                                CASE WHEN n_a + n_b + n_nonlocative > 0 THEN n_nonlocative / (n_a + n_b + n_nonlocative) END AS nonlocative_share,
                                CASE WHEN paper_class IN ('A', 'A/B', 'B') THEN true WHEN paper_class IS NULL THEN NULL ELSE false END AS paper_comparable,
                                CASE WHEN paper_class IN ('A', 'A/B', 'B') AND class IN ('A', 'A/B', 'B') THEN class = paper_class END AS agrees_with_paper,
-                               CASE WHEN class = 'A/B' THEN {_identity_sql('fa', 'fb')} END AS identity_verdict,
+                               CASE WHEN class = 'A/B' THEN {_identity_sql('fa', 'fb')} END AS identity_verdict,{sel_m2}
                                CASE WHEN class = 'A/B' THEN array_to_string(list_sort(list_intersect(fa, fb)), '|') END AS identity_family,
                                CASE WHEN class = 'A/B' THEN {_identity_sql(fa_l, 'fb')} END AS identity_verdict_al_as_b,
                                CASE WHEN class = 'A/B' THEN array_to_string(list_sort(list_intersect({fa_l}, fb)), '|') END AS identity_family_al_as_b,
@@ -196,10 +247,11 @@ def classify(extract_folder: Path, variant: str, lex: Lexicon, cfg: dict, *, git
     vc = (out / "verb_classes.parquet").as_posix()
     summary = con.sql(f"""SELECT class, count(*) FROM read_parquet('{vc}') WHERE level = 'unit' AND view = 'full' AND scope = 'all'
                           AND k = 1 GROUP BY 1 ORDER BY 1""").fetchall()
-    return write_manifest(out, what=f"verb classes, identity and swap test ({resolver_id(variant)})", git=git,
+    return write_manifest(out, what=f"verb classes, identity and swap test ({rid})", git=git,
                           source={"extract": xman.get("output_id"), "extract_manifest_sha256": file_sha256(folder / "manifest.json"),
                                   "roles_manifest_sha256": file_sha256(rfolder / "manifest.json")},
-                          extra={"classify_version": CLASSIFY_VERSION, "resolver_id": resolver_id(variant), "k": ks,
+                          extra={"classify_version": CLASSIFY_VERSION_R21 if r21 else CLASSIFY_VERSION, "resolver_id": rid, "k": ks,
+                                 **({"class_rule": "strong_first", "identity_m2": IDENTITY_M2, "decision": "D-077 (D3d)"} if r21 else {}),
                                  "primary_k": cfg["classes"]["primary_k"], "nonlocative_min_examined": m,
                                  "config_sha256": cfg["_sha256"], "rows": written,
                                  "classes_unit_full_all_k1": {c: n for c, n in summary}})

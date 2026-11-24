@@ -1,0 +1,33 @@
+# The candidate resolver r2.1 (D-077, D3d). Only Ori edits this file. config/locative_resolver.yaml (resolver-r2.0)
+# stays the default and is byte-identical.
+#
+# PRE-REGISTERED in D-077 before any r2.1 run. Instance OUTCOMES are those of resolver-r2.0. r2.1 adds:
+#   - the reason `complementary` split into `complementary_two_sided` (the DO and the chosen PP both typed, i.e. a
+#     noun type other than UNCLEAR, ANIMATE included) and `complementary_one_sided` (one of the two UNCLEAR);
+#   - a column `tier` (strong / weak; NULL for NON_LOCATIVE, AMBIGUOUS, UNDETERMINED);
+#   - strong-first classes in classify r2.1 (a key's strong A / B evidence decides when it has any; otherwise its weak
+#     evidence, class_basis = weak_only).
+# Rule zero (D-059 P7) is unchanged: tiers are read from the reason only, never from a preposition.
+# Every other section has exactly the values of resolver-r2.0 (tested). R0 only: R1 / R2 are not developed (D-077).
+meta:
+  methodology: S56-v1
+  version: resolver-r2.1
+  decision: D-077 (D3d)
+  status: pre-registered
+  base: resolver-r2.0 (config/locative_resolver.yaml)
+variants: [R0, R1, R2]        # the r2.0 list (kept equal); resolver-r2.1 itself runs R0 only
+induced_location:
+  verbs: [ישב, עמד, הלך, בא, יצא, נכנס, עלה, ירד, שכב, גר, חנה, נסע, רץ, ברח, עבר, שב, חזר, נפל, קם, טייל, התגורר,
+          התיישב, שהה, נשאר, הגיע, ישן, לן, צעד, נדד, עף, טס, שט, זחל, קפץ, נח, התהלך, הסתובב, התאכסן]
+  min_count: 3
+  min_share: 0.5
+partitive:
+  transitive_min_do_share: 0.2
+classes:
+  k: [1, 2, 3]
+  primary_k: 1
+  nonlocative_min_examined: 20
+tiers:
+  strong: [complementary_two_sided, complementary_one_sided, bare_np]
+  weak: [do_only_location, do_only_locatum, do_only_location_multi_pp, do_only_locatum_multi_pp, partitive]
+  class_rule: strong_first     # >= 1 strong A/B instance -> class from strong counts; else weak counts (weak_only)

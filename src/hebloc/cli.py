@@ -599,6 +599,12 @@ def _loc_r2_options(q: argparse.ArgumentParser) -> None:
     q.add_argument("--noun-types", default=None, choices=["v1", "v2"],
                    help="resolve (D-077): a registered noun-type file, verified on use (v2 -> roles-<variant>.ntv2); "
                         "omitted = config/noun_types.yaml as before")
+    q.add_argument("--resolver", default="r2.0", choices=["r2.0", "r2.1"],
+                   help="resolve (D-077): r2.0 (default, unchanged) or the candidate r2.1 (tiers; R0 only) -> roles-R0.r21[.ntv2]")
+    q.add_argument("--roles", default=None,
+                   help="classify / swap / stats / score / diagnose / draw / ident bhsa-compare (D-077): the roles folder tag "
+                        "<R0|R1|R2>[.r21][.ntv2] (e.g. R0.ntv2, R0.r21.ntv2); omitted = --variant (the r2.0 + v1 folders); "
+                        "score with --roles: dev only")
     q.add_argument("--from-extract", default=None,
                    help="nouns list (D-077): a nouns-r3 list from this pre-registered extract-r2.1 lexicon output")
     q.add_argument("--jobs", action="append", default=None,
@@ -615,6 +621,19 @@ def _loc_folder(args: argparse.Namespace) -> "Path":
     if not args.input or len(args.input) != 1:
         raise SystemExit("REFUSED: give exactly one --input <extractor output folder>")
     return Path(args.input[0])
+
+
+def _roles_tag(args: argparse.Namespace) -> str:
+    """D-077: the roles folder tag (``--roles``), else ``--variant`` (default R0). Both given must name one variant."""
+    from hebloc.loc import resolve as R
+
+    tag = getattr(args, "roles", None)
+    if tag is None:
+        return args.variant or "R0"
+    p = R.parse_roles(tag)
+    if args.variant and args.variant != p["variant"]:
+        raise R.ResolveError(f"--roles {tag} and --variant {args.variant} name different variants")
+    return tag
 
 
 def _cmd_loc_r2(args: argparse.Namespace) -> int:
@@ -659,10 +678,11 @@ def _cmd_loc_r2(args: argparse.Namespace) -> int:
             if not ext:
                 print("REFUSED: loc diagnose run needs --input <G6 extract> (repeat: mikra, modern; the BHSA extract optional)")
                 return 2
+            tag = _roles_tag(args)
             res = DG.run(ext, bhsa_extract=bhsa, audit_draw=Path(args.draws[0]) if args.draws else None, git=st,
-                         variant=args.variant or "R0")
+                         variant=tag)
             _json(res.get("recommendation") or {"note": "no audit draw given: no recommendation"})
-            print(f"-> {DG.OUT_DIR / (DG.DIAG_VERSION + '-' + (st.get('git_commit') or 'nogit')[:7])}")
+            print(f"-> {DG.OUT_DIR / DG.run_id(st, tag)}")
             return 0
         r1_lex = L.load()
         if group == "ident" and action == "freeze":
@@ -742,8 +762,9 @@ def _cmd_loc_r2(args: argparse.Namespace) -> int:
             if not args.input or len(args.input) != 2:
                 print("REFUSED: ident bhsa-compare needs --input <frozen extract> --input <BHSA extract>")
                 return 2
-            _json(BI.compare(Path(args.input[0]), Path(args.input[1]), args.variant or "R0", git=st))
-            print(f"-> {Path(args.input[1]) / ('compare-' + (args.variant or 'R0'))}")
+            tag = _roles_tag(args)
+            _json(BI.compare(Path(args.input[0]), Path(args.input[1]), tag, git=st))
+            print(f"-> {Path(args.input[1]) / ('compare-' + tag)}")
             return 0
         if group == "ident" and action == "bhsa-morph":
             from hebloc.loc import bhsa_morph as BM
@@ -792,11 +813,11 @@ def _cmd_loc_r2(args: argparse.Namespace) -> int:
             st = M.require_clean(args.dev)
             folder = _loc_folder(args)
             if action == "review":
-                m = DR.review(folder, args.variant or "R0", git=st)
+                m = DR.review(folder, _roles_tag(args), git=st)
             elif action == "template":
                 m = DR.template(folder, git=st)
             else:
-                m = DR.audit(folder, args.variant or "R0", git=st)
+                m = DR.audit(folder, _roles_tag(args), git=st)
             print(f"{action} draw {m['draw_id']}: {m['n_items']} items; items_sha256 {m['items_sha256']}")
             print(f"-> {DR.DRAWS_DIR / action / m['corpus'] / m['draw_id']}")
             return 0
@@ -809,6 +830,15 @@ def _cmd_loc_r2(args: argparse.Namespace) -> int:
             _json(r)
             return 0 if r["ok"] else 1
         if group == "score":
+            # D-077: a --roles folder (the D3 candidates) is scored on dev only; the ledgers keep the r2.0 variants
+            if args.roles is not None:
+                if args.choose or args.final_test or (args.split or "dev") != "dev":
+                    print("REFUSED: score --roles is dev only (no --choose, no --final-test, no validation / test split; D-077)")
+                    return 2
+                if args.label_source != "silver":
+                    print("REFUSED: score --roles reads the dev SILVER only (D-077)")
+                    return 2
+            sel = {"variants": (_roles_tag(args),)} if args.roles is not None else {}
             if args.choose:
                 folders = {}
                 for f in args.input or []:
@@ -824,20 +854,25 @@ def _cmd_loc_r2(args: argparse.Namespace) -> int:
                 print("REFUSED: the paper examples are Mikra only")
                 return 2
             if args.errors:
-                m = S.write_errors(corpus, folder, Path(args.errors), git=M.git_state(), paper=args.paper)
+                m = S.write_errors(corpus, folder, Path(args.errors), git=M.git_state(), paper=args.paper, **sel)
                 print(f"error table: {m['n_items']} items ({m['n_identified']} identified) -> {Path(args.errors) / 'errors.csv'}")
             if args.paper:
-                _json(S.score_paper(folder))
+                _json(S.score_paper(folder, **sel))
                 return 0
-            r = S.score(corpus, args.split or "dev", folder, final_test=args.final_test, label_source=args.label_source)
+            r = S.score(corpus, args.split or "dev", folder, final_test=args.final_test, label_source=args.label_source, **sel)
             _json({k: ({n: {kk: vv for kk, vv in e.items() if not kk.startswith("_")} for n, e in v.items()} if k == "sets" else v)
                    for k, v in r.items()})
             return 0
         if group in ("resolve", "classify", "swap", "stats"):
             folder = _loc_folder(args)
             st = M.require_clean(args.dev)
-            cfg = R.load_config()
+            if group == "resolve" and args.roles is not None:
+                print("REFUSED: resolve takes --variant, --resolver and --noun-types (the folder name follows from them)")
+                return 2
             variant = args.variant or "R0"
+            tag = _roles_tag(args)
+            # D-077: resolve uses the --resolver config; the others use the config of the resolver that wrote roles-<tag>
+            cfg = R.load_config(resolver=args.resolver if group == "resolve" else R.roles_resolver(folder, tag))
             if group == "resolve":
                 ind = None
                 if variant in ("R1", "R2"):
@@ -847,18 +882,18 @@ def _cmd_loc_r2(args: argparse.Namespace) -> int:
                         print(f"induced scores: {m['n_location']} LOCATION nouns of {m['n_nouns_scored']} scored -> {src / 'induced'}")
                     ind = src / "induced"
                 m = R.resolve(folder, variant, lex, cfg, git=st, induced_folder=ind, noun_types=args.noun_types)
-                print(f"{m['resolver_id']}: {m['outcomes']} -> {folder / R.roles_dirname(variant, args.noun_types)}")
+                print(f"{m['resolver_id']}: {m['outcomes']} -> {folder / R.roles_dirname(variant, args.noun_types, args.resolver)}")
                 return 0
             if group == "classify":
-                m = C.classify(folder, variant, lex, cfg, git=st)
-                print(f"classes ({m['resolver_id']}, unit level, full view, k = 1): {m['classes_unit_full_all_k1']} -> {folder / ('classes-' + variant)}")
+                m = C.classify(folder, tag, lex, cfg, git=st)
+                print(f"classes ({m['resolver_id']}, unit level, full view, k = 1): {m['classes_unit_full_all_k1']} -> {folder / ('classes-' + tag)}")
                 return 0
             if group == "swap":
                 import duckdb
 
-                f = folder / f"classes-{variant}" / "swap_candidates.parquet"
+                f = folder / f"classes-{tag}" / "swap_candidates.parquet"
                 if not f.exists():
-                    print(f"REFUSED: no swap candidates for {variant} (run: hebloc loc classify)")
+                    print(f"REFUSED: no swap candidates for {tag} (run: hebloc loc classify)")
                     return 2
                 rows = duckdb.sql(f"SELECT verb_key, p_family, n_swap_nouns, swap_nouns FROM read_parquet('{f.as_posix()}') "
                                   "WHERE level = 'unit' AND view = 'full' ORDER BY n_swap_nouns DESC LIMIT 25").fetchall()
@@ -866,8 +901,8 @@ def _cmd_loc_r2(args: argparse.Namespace) -> int:
                     print(f"  {r[0]:24} {r[1]:6} {r[2]:5}  {', '.join(r[3][:8])}")
                 print(f"(all rows: {f})")
                 return 0
-            m = RP.report(folder, variant, lex, git=st)
-            print(f"§5.7 tables (PROVISIONAL): {m['tables']} -> {folder / ('report-' + variant)}")
+            m = RP.report(folder, tag, lex, git=st)
+            print(f"§5.7 tables (PROVISIONAL): {m['tables']} -> {folder / ('report-' + tag)}")
             return 0
         source = Source.make(args.source, args.package)
         if group == "draw" and action == "screen":

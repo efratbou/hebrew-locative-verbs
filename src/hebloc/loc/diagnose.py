@@ -41,7 +41,8 @@ OUT_DIR = DATA_DIR / "loc" / "diagnose"
 G6_DIR = DATA_DIR / "loc" / "g6"
 PRIMARY = "level = 'unit' AND view = 'full' AND scope = 'all' AND k = 1"
 WEAK_REASONS = ("do_only_location", "do_only_locatum", "do_only_location_multi_pp", "do_only_locatum_multi_pp", "partitive")
-STRONG_REASONS = ("complementary", "bare_np")
+# D-077: resolver-r2.1 splits "complementary" (both new reasons are strong; they never occur in r2.0 roles)
+STRONG_REASONS = ("complementary", "bare_np", "complementary_two_sided", "complementary_one_sided")
 BOOT_N = 2000
 BOOT_SEED = 76
 NOUN_TYPE_UND = ("animate_or_unclear_pair", "do_only_untyped", "same_inherent_type")
@@ -459,10 +460,16 @@ CRITERIA = {"C1": "share of the audit items decided by a weak rule or whose key'
             "rule": "C1 or C2 -> 'improve first (D3), then a smaller re-drawn audit'; else 'run EA now' (D-076)"}
 
 
+def run_id(git: dict, variant: str = "R0") -> str:
+    """``diagnose-d076-<commit>`` (the D-076 id, unchanged for R0); D-077: ``-<roles tag>`` added for any other tag."""
+    return f"{DIAG_VERSION}-{(git.get('git_commit') or 'nogit')[:7]}" + ("" if variant == "R0" else f"-{variant}")
+
+
 def run(extracts: dict[str, Path], *, bhsa_extract: Path | None, audit_draw: Path | None, git: dict, variant: str = "R0",
         out_root: Path = OUT_DIR) -> dict:
-    """D1 + D2 in one pass. ``extracts``: corpus -> the G6 extract folder (classes-<variant> required)."""
-    rid = f"{DIAG_VERSION}-{(git.get('git_commit') or 'nogit')[:7]}"
+    """D1 + D2 in one pass. ``extracts``: corpus -> the G6 extract folder (classes-<variant> required). ``variant`` may
+    be a roles tag (D-077, e.g. ``R0.r21.ntv2``); the reported validation / test aggregates are those of its variant."""
+    rid = run_id(git, variant)
     out = Path(out_root) / rid
     if (out / "manifest.json").exists():
         raise DiagnoseError(f"{out} already exists")
@@ -493,7 +500,7 @@ def run(extracts: dict[str, Path], *, bhsa_extract: Path | None, audit_draw: Pat
         res["bhsa"] = {"extract": read_json(Path(bhsa_extract) / "manifest.json").get("output_id"), "identity_views": isum,
                        "class_views": csum, "extract_profile": extract_profile(con)}
         write_csv(pa.Table.from_pylist(ir), out / "identity_views_mikra_bhsa.csv")
-    res["aggregates"] = aggregates(variant)
+    res["aggregates"] = aggregates(variant.split(".")[0])
     if audit_draw is not None and "mikra" in extracts:
         ap = audit_profile(audit_draw, extracts["mikra"], ident_rows_by["mikra"], class_rows_by["mikra"], variant)
         write_csv(pa.Table.from_pylist(ap.pop("_rows")), out / "audit_profile_mikra.csv")

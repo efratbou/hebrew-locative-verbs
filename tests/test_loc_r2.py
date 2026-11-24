@@ -360,13 +360,9 @@ def test_resolver_reads_no_preposition():
         assert b not in sql, b
 
 
-def test_rule_zero_by_permuting_every_preposition(r2world):
-    """Shuffle the prepositions of every PP (and the extractor's lone_min_complement that derives from them): no
-    outcome changes except partitive-decided ones, and those never enter the identity test."""
-    w = r2world
-    m = _extract(w, w["repo"], "all-verbs", "a")
-    folder = _folder(w, "a", m)
-    perm = w["tmp"] / "perm" / folder.name
+def _permuted_copy(w, folder: Path, sub: str = "perm") -> Path:
+    """A copy of an extract with every PP's preposition changed (and lone_min_complement re-derived from them)."""
+    perm = w["tmp"] / sub / folder.name
     shutil.copytree(folder, perm)
     rng = random.Random(7)
     for f in sorted((perm / "arguments").glob("*.parquet")):
@@ -387,6 +383,16 @@ def test_rule_zero_by_permuting_every_preposition(r2world):
             r["lone_min_complement"] = (r["do_kind"] == "none" and len(pp) == 1 and pp[0]["p_family"] == "MIN"
                                         and not r["has_bare_np"] and r["voice"] not in ("passive", "middle"))
         pq.write_table(pa.Table.from_pylist(rows, schema=X.INSTANCES_SCHEMA), f)
+    return perm
+
+
+def test_rule_zero_by_permuting_every_preposition(r2world):
+    """Shuffle the prepositions of every PP (and the extractor's lone_min_complement that derives from them): no
+    outcome changes except partitive-decided ones, and those never enter the identity test."""
+    w = r2world
+    m = _extract(w, w["repo"], "all-verbs", "a")
+    folder = _folder(w, "a", m)
+    perm = _permuted_copy(w, folder)
     base = _resolve_all(w, folder, ("R0",))["R0"]
     shuf = _resolve_all(w, perm, ("R0",))["R0"]
     for k, r in base.items():
@@ -1574,3 +1580,302 @@ def test_d3c_resolve_refuses_unregistered_or_changed_v2(r21world, monkeypatch):
     with pytest.raises(R.ResolveError, match="differs"):
         R.resolve(folder, "R0", r21world["lex"], R.load_config(), git=GIT, progress=False, noun_types="v2")
     assert not (folder / "roles-R0.ntv2").exists()
+
+
+# ============================================================================================ D3d (D-077): resolver / classify r2.1
+#: sha256 of the r2.0 decision / typing SQL, recorded before D3d (the r2.0 byte-regression, with the real-data check)
+R20_DECIDE_SHA = {"R0": "3b0bfdb731c742124d95a08af71c784c5abbf17349c297b95f4506e761946d07",
+                  "R1": "2c383b17b13ffd112b6c9d043d30ab1f1321dcbfe02c1a72cea2b77484f037bf",
+                  "R2": "347b7e803a82d4ce627a2bb693623ffd2d13850a72dd340a1aa1a6256eaa2caf"}
+R20_TYPES_SHA = {"R0": "a61c63f35ab3dfdd75eaec5e77fd290a8225f296b95396e2650bef829e9871e4",
+                 "R1": "fae01a65b8f922401766819f6775f19eb0df0b043923e0dd0ac442ecce561b9b",
+                 "R2": "892cd69b6ea83fe9521517abfc6da16820c36ea3dbbd7cb413eb15285a0188cb"}
+_DET = {"prefix": "ה", "prefix_upos": ["DET"]}
+
+
+def _d3d_sentences() -> list[list[tuple]]:
+    """One rule per unit (1..14). Types: מיכל / עיר / בית LOCATION, מים / ספר / דם LOCATUM, איש ANIMATE; כסף, זהב untyped."""
+    V = lambda f, l: (f, l, "VERB", -1, "root", {})  # noqa: E731
+    ACC = lambda h: ("את", "את", "ADP", h, "case:acc", {})  # noqa: E731
+    return [
+        [V("מילא", "מילא"), ACC(2), ("המיכל", "מיכל", "NOUN", 0, "obj", _DET)],                                   # 1 do_only_location
+        [V("שלח", "שלח"), ACC(2), ("הספר", "ספר", "NOUN", 0, "obj", _DET)],                                       # 2 do_only_locatum
+        [V("שלח", "שלח"), ACC(2), ("העיר", "עיר", "NOUN", 0, "obj", _DET), ("אל", "אל", "ADP", 4, "case", {}),
+         ("כסף", "כסף", "NOUN", 0, "obl", {}), ("אל", "אל", "ADP", 6, "case", {}), ("זהב", "זהב", "NOUN", 0, "obl", {})],  # 3 _multi_pp
+        [V("מילא", "מילא"), ACC(2), ("המיכל", "מיכל", "NOUN", 0, "obj", _DET), ("מים", "מים", "NOUN", 0, "xcomp", {}),
+         ("דם", "דם", "NOUN", 0, "xcomp", {})],                                                                    # 4 multiple_bare_np
+        [V("שלח", "שלח"), ACC(2), ("הספר", "ספר", "NOUN", 0, "obj", _DET), ("אל", "אל", "ADP", 4, "case", {}),
+         ("המים", "מים", "NOUN", 0, "obl", _DET)],                                                                 # 5 same_inherent_type
+        [V("מילא", "מילא"), ACC(2), ("המיכל", "מיכל", "NOUN", 0, "obj", _DET),
+         ("בכסף", "כסף", "NOUN", 0, "obl", {"prefix": "ב", "prefix_upos": ["ADP"]})],                              # 6 one-sided B
+        [V("שלח", "שלח"), ACC(2), ("האיש", "איש", "NOUN", 0, "obj", _DET), ("אל", "אל", "ADP", 4, "case", {}),
+         ("העיר", "עיר", "NOUN", 0, "obl", _DET)],                                                                 # 7 two-sided A (ANIMATE)
+        [V("שלח", "שלח"), ACC(2), ("הספר", "ספר", "NOUN", 0, "obj", _DET), ("אל", "אל", "ADP", 4, "case", {}),
+         ("העיר", "עיר", "NOUN", 0, "obl", _DET)],                                                                 # 8 two-sided A
+        [V("מילא", "מילא"), ACC(2), ("המיכל", "מיכל", "NOUN", 0, "obj", _DET), ("מים", "מים", "NOUN", 0, "xcomp", {})],  # 9 bare_np
+        [V("מילא", "מילא"), ("מן", "מן", "ADP", 2, "case", {}), ("הדם", "דם", "NOUN", 0, "obl", _DET)],           # 10 partitive
+        [V("שלח", "שלח"), ACC(2), ("האיש", "איש", "NOUN", 0, "obj", _DET), ("אל", "אל", "ADP", 4, "case", {}),
+         ("כסף", "כסף", "NOUN", 0, "obl", {})],                                                                    # 11 animate_or_unclear_pair
+        [V("הניח", "הניח"), ACC(2), ("הספר", "ספר", "NOUN", 0, "obj", _DET)],                                     # 12 weak only (non-lexicon)
+        [V("אכל", "אכל"), ACC(2), ("הכסף", "כסף", "NOUN", 0, "obj", _DET)],                                       # 13 do_only_untyped
+        [V("שלח", "שלח"), ACC(2), ("העיר", "עיר", "NOUN", 0, "obj", _DET),
+         ("בספר", "ספר", "NOUN", 0, "obl", {"prefix": "ב", "prefix_upos": ["ADP"]})],                              # 14 two-sided B
+    ]
+
+
+D3D_EXPECTED = {  # unit: (outcome, r2.0 reason, r2.1 reason, tier)
+    1: ("B", "do_only_location", "do_only_location", "weak"),
+    2: ("A", "do_only_locatum", "do_only_locatum", "weak"),
+    3: ("B", "do_only_location_multi_pp", "do_only_location_multi_pp", "weak"),
+    4: ("AMBIGUOUS", "multiple_bare_np", "multiple_bare_np", None),
+    5: ("AMBIGUOUS", "same_inherent_type", "same_inherent_type", None),
+    6: ("B", "complementary", "complementary_one_sided", "strong"),
+    7: ("A", "complementary", "complementary_two_sided", "strong"),
+    8: ("A", "complementary", "complementary_two_sided", "strong"),
+    9: ("B", "bare_np", "bare_np", "strong"),
+    10: ("A", "partitive", "partitive", "weak"),
+    11: ("UNDETERMINED", "animate_or_unclear_pair", "animate_or_unclear_pair", None),
+    12: ("A", "do_only_locatum", "do_only_locatum", "weak"),
+    13: ("UNDETERMINED", "do_only_untyped", "do_only_untyped", None),
+    14: ("B", "complementary", "complementary_two_sided", "strong"),
+}
+
+
+@pytest.fixture()
+def d3dworld(tmp_path, monkeypatch):
+    monkeypatch.setattr(G, "FROZEN_SAMPLES", {})
+    return _build_world(tmp_path, sentences=_d3d_sentences())
+
+
+def _resolve_r(w, folder: Path, resolver: str) -> dict[str, dict]:
+    cfg = R.load_config(resolver=resolver)
+    R.resolve(folder, "R0", w["lex"], cfg, git=GIT, noun_types_path=w["types"], progress=False)
+    return {r["instance_id"]: r for r in _table(folder / R.roles_dirname("R0", None, resolver), "roles")}
+
+
+def _unit(u: int) -> str:
+    return f"mikra:d0:{u}:0|0|0"
+
+
+def _unreason(r: str) -> str:
+    return "complementary" if r in ("complementary_two_sided", "complementary_one_sided") else r
+
+
+def test_d3d_r20_sql_is_byte_identical():
+    import hashlib
+
+    h = lambda s: hashlib.sha256(s.encode()).hexdigest()  # noqa: E731
+    for v in R.VARIANTS:
+        assert h(R._decide_sql(v, 0.2)) == h(R._decide_sql(v, 0.2, "r2.0")) == R20_DECIDE_SHA[v], v
+        assert h(R._types_sql(v != "R0", v == "R2")) == R20_TYPES_SHA[v], v
+    with pytest.raises(R.ResolveError, match="resolver must be"):
+        R._decide_sql("R0", 0.2, "r9")
+
+
+def test_d3d_every_rule_and_its_tier(d3dworld):
+    w = d3dworld
+    folder = _folder(w, "a", _extract(w, w["repo"], "all-verbs", "a"))
+    r20, r21 = _resolve_r(w, folder, "r2.0"), _resolve_r(w, folder, "r2.1")
+    for u, (o, why20, why21, tier) in D3D_EXPECTED.items():
+        a, b = r20[_unit(u)], r21[_unit(u)]
+        assert (a["outcome"], a["reason"]) == (o, why20), u
+        assert (b["outcome"], b["reason"], b["tier"]) == (o, why21, tier), u
+        assert "tier" not in a
+    assert r20[_unit(3)]["location_arg_idx"] is not None and r20[_unit(3)]["locatum_arg_idx"] is None
+    assert r21[_unit(7)]["do_type"] == "ANIMATE" and r21[_unit(7)]["pp_type"] == "LOCATION"   # ANIMATE counts as typed
+    assert r21[_unit(6)]["pp_type"] == "UNCLEAR"
+    man = json.loads((folder / "roles-R0.r21" / "manifest.json").read_text(encoding="utf-8"))
+    assert man["resolver_version"] == R.RESOLVER_VERSION_R21 and man["resolver_id"] == "rules-R0@s56-v1+r2.1"
+    assert man["tiers"]["strong"] == list(R.STRONG_REASONS_R21) and man["tier_counts"] == {"-": 4, "strong": 5, "weak": 5}
+    assert verify(folder / "roles-R0.r21") == []
+
+
+@pytest.mark.parametrize("world", ["r2world", "d3dworld"])
+def test_d3d_outcomes_unchanged_and_tier_defined_by_the_reason(world, request):
+    w = request.getfixturevalue(world)
+    folder = _folder(w, "a", _extract(w, w["repo"], "all-verbs", "a"))
+    r20, r21 = _resolve_r(w, folder, "r2.0"), _resolve_r(w, folder, "r2.1")
+    assert set(r20) == set(r21) and r20
+    cols = ("outcome", "locatum_arg_idx", "location_arg_idx", "decided_by", "do_type", "pp_type")
+    for k, a in r20.items():
+        b = r21[k]
+        assert tuple(a[c] for c in cols) == tuple(b[c] for c in cols), k
+        assert _unreason(b["reason"]) == a["reason"], k
+        exp = ("strong" if b["reason"] in R.STRONG_REASONS_R21 else "weak" if b["reason"] in R.WEAK_REASONS_R21 else None)
+        assert b["tier"] == (exp if b["outcome"] in ("A", "B") else None), k
+        if a["reason"] == "complementary":
+            two = b["do_type"] not in (None, "UNCLEAR") and b["pp_type"] not in (None, "UNCLEAR")
+            assert b["reason"] == ("complementary_two_sided" if two else "complementary_one_sided"), k
+    if world == "r2world":        # the R0 suffix object of unit 9 is UNCLEAR: one-sided
+        assert r21[_unit(9)]["reason"] == "complementary_one_sided" and r21[_unit(1)]["reason"] == "complementary_two_sided"
+
+
+def test_d3d_resolver_r21_reads_no_preposition():
+    banned = {"p_exact", "p_family", "signature", "flags"}
+    sql = R._types_sql(False, False) + R._decide_sql("R0", 0.2, "r2.1")
+    for b in banned:
+        assert b not in sql, b
+
+
+@pytest.mark.parametrize("world", ["r2world", "d3dworld"])
+def test_d3d_rule_zero_r21_by_permuting_every_preposition(world, request):
+    w = request.getfixturevalue(world)
+    folder = _folder(w, "a", _extract(w, w["repo"], "all-verbs", "a"))
+    perm = _permuted_copy(w, folder)
+    base, shuf = _resolve_r(w, folder, "r2.1"), _resolve_r(w, perm, "r2.1")
+    for k, r in base.items():
+        s = shuf[k]
+        if "partitive" in r["decided_by"] or "partitive" in s["decided_by"] or "partitive_guard" in r["decided_by"] + s["decided_by"]:
+            assert r["location_arg_idx"] is None and s["location_arg_idx"] is None
+            continue
+        assert (r["outcome"], r["reason"], r["tier"], r["locatum_arg_idx"], r["location_arg_idx"]) == \
+               (s["outcome"], s["reason"], s["tier"], s["locatum_arg_idx"], s["location_arg_idx"]), k
+
+
+def test_d3d_config_r21_equals_r20_apart_from_meta_and_tiers(tmp_path):
+    a, b = R.load_config(), R.load_config(resolver="r2.1")
+    for k in ("variants", "induced_location", "partitive", "classes"):
+        assert a[k] == b[k], k
+    assert {k for k in b if not k.startswith("_")} - {k for k in a if not k.startswith("_")} == {"tiers"}
+    assert (a["_resolver"], b["_resolver"]) == ("r2.0", "r2.1") and b["meta"]["version"] == R.RESOLVER_VERSION_R21
+    txt = R.CONFIG_PATH_R21.read_text(encoding="utf-8")
+    bad = tmp_path / "bad.yaml"
+    bad.write_text(txt.replace("version: resolver-r2.1", "version: resolver-r2.0"), encoding="utf-8")
+    with pytest.raises(R.ResolveError, match="meta.version"):
+        R.load_config(bad, resolver="r2.1")
+    bad.write_text(txt.replace(", partitive]", "]"), encoding="utf-8")
+    with pytest.raises(R.ResolveError, match="tiers differ"):
+        R.load_config(bad, resolver="r2.1")
+    with pytest.raises(R.ResolveError, match="meta.version"):
+        R.load_config(R.CONFIG_PATH, resolver="r2.1")
+    with pytest.raises(R.ResolveError, match="resolver must be"):
+        R.load_config(resolver="r9")
+
+
+def test_d3d_r21_is_r0_only_and_classify_needs_the_matching_config(d3dworld):
+    w = d3dworld
+    folder = _folder(w, "a", _extract(w, w["repo"], "all-verbs", "a"))
+    for v in ("R1", "R2"):
+        with pytest.raises(R.ResolveError, match="R0 only"):
+            R.resolve(folder, v, w["lex"], R.load_config(resolver="r2.1"), git=GIT, noun_types_path=w["types"], progress=False)
+    _resolve_r(w, folder, "r2.1")
+    with pytest.raises(C.ClassifyError, match="written by resolver-r2.1"):
+        C.classify(folder, "R0.r21", w["lex"], R.load_config(), git=GIT, progress=False)
+    with pytest.raises(C.ClassifyError, match="no roles"):
+        C.classify(folder, "R0.r21.ntv2", w["lex"], R.load_config(resolver="r2.1"), git=GIT, progress=False)
+    assert R.roles_resolver(folder, "R0.r21") == "r2.1"
+    with pytest.raises(R.ResolveError, match="no roles"):
+        R.roles_resolver(folder, "R0")
+
+
+def _classes(folder: Path, tag: str) -> list[dict]:
+    return pq.read_table(folder / f"classes-{tag}" / "verb_classes.parquet").to_pylist()
+
+
+def test_d3d_classify_strong_first(d3dworld):
+    from hebloc.loc import diagnose as DG
+
+    w = d3dworld
+    folder = _folder(w, "a", _extract(w, w["repo"], "all-verbs", "a"))
+    _resolve_r(w, folder, "r2.0")
+    _resolve_r(w, folder, "r2.1")
+    C.classify(folder, "R0", w["lex"], R.load_config(), git=GIT, progress=False)
+    m = C.classify(folder, "R0.r21", w["lex"], R.load_config(resolver="r2.1"), git=GIT, progress=False)
+    assert m["classify_version"] == C.CLASSIFY_VERSION_R21 and m["class_rule"] == "strong_first"
+    assert m["resolver_id"] == "rules-R0@s56-v1+r2.1" and verify(folder / "classes-R0.r21") == []
+    old, new = _classes(folder, "R0"), _classes(folder, "R0.r21")
+    sel = lambda r: (r["level"], r["view"], r["scope"], r["k"], r["verb_key"])  # noqa: E731
+    assert [sel(r) for r in old] == [sel(r) for r in new]
+    for a, b in zip(old, new):                         # the r2.0 class is kept; the counts add up
+        assert b["class_all_evidence"] == a["class"] and b["n_a"] == a["n_a"] and b["n_b"] == a["n_b"]
+        assert b["n_a"] == b["n_a_strong"] + b["n_a_weak"] and b["n_b"] == b["n_b_strong"] + b["n_b_weak"]
+        if b["n_a"] + b["n_b"] == 0:                   # no A / B evidence: exactly r2.0
+            assert (b["class"], b["class_basis"]) == (a["class"], a["class_basis"])
+        assert "class_all_evidence" not in a and "identity_verdict_m2" not in a
+    k1 = {r["verb_key"]: r for r in new if (r["level"], r["view"], r["scope"], r["k"]) == ("unit", "full", "all", 1)}
+    k2 ={r["verb_key"]: r for r in new if (r["level"], r["view"], r["scope"], r["k"]) == ("unit", "full", "all", 2)}
+    milla = k1["מלא.I"]                                # strong B (6, 9), weak A (10) + weak B (1)
+    assert (milla["class"], milla["class_all_evidence"]) == ("B", "A/B") and milla["class_basis"] == "B>=k,no_A"
+    assert (milla["n_a_strong"], milla["n_b_strong"], milla["n_a_weak"], milla["n_b_weak"]) == (0, 2, 1, 1)
+    shlh = next(k for k in k1 if "שלח" in k)         # strong A (7, 8) + strong B (14): A/B
+    assert k1[shlh]["class"] == "A/B" and k1[shlh]["identity_verdict"] is not None
+    assert k1[shlh]["identity_verdict_m2"] == "NOT_TESTABLE"         # the B family rests on one instance
+    assert (k2[shlh]["class"], k2[shlh]["class_basis"], k2[shlh]["class_all_evidence"]) == \
+           ("INSUFFICIENT_EVIDENCE", "frames_below_k", "A/B")          # reading 5: strong counts decide at k = 2
+    hnh = next(k for k in k1 if "הניח" in k)          # weak evidence only
+    assert (k1[hnh]["class"], k1[hnh]["class_basis"], k1[hnh]["class_all_evidence"]) == ("A", "weak_only", "A")
+    akl = next(k for k in k1 if "אכל" in k)           # no A / B at all: as r2.0
+    assert k1[akl]["class"] == k1[akl]["class_all_evidence"] == "INSUFFICIENT_EVIDENCE"
+    rows, _ = DG.identity_views(DG._views(folder, "R0.r21"))   # m = 1 / 2 = the D2 view (a) definition
+    assert rows and all(r["m1"] == r["primary"] for r in rows)
+    for r in rows:
+        assert r["m2"] == k1[r["verb_key"]]["identity_verdict_m2"], r["verb_key"]
+
+
+def test_d3d_classify_r20_unchanged_on_r20_roles(r2world):
+    """classify on r2.0 roles: the same columns and rows as before D3d (no r2.1 column)."""
+    w = r2world
+    folder = _folder(w, "a", _extract(w, w["repo"], "all-verbs", "a"))
+    _resolve_all(w, folder, ("R0",))
+    m = C.classify(folder, "R0", w["lex"], R.load_config(), git=GIT, progress=False)
+    assert m["classify_version"] == C.CLASSIFY_VERSION and m["resolver_id"] == R.resolver_id("R0") and "class_rule" not in m
+    cols = pq.read_schema(folder / "classes-R0" / "verb_classes.parquet").names
+    assert cols[:8] == ["level", "view", "scope", "k", "verb_key", "class", "class_basis", "class_without_partitive"]
+    assert not {"class_all_evidence", "n_a_strong", "identity_verdict_m2", "fa2"} & set(cols)
+
+
+def test_d3d_roles_tags_and_folders():
+    assert R.roles_dirname("R0", "v2", "r2.1") == "roles-R0.r21.ntv2" and R.roles_dirname("R0", None, "r2.1") == "roles-R0.r21"
+    assert R.roles_dirname("R0") == "roles-R0" and R.roles_dirname("R0", "v2") == "roles-R0.ntv2"
+    assert R.parse_roles("R0.r21.ntv2") == {"variant": "R0", "resolver": "r2.1", "noun_types": "v2"}
+    assert R.parse_roles("R2") == {"variant": "R2", "resolver": "r2.0", "noun_types": "v1"}
+    for bad in ("R3", "R0.ntv2.r21", "R0.r22", "", "roles-R0"):
+        with pytest.raises(R.ResolveError, match="expected"):
+            R.parse_roles(bad)
+    from argparse import Namespace
+
+    from hebloc import cli
+    from hebloc.loc import diagnose as DG
+
+    assert cli._roles_tag(Namespace(roles=None, variant=None)) == "R0"
+    assert cli._roles_tag(Namespace(roles="R0.r21.ntv2", variant="R0")) == "R0.r21.ntv2"
+    with pytest.raises(R.ResolveError, match="different variants"):
+        cli._roles_tag(Namespace(roles="R0.r21", variant="R1"))
+    assert DG.run_id({"git_commit": "a0e6678xyz"}) == "diagnose-d076-a0e6678"            # the D-076 id is unchanged
+    assert DG.run_id({"git_commit": "a0e6678xyz"}, "R0.r21.ntv2") == "diagnose-d076-a0e6678-R0.r21.ntv2"
+    assert {"complementary_two_sided", "complementary_one_sided"} <= set(DG.STRONG_REASONS)
+
+
+def test_d3d_score_roles_is_dev_only(tmp_path):
+    from hebloc import cli
+
+    f = str(tmp_path / "x")
+    for extra in (["--choose"], ["--final-test"], ["--split", "validation"], ["--split", "test"],
+                  ["--label-source", "human"]):
+        assert cli.main(["loc", "score", "--input", f, "--roles", "R0.r21.ntv2", *extra]) == 2, extra
+    assert cli.main(["loc", "score", "--input", f, "--roles", "R9"]) == 2
+    assert cli.main(["loc", "score", "--input", f, "--roles", "R0.r21", "--variant", "R1"]) == 2
+
+
+def test_d3d_score_reads_a_roles_folder(d3dworld):
+    w = d3dworld
+    folder = _folder(w, "a", _extract(w, w["repo"], "all-verbs", "a"))
+    _resolve_r(w, folder, "r2.1")
+    gd = w["tmp"] / "goldfiles"
+    _gold_file(gd, "mikra", "dev", [{"item_id": "MI0001", "instance_key": _unit(8), "split": "dev", "is_target_verb": "Y",
+                                     "locative": "Y", "frame": "A", "do": "2", "pps": "4:אל"}])
+    r = S.score("mikra", "dev", folder, gold_dir=gd, variants=("R0.r21",), label_source="human")
+    assert list(r["sets"]["full"]["variants"]) == ["R0.r21"] and r["sets"]["full"]["variants"]["R0.r21"]["A"]["tp"] == 1
+
+
+def test_d3d_r21_resolve_is_deterministic(d3dworld):
+    w = d3dworld
+    folder = _folder(w, "a", _extract(w, w["repo"], "all-verbs", "a"))
+    copy = w["tmp"] / "copy" / folder.name
+    shutil.copytree(folder, copy)
+    _resolve_r(w, folder, "r2.1")
+    _resolve_r(w, copy, "r2.1")
+    for f in sorted((folder / "roles-R0.r21" / "roles").glob("*")):
+        assert file_sha256(f) == file_sha256(copy / "roles-R0.r21" / "roles" / f.name), f.name
+    with pytest.raises(R.ResolveError, match="already exists"):
+        _resolve_r(w, folder, "r2.1")

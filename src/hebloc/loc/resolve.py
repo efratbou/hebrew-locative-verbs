@@ -18,10 +18,20 @@ ORDER (fixed; S56-v1 §5.4): structural rules -> noun types -> complementary inf
    AMBIGUOUS (D-059 P7); one typed PP -> that PP; no typed PP -> the PP if it is the only one.
 4. DO only: LOCATION -> B, LOCATUM -> A, else UNDETERMINED.
 Outcomes: A / B / NON_LOCATIVE / AMBIGUOUS / UNDETERMINED, always with a ``reason`` and ``decided_by``; never forced.
+
+RESOLVER-R2.1 (D-077, D3d; opt-in, R0 only, ``config/locative_resolver_r2.1.yaml``). The instance outcomes are those of
+r2.0 (same SQL). Only two things are added after the decision:
+- ``complementary`` splits into ``complementary_two_sided`` (the DO and the chosen PP both typed, i.e. a noun type
+  other than UNCLEAR, ANIMATE included) and ``complementary_one_sided``;
+- a column ``tier``, read from the reason only: ``strong`` (complementary, bare NP), ``weak`` (DO only, partitive), or
+  NULL (NON_LOCATIVE, AMBIGUOUS, UNDETERMINED).
+
+No preposition is read.
 """
 
 from __future__ import annotations
 
+import re
 from pathlib import Path
 
 import pyarrow as pa
@@ -38,6 +48,17 @@ from hebloc.store.io import atomic_write_parquet, file_sha256, read_json
 
 RESOLVER_VERSION = "resolver-r2.0"
 CONFIG_PATH = CONFIG_DIR / "locative_resolver.yaml"
+# D-077 (D3d): the candidate r2.1, next to the frozen r2.0 (which stays the default)
+RESOLVER_VERSION_R21 = "resolver-r2.1"
+CONFIG_PATH_R21 = CONFIG_DIR / "locative_resolver_r2.1.yaml"
+RESOLVERS = {"r2.0": {"version": RESOLVER_VERSION, "config": CONFIG_PATH},
+             "r2.1": {"version": RESOLVER_VERSION_R21, "config": CONFIG_PATH_R21}}
+#: r2.1 evidence tiers (D-077; = the D-076 view (b) definition), read from the reason only
+STRONG_REASONS_R21 = ("complementary_two_sided", "complementary_one_sided", "bare_np")
+WEAK_REASONS_R21 = ("do_only_location", "do_only_locatum", "do_only_location_multi_pp", "do_only_locatum_multi_pp",
+                    "partitive")
+#: a roles folder tag: roles-<variant>[.r21][.ntv2] (classes-<tag>, report-<tag>, ...)
+ROLES_TAG_RE = re.compile(r"^(R[012])(\.r21)?(\.ntv2)?$")
 VARIANTS = ("R0", "R1", "R2")
 OUTCOMES = ("A", "B", "NON_LOCATIVE", "AMBIGUOUS", "UNDETERMINED")
 #: rule zero: the ONLY columns the resolver reads (no p_exact, p_family, signature, flags)
@@ -47,6 +68,7 @@ ARGUMENT_COLUMNS = ("instance_id", "arg_idx", "slot", "do_kind", "head_lemma", "
 ROLES_SCHEMA = pa.schema([("instance_id", pa.string()), ("resolver_id", pa.string()), ("outcome", pa.string()),
                           ("reason", pa.string()), ("locatum_arg_idx", pa.int32()), ("location_arg_idx", pa.int32()),
                           ("decided_by", pa.list_(pa.string())), ("do_type", pa.string()), ("pp_type", pa.string())])
+ROLES_SCHEMA_R21 = ROLES_SCHEMA.append(pa.field("tier", pa.string()))
 INDUCED_SCHEMA = pa.schema([("lemma", pa.string()), ("n_loc", pa.int64()), ("n_obj", pa.int64()), ("share", pa.float64()),
                             ("induced_type", pa.string())])
 
@@ -55,17 +77,57 @@ class ResolveError(Exception):
     pass
 
 
-def resolver_id(variant: str) -> str:
-    return f"rules-{variant}@{METHODOLOGY.lower()}"
+def resolver_id(variant: str, resolver: str = "r2.0") -> str:
+    return f"rules-{variant}@{METHODOLOGY.lower()}" + ("" if resolver == "r2.0" else f"+{resolver}")
 
 
-def load_config(path: Path = CONFIG_PATH) -> dict:
+def load_config(path: Path | None = None, *, resolver: str = "r2.0") -> dict:
+    """The resolver config of ``resolver`` (r2.0 = ``config/locative_resolver.yaml``, the default; r2.1 = D-077).
+    Its ``meta.version`` must be the code's version; r2.1's tier lists must be the code's (refused otherwise)."""
+    if resolver not in RESOLVERS:
+        raise ResolveError(f"resolver must be one of {sorted(RESOLVERS)}")
+    path = Path(path) if path is not None else RESOLVERS[resolver]["config"]
     raw = yaml.safe_load(Path(path).read_text(encoding="utf-8")) or {}
     for k in ("induced_location", "partitive", "classes"):
         if k not in raw:
             raise ResolveError(f"{path}: missing section {k!r}")
+    version = (raw.get("meta") or {}).get("version")
+    if version != RESOLVERS[resolver]["version"]:
+        raise ResolveError(f"{path}: meta.version {version!r} is not {RESOLVERS[resolver]['version']!r}")
+    if resolver == "r2.1":
+        t = raw.get("tiers") or {}
+        if (tuple(t.get("strong") or ()), tuple(t.get("weak") or ()), t.get("class_rule")) != \
+                (STRONG_REASONS_R21, WEAK_REASONS_R21, "strong_first"):
+            raise ResolveError(f"{path}: the tiers differ from the pre-registered ones (D-077)")
     raw["_sha256"] = file_sha256(Path(path))
+    raw["_resolver"] = resolver
     return raw
+
+
+def roles_tag(variant: str, noun_types: str | None = None, resolver: str = "r2.0") -> str:
+    """``<variant>[.r21][.ntv2]``: the suffix of ``roles-`` / ``classes-`` / ``report-`` folders (D-077)."""
+    return variant + (".r21" if resolver == "r2.1" else "") + (".ntv2" if noun_types == "v2" else "")
+
+
+def parse_roles(tag: str) -> dict:
+    """A roles tag -> {variant, resolver, noun_types}; refused unless it matches ``ROLES_TAG_RE``."""
+    m = ROLES_TAG_RE.match(tag or "")
+    if not m:
+        raise ResolveError(f"--roles {tag!r}: expected <R0|R1|R2>[.r21][.ntv2] (e.g. R0, R0.ntv2, R0.r21.ntv2)")
+    return {"variant": m.group(1), "resolver": "r2.1" if m.group(2) else "r2.0", "noun_types": "v2" if m.group(3) else "v1"}
+
+
+def roles_resolver(extract_folder: Path, tag: str) -> str:
+    """The resolver (r2.0 / r2.1) that wrote ``roles-<tag>``, read from its manifest (refused if it disagrees with the
+    tag or the folder is missing)."""
+    f = Path(extract_folder) / f"roles-{tag}" / "manifest.json"
+    if not f.exists():
+        raise ResolveError(f"no roles-{tag} in {extract_folder} (run: hebloc loc resolve)")
+    version = read_json(f).get("resolver_version", RESOLVER_VERSION)
+    found = next((k for k, v in RESOLVERS.items() if v["version"] == version), None)
+    if found is None or found != parse_roles(tag)["resolver"]:
+        raise ResolveError(f"roles-{tag} was written by {version!r}, which does not match the tag")
+    return found
 
 
 def _parts(folder: Path, table: str) -> list[Path]:
@@ -142,8 +204,10 @@ def _types_sql(r1: bool, r2: bool) -> str:
              LEFT JOIN nt t2 ON t2.lemma = a.ante_lemma LEFT JOIN ind s2 ON s2.lemma = a.ante_lemma) x"""
 
 
-def _decide_sql(variant: str, t_min: float) -> str:
-    rid = resolver_id(variant)
+def _decide_sql(variant: str, t_min: float, resolver: str = "r2.0") -> str:
+    """The decision SQL. r2.0: unchanged (byte-identical, tested). r2.1: the same decision, then the reason split and
+    the tier (from the reason and the resolver's own DO / PP types only; rule zero)."""
+    rid = resolver_id(variant, resolver)
     S = "struct_pack(o := {o}, r := {r}, lt := {lt}::INTEGER, lc := {lc}::INTEGER, d := {d})"
 
     def st(o, r, lt="NULL", lc="NULL", d="[]::VARCHAR[]"):
@@ -153,7 +217,7 @@ def _decide_sql(variant: str, t_min: float) -> str:
     do_ex = extra.format(a="d_ante", i="d_ind")
     pair_ex = extra.format(a="d_ante OR p_ante", i="d_ind OR p_ind")
     pp_ex = extra.format(a="o_ante", i="o_ind")
-    return f"""
+    body = f"""
     CREATE OR REPLACE TEMP TABLE d1 AS
       SELECT * FROM (SELECT atyp.*, row_number() OVER (PARTITION BY instance_id ORDER BY CASE do_kind WHEN 'noun' THEN 0
                      WHEN 'pronoun' THEN 1 WHEN 'suffix' THEN 2 ELSE 3 END, arg_idx) AS rk FROM atyp WHERE slot IN ('DO', 'PASSIVE_SUBJ')) WHERE rk = 1;
@@ -208,26 +272,51 @@ def _decide_sql(variant: str, t_min: float) -> str:
       WHEN has_do THEN {st('UNDETERMINED', 'do_only_untyped')}
       WHEN n_pp >= 1 THEN {st('UNDETERMINED', 'no_object')}
       ELSE {st('UNDETERMINED', 'no_arguments')} END AS x
-    FROM pf;
+    FROM pf;"""
+    final = f"""
     SELECT instance_id, {_q(rid)} AS resolver_id, x.o AS outcome,
            CASE WHEN x.r IN ('do_only_location', 'do_only_locatum') AND npp >= 2
                 THEN x.r || '_multi_pp' ELSE x.r END AS reason,
            x.lt AS locatum_arg_idx, x.lc AS location_arg_idx, x.d AS decided_by, do_type, pp_type
-    FROM res ORDER BY instance_id"""
+    FROM res"""
+    if resolver == "r2.0":
+        return body + final + " ORDER BY instance_id"
+    if resolver != "r2.1":
+        raise ResolveError(f"resolver must be one of {sorted(RESOLVERS)}")
+    strong = ", ".join(_q(r) for r in STRONG_REASONS_R21)
+    weak = ", ".join(_q(r) for r in WEAK_REASONS_R21)
+    return body + f"""
+    SELECT instance_id, resolver_id, outcome, reason, locatum_arg_idx, location_arg_idx, decided_by, do_type, pp_type,
+           CASE WHEN outcome IN ('A', 'B') AND reason IN ({strong}) THEN 'strong'
+                WHEN outcome IN ('A', 'B') AND reason IN ({weak}) THEN 'weak' END AS tier
+    FROM (SELECT instance_id, resolver_id, outcome,
+                 CASE WHEN reason = 'complementary' THEN
+                        CASE WHEN coalesce(do_type, 'UNCLEAR') <> 'UNCLEAR' AND coalesce(pp_type, 'UNCLEAR') <> 'UNCLEAR'
+                             THEN 'complementary_two_sided' ELSE 'complementary_one_sided' END
+                      ELSE reason END AS reason,
+                 locatum_arg_idx, location_arg_idx, decided_by, do_type, pp_type
+          FROM ({final}))
+    ORDER BY instance_id"""
 
 
-def roles_dirname(variant: str, noun_types: str | None = None) -> str:
-    """``roles-<variant>`` (r2.0 + noun types v1, the legacy name); D-077: ``.ntv2`` when noun types v2 are used."""
-    return f"roles-{variant}" + (".ntv2" if noun_types == "v2" else "")
+def roles_dirname(variant: str, noun_types: str | None = None, resolver: str = "r2.0") -> str:
+    """``roles-<variant>`` (r2.0 + noun types v1, the legacy name); D-077: ``.r21`` for resolver-r2.1 and ``.ntv2``
+    for noun types v2 (``roles-R0.r21.ntv2`` = the D3 candidate L3)."""
+    return "roles-" + roles_tag(variant, noun_types, resolver)
 
 
 def resolve(extract_folder: Path, variant: str, lex: Lexicon, cfg: dict, *, git: dict,
             noun_types_path: Path = NOUN_TYPES_PATH, induced_folder: Path | None = None, progress: bool = True,
             noun_types: str | None = None) -> dict:
     """Roles of every instance of an extractor output, one resolver variant; written to ``<folder>/roles-<variant>``
-    (``noun_types`` = a registered version, D-077: its file is verified; v2 writes ``roles-<variant>.ntv2``)."""
+    (``noun_types`` = a registered version, D-077: its file is verified; v2 writes ``roles-<variant>.ntv2``).
+    The resolver version is the config's (``load_config(resolver=...)``): r2.1 writes ``roles-<variant>.r21[.ntv2]``
+    with the ``tier`` column, R0 only (D-077: R1 / R2 are not developed)."""
     if variant not in VARIANTS:
         raise ResolveError(f"variant must be one of {VARIANTS}")
+    resolver = cfg.get("_resolver", "r2.0")
+    if resolver == "r2.1" and variant != "R0":
+        raise ResolveError("resolver-r2.1 is defined for R0 only (D-077: R1 / R2 are not developed)")
     if noun_types is not None:
         from hebloc.loc.nouns import NounsError, types_file
 
@@ -260,11 +349,13 @@ def resolve(extract_folder: Path, variant: str, lex: Lexicon, cfg: dict, *, git:
     con.execute(f"CREATE OR REPLACE TEMP TABLE ut AS SELECT unit_id, avg(has_do::INTEGER) AS do_share "
                 f"FROM read_parquet({_lst(ip)}) GROUP BY 1")
     t_min = float(cfg["partitive"]["transitive_min_do_share"])
-    out = folder / roles_dirname(variant, noun_types)
+    out = folder / roles_dirname(variant, noun_types, resolver)
+    schema = ROLES_SCHEMA_R21 if resolver == "r2.1" else ROLES_SCHEMA
     if (out / "manifest.json").exists():
         raise ResolveError(f"{out} already exists")
     counts: dict[str, int] = {}
     reasons: dict[str, int] = {}
+    tiers: dict[str, int] = {}
     for f in ip:
         if progress:
             print(f"  resolve {variant}: {f.stem}", flush=True)
@@ -272,7 +363,7 @@ def resolve(extract_folder: Path, variant: str, lex: Lexicon, cfg: dict, *, git:
         af = folder / "arguments" / f.name
         con.execute(f"CREATE OR REPLACE TEMP TABLE a AS SELECT {', '.join(ARGUMENT_COLUMNS)} FROM read_parquet('{af.as_posix()}')")
         con.execute(_types_sql(variant in ("R1", "R2"), variant == "R2"))
-        roles = con.sql(_decide_sql(variant, t_min)).to_arrow_table().cast(ROLES_SCHEMA)
+        roles = con.sql(_decide_sql(variant, t_min, resolver)).to_arrow_table().cast(schema)
         atomic_write_parquet(roles, out / "roles" / f.name)
         if roles.num_rows <= 1_000_000:
             write_csv(roles, (out / "roles" / f.name).with_suffix(".csv"))
@@ -281,11 +372,17 @@ def resolve(extract_folder: Path, variant: str, lex: Lexicon, cfg: dict, *, git:
             counts[k] = counts.get(k, 0) + n
         for k, n in con.sql("SELECT reason, count(*) FROM r_now GROUP BY 1").fetchall():
             reasons[k] = reasons.get(k, 0) + n
+        if resolver == "r2.1":
+            for k, n in con.sql("SELECT coalesce(tier, '-'), count(*) FROM r_now GROUP BY 1").fetchall():
+                tiers[k] = tiers.get(k, 0) + n
         con.unregister("r_now")
     nt_sha = file_sha256(Path(noun_types_path)) if Path(noun_types_path).exists() else None
-    return write_manifest(out, what=f"roles ({resolver_id(variant)})", git=git,
+    r21 = ({"tiers": {"strong": list(STRONG_REASONS_R21), "weak": list(WEAK_REASONS_R21), "class_rule": "strong_first"},
+            "tier_counts": dict(sorted(tiers.items())), "decision": "D-077 (D3d)"} if resolver == "r2.1" else {})
+    return write_manifest(out, what=f"roles ({resolver_id(variant, resolver)})", git=git,
                           source={"extract": man.get("output_id"), "extract_manifest_sha256": file_sha256(folder / "manifest.json")},
-                          extra={"resolver_id": resolver_id(variant), "resolver_version": RESOLVER_VERSION, "variant": variant,
+                          extra={"resolver_id": resolver_id(variant, resolver), "resolver_version": RESOLVERS[resolver]["version"],
+                                 "variant": variant, **r21,
                                  "config_sha256": cfg["_sha256"], "noun_types_sha256": nt_sha, "n_noun_types": len(types),
                                  **({"noun_types_version": noun_types,
                                      "noun_types_path": f"config/{Path(noun_types_path).name}"} if noun_types is not None else {}),
