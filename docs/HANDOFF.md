@@ -1,9 +1,25 @@
-# Session Handoff: stage 3 — C2 done (D-073: resolver-r2.0 kept for G5); WAIT for Efrat's E5 → R → G5
+# Session Handoff: stage 3 — R done (delivery 4 = E5 validation silver received); next ★ G5
 
 ## ★ CURRENT POSITION (read first; updated by every `end-of-session`)
 
 - **The ordered workflow is [STAGES.md](STAGES.md).** Every session: `start` (STAGES.md §1) → one stage →
   `end-of-session` (STAGES.md §2: CONTINUE / SEND TO PARTNER / WAIT).
+- **R DONE (2026-11-24): Efrat's delivery 4 (E5) received.** Next: **G5** (fresh session, Plan Mode, ★ approval):
+  `loc score --choose`, once, with `--ident frozen` → ledger `annotation/gold/VALIDATION_CHOICE.json`.
+  - Download `data/efrat-s6-20261124T074929Z-1-001/efrat-s6/` (kept unchanged) → verified byte-identical copy
+    `data/incoming/efrat-s6/4/` (667 / 667 files). `DELIVERY.json` sha256 `5e99a321…8a48` = the value Efrat sent; made at
+    `s56-r1.3`, clean; jobs `sentence-modern-validation` (101) and `sentence-mikra-validation` (98); 141 / 141 hashes OK.
+  - **D-066 check passed:** Modern `accepted_stop = "D-066"`; its `qc.json` (`dd0faf2d…`) and `QC_STOP.md` (`5b282d9b…`)
+    are byte-identical to the D-066 diagnostic copies; Mikra has no STOP and no accepted STOP. Protocol, guideline and
+    prompt hashes = Ori's in both jobs; 0 breaches.
+  - QC aggregates (from `qc.json` only): Modern qc_format 9 (8.9%, the accepted T5), abstention 10.9%, first-run frame
+    κ 0.938; Mikra qc_format 0, abstention 5.1%, first-run frame κ 0.917; is_target_verb κ 1.0 in both.
+  - `loc silver receive` placed `data/loc/silver/final/validation/modern_validation_silver.csv` (`0047bd80…4aa1`) and
+    `mikra_validation_silver.csv` (`0f2db059…15ad`); both `frozen_file_ok`. `FROZEN_SILVER.json` now records 10 jobs.
+  - The download also held deliveries 1–3 (`DELIVERY-1/2/3.json` = their recorded sha256; 8 earlier jobs identical to
+    their records): not received or merged again.
+  - **No validation label read, nothing scored; no ledger exists.** `config/`, `src/` and the pinned files unchanged.
+  - Pending from Efrat: E6 (test silver of both corpora) → R → G6; ES part 2 after E6.
 - **C2 DONE (2026-11-23, D-073). Ori accepted P1 + P3 + P4 and rejected P2 at the end of part 1, so part 2 is that
   record only: resolver-r2.0 + its config go to G5 unchanged.** Next: **WAIT for Efrat's E5** (validation silver of both
   corpora = incoming delivery 4, D-066 check) → R → **G5** (`loc score --choose`, once, `--ident frozen`; ★).

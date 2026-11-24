@@ -106,6 +106,32 @@
       "delivery_sha256": "002ae1820fccb2ef552d8b91f03961e5d9f32175edb3e16e50e17ef72de72572",
       "protocol_sha256": "a79e6ec61621b5e0dd8fc78423371746053ddd4bd70f4142bd160820fa9af945",
       "accepted_stop": null
+    },
+    "sentence-modern-validation": {
+      "files": {
+        "final/modern_validation_silver.csv": "0047bd8033f213ae5c08f5602ab02b137dfd93fb6b9e97bf1507b930be6c4aa1"
+      },
+      "placed": {
+        "modern_validation_silver.csv": "0047bd8033f213ae5c08f5602ab02b137dfd93fb6b9e97bf1507b930be6c4aa1"
+      },
+      "frozen_at": "2026-11-23T12:46:30+00:00",
+      "received_at": "2026-11-24T07:53:24+00:00",
+      "delivery_sha256": "5e99a32150b5d5b22b14c39aba52f98fe54b26c7c052db56023088aa8e478a48",
+      "protocol_sha256": "a79e6ec61621b5e0dd8fc78423371746053ddd4bd70f4142bd160820fa9af945",
+      "accepted_stop": "D-066"
+    },
+    "sentence-mikra-validation": {
+      "files": {
+        "final/mikra_validation_silver.csv": "0f2db059447741b574f9ff53bb089fc0b1db4fdd01529f0c44b9279d084c15ad"
+      },
+      "placed": {
+        "mikra_validation_silver.csv": "0f2db059447741b574f9ff53bb089fc0b1db4fdd01529f0c44b9279d084c15ad"
+      },
+      "frozen_at": "2026-11-23T16:50:56+00:00",
+      "received_at": "2026-11-24T07:53:24+00:00",
+      "delivery_sha256": "5e99a32150b5d5b22b14c39aba52f98fe54b26c7c052db56023088aa8e478a48",
+      "protocol_sha256": "a79e6ec61621b5e0dd8fc78423371746053ddd4bd70f4142bd160820fa9af945",
+      "accepted_stop": null
     }
   }
 }

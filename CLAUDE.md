@@ -44,7 +44,9 @@ unchanged); use **`--ident frozen`**. Local commits `51e7a5c` + `8567f0a`, NOT p
 dev silver + the paper examples (`docs/S56_R2.md` §9); code `loc score` strata / `--paper` / `--errors` in local commit
 `ccb7b21`, NOT pushed. Ori accepted P1 + P3 + P4 (keep resolver-r2.0 and its config for G5; no noun-type change from
 dev; report per stratum) and rejected P2.
-**Next: WAIT for Efrat's E5** (validation silver = incoming delivery 4, D-066 check) → R → **G5** (`--choose`, once).
+**2026-11-24: R DONE (delivery 4 = E5):** the validation silver (Modern 101, accepted STOP D-066 verified; Mikra 98,
+no STOP) was received, its hashes recorded in `FROZEN_SILVER.json`; no labels read, nothing scored.
+**Next: G5** (fresh session, Plan Mode, ★): `loc score --choose`, once, with `--ident frozen`.
 - **THE ORDERED WORKFLOW IS `docs/STAGES.md`** (both people, through §5 and §6 completion): every session starts with
   `start` (STAGES.md §1: sync, checks, the next eligible stage) and ends with `end-of-session` (STAGES.md §2: update
   the docs, then exactly one of CONTINUE / SEND TO PARTNER / WAIT). One stage per session. Plan files are not durable:
