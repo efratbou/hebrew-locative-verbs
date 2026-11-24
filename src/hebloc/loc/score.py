@@ -159,6 +159,12 @@ def _gold_frame(r: dict) -> str:
     return r.get("frame") or "AMBIGUOUS"
 
 
+def do_hit_corrected(silver_do: str, raw: bool, subj_idx: set[str]) -> bool:
+    """D-077 ``do_recall_corrected`` (= ``diagnose.do_hit``'s corrected rule, D-076 view c): the scorer's hit, or a
+    silver DO given as the index of a passive subject (the guideline allows the index instead of ``subject``)."""
+    return bool(raw or (silver_do.isdigit() and silver_do in subj_idx))
+
+
 def _predictions(extract_folder: Path, variant: str, keys: list[str]) -> dict[str, dict]:
     folder = Path(extract_folder)
     con = connect()
@@ -169,11 +175,13 @@ def _predictions(extract_folder: Path, variant: str, keys: list[str]) -> dict[st
         SEMI JOIN want USING (instance_id)""").to_arrow_table().to_pylist()
     args = con.sql(f"""SELECT instance_id, slot, do_kind, head_word_idx FROM read_parquet({_lst(_parts(folder, 'arguments'))})
         SEMI JOIN want USING (instance_id)""").to_arrow_table().to_pylist()
-    out = {r["instance_id"]: {**r, "do_heads": set(), "pp_heads": set()} for r in rows}
+    out = {r["instance_id"]: {**r, "do_heads": set(), "pp_heads": set(), "subj_idx": set()} for r in rows}
     for a in args:
         x = out.get(a["instance_id"])
         if x is None:
             continue
+        if a["slot"] == "PASSIVE_SUBJ":
+            x["subj_idx"].add(str(a["head_word_idx"]))
         if a["slot"] in ("DO", "PASSIVE_SUBJ"):
             x["do_heads"].add("suffix" if a["do_kind"] == "suffix" else "subject" if a["slot"] == "PASSIVE_SUBJ" else str(a["head_word_idx"]))
         elif a["slot"] == "PP":
@@ -227,19 +235,22 @@ def score(corpus: str, split: str, extract_folder: Path, *, variants: tuple[str,
             entry["variants"][v] = frame_metrics(pairs)
             entry.setdefault("_correct", {})[v] = {r["item_id"]: g == pr for r, (g, pr) in zip(rows, pairs) if g in ("A", "B")}
             if "extraction" not in entry:
-                do_hit = do_n = pp_hit = pp_n = 0
+                do_hit = do_hit_c = do_n = pp_hit = pp_n = 0
                 for r in rows:
                     if r["is_target_verb"] != "Y":
                         continue
-                    p = pred.get(r["instance_key"], {"do_heads": set(), "pp_heads": set()})
+                    p = pred.get(r["instance_key"], {"do_heads": set(), "pp_heads": set(), "subj_idx": set()})
                     if r.get("do") and r["do"] not in ("none", "elided"):
                         do_n += 1
-                        do_hit += r["do"] in p["do_heads"]
+                        raw = r["do"] in p["do_heads"]
+                        do_hit += raw
+                        do_hit_c += do_hit_corrected(r["do"], raw, p.get("subj_idx", set()))
                     for pp in filter(None, (r.get("pps") or "").split(";")):
                         pp_n += 1
                         pp_hit += pp.strip().partition(":")[0] in p["pp_heads"]
                 entry["extraction"] = {"do_recall": do_hit / do_n if do_n else None, "do_n": do_n,
-                                       "pp_recall": pp_hit / pp_n if pp_n else None, "pp_n": pp_n}
+                                       "pp_recall": pp_hit / pp_n if pp_n else None, "pp_n": pp_n,
+                                       "do_recall_corrected": do_hit_c / do_n if do_n else None}
         if split == "dev" and preds:                 # C2 (D-073): per stratum, and items the extract does not identify
             entry["strata"] = strata(rows, preds)
             entry["missing"] = entry["strata"].pop("_all")

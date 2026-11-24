@@ -120,9 +120,9 @@ def _sentences() -> list[list[dict]]:
     return S_
 
 
-def _rows() -> list[dict]:
+def _rows(sentences: list | None = None) -> list[dict]:
     rows = []
-    for u, sent in enumerate(_sentences(), 1):
+    for u, sent in enumerate(_sentences() if sentences is None else sentences, 1):
         sid = f"mikra:d0:{u}:0"
         pos = 0
         for w, (form, lemma, upos, head, deprel, kw) in enumerate(sent):
@@ -136,12 +136,18 @@ def _rows() -> list[dict]:
 @pytest.fixture()
 def r2world(tmp_path, monkeypatch):
     monkeypatch.setattr(G, "FROZEN_SAMPLES", {})
-    (tmp_path / "lex.yaml").write_text(LEX_YAML, encoding="utf-8")
-    (tmp_path / "forms.yaml").write_text(FORMS_YAML, encoding="utf-8")
+    return _build_world(tmp_path)
+
+
+def _build_world(tmp_path, sentences: list | None = None, lex_yaml: str = LEX_YAML, forms_yaml: str = FORMS_YAML) -> dict:
+    """A synthetic Mikra world (repo + package sources, unit map, function list); D3b reuses it with its own
+    lexicon and sentences."""
+    (tmp_path / "lex.yaml").write_text(lex_yaml, encoding="utf-8")
+    (tmp_path / "forms.yaml").write_text(forms_yaml, encoding="utf-8")
     (tmp_path / "func.yaml").write_text(FUNC_YAML, encoding="utf-8")
     (tmp_path / "types.yaml").write_text(TYPES_YAML, encoding="utf-8")
     lex = L.load(tmp_path / "lex.yaml", tmp_path / "forms.yaml")
-    rows = _rows()
+    rows = _rows(sentences)
     sids = sorted({r["sent_id"] for r in rows}, key=lambda s: int(s.split(":")[2]))
     text = {sid: " ".join(r["surface"] for r in rows if r["sent_id"] == sid) for sid in sids}
     units = pa.table({"sent_id": sids, "corpus_id": ["mikra"] * len(sids), "doc_id": ["d0"] * len(sids),
@@ -1209,3 +1215,223 @@ def test_diagnose_views_reproduce_primary_identity_and_bootstrap_is_deterministi
     items = [{"item_id": f"i{n}", "cap_key": f"k{n % 4}", "abstained": False, "gold_frame": g, "outcome": o}
              for n, (g, o) in enumerate([("A", "A"), ("B", "UNDETERMINED"), ("A", "B"), ("B", "B"), ("A", "A"), ("B", "A")] * 3)]
     assert DG.clustered_f1(items) == DG.clustered_f1(items) and DG.clustered_f1(items)["clusters"] == 4
+
+
+# ============================================================================================ D3b (D-077): extract-r2.1
+from hebloc.loc import bhsa_morph as BM  # noqa: E402
+from hebloc.loc import morph as MO  # noqa: E402
+
+#: sha256 of morph.forms() over every root of the R1 and the frozen (G4) lexicons x 3 templates x {(), ("inf_n",)},
+#: recorded BEFORE the D3b refactor (forms() = the union of analyses(); identification bytes unchanged)
+FORMS_GOLDEN = "908386f545b0b00b7b50aee04346c00d6f2ecc2122ba9e26bd36f876ff004810"
+
+
+def _forms_golden(roots) -> str:
+    import hashlib
+
+    h = hashlib.sha256()
+    for root in sorted(roots):
+        for t in ("Simple", "Intensive", "Causative"):
+            for ex in ((), ("inf_n",)):
+                try:
+                    fs = sorted(MO.forms(root, t, exclude_kinds=ex))
+                except ValueError:
+                    fs = ["<ValueError>"]
+                h.update(f"{root}|{t}|{','.join(ex)}|{'|'.join(fs)}\n".encode())
+    return h.hexdigest()
+
+
+def test_d3b_forms_unchanged_and_union_of_analyses():
+    from hebloc.loc import ident as IDN
+
+    r1 = L.load()
+    fz = IDN.load(IDN.resolve_folder("frozen"))
+    roots = {e.root for e in r1.entries} | {e.root for e in fz.entries}
+    assert _forms_golden(roots) == FORMS_GOLDEN
+    for e in r1.entries:
+        assert set(MO.analyses(e.root, e.template)) == MO.forms(e.root, e.template)
+
+
+@pytest.mark.parametrize("members,host,want", [
+    ([("שלח", "Simple")], "ישלחהו", ("Gender=Masc|Number=Sing|Person=3", None)),
+    ([("שלח", "Simple")], "ישלחני", ("Number=Sing|Person=1", None)),
+    ([("בוא", "Causative")], "יביאום", ("Gender=Masc|Number=Plur|Person=3", None)),
+    ([("שלח", "Simple")], "ישלחך", ("Number=Sing|Person=2", None)),
+    ([("שלח", "Simple")], "שלחו", (None, None)),                 # perf 3pl or perf 3ms + ו: ambiguous
+    ([("שלח", "Simple")], "לשלחו", (None, None)),                # infinitive + suffix: excluded
+    ([("שלח", "Simple")], "שלחני", (None, None)),                # perf + suffix, but also infinitive + suffix
+    ([("שלח", "Simple")], "תשלחנה", (None, None)),               # impf 3fp or impf + נה
+    ([("שלח", "Simple")], "נשלחתי", (None, "passive")),
+    ([("שלח", "Simple")], "נשלח", (None, None)),                 # nifal or impf 1p
+    ([("הלך", "Intensive")], "התהלכתי", (None, "middle")),
+    ([("שלח", "Simple"), ("שלח", "Intensive")], "ישלחהו", ("Gender=Masc|Number=Sing|Person=3", None)),
+    ([("שלח", "Simple"), ("קום", "Causative")], "ישלחהו", (None, None)),   # a member without an analysis: no decision
+    ([("שלח", "Simple")], None, (None, None)),
+])
+def test_d3b_decide(members, host, want):
+    assert MO.decide(members, host) == want
+
+
+LEX21_YAML = """
+meta: {methodology: S56-v1, stated_counts: {A: 1, B: 1}, discrepancies: []}
+entries:
+- {id: שלח.S, root: שלח, template: Simple, citation: שלח, gloss: send, class: A, status: core, putting_removal: UNKNOWN,
+   dicta_lemmas: [{lemma: שלח, voice: active}]}
+- {id: הלך.I, root: הלך, template: Intensive, citation: הילך, gloss: walk, class: B, status: core, putting_removal: UNKNOWN,
+   dicta_lemmas: [{lemma: התהלך, voice: active}]}
+"""
+FORMS21_YAML = "meta: {lexicon_file_sha256: null}\nforms: {}\n"
+
+
+def _sentences21() -> list:
+    P = {"prefix": "ה", "prefix_upos": ["DET"]}
+    return [
+        # 1 וישלחהו אל העיר: no Dicta suffix -> S1 adds a DO suffix (3ms)
+        [("וישלחהו", "שלח", "VERB", -1, "root", {"prefix": "ו", "prefix_upos": ["CCONJ"]}),
+         ("אל", "אל", "ADP", 2, "case", {}), ("העיר", "עיר", "NOUN", 0, "obl", P)],
+        # 2 ישלחהו את הספר: a noun DO exists -> no S1
+        [("ישלחהו", "שלח", "VERB", -1, "root", {}), ("את", "את", "ADP", 2, "case:acc", {}), ("הספר", "ספר", "NOUN", 0, "obj", P)],
+        # 3 ישלחני: Dicta's own suffix -> do_source dicta
+        [("ישלחני", "שלח", "VERB", -1, "root", {"suffix": "PRON", "suffix_feats": "Number=Sing|Person=1"})],
+        # 4 נשלחתי מן העיר (lemma voice active): S2 -> passive; no longer a lone-MIN partitive candidate
+        [("נשלחתי", "שלח", "VERB", -1, "root", {}), ("מן", "מן", "ADP", 2, "case", {}), ("העיר", "עיר", "NOUN", 0, "obl", P)],
+        # 5 האיש התהלכתי: S2 -> middle, so the subject becomes a PASSIVE_SUBJ
+        [("האיש", "איש", "NOUN", 1, "nsubj", P), ("התהלכתי", "התהלך", "VERB", -1, "root", {})],
+        # 6 ושלחו מן הבית: perf / imp ambiguity -> no S1; stays a lone-MIN complement
+        [("ושלחו", "שלח", "VERB", -1, "root", {"prefix": "ו", "prefix_upos": ["CCONJ"]}),
+         ("מן", "מן", "ADP", 2, "case", {}), ("הבית", "בית", "NOUN", 0, "obl", P)],
+    ]
+
+
+@pytest.fixture()
+def r21world(tmp_path, monkeypatch):
+    monkeypatch.setattr(G, "FROZEN_SAMPLES", {})
+    return _build_world(tmp_path, _sentences21(), LEX21_YAML, FORMS21_YAML)
+
+
+def _x21(w, sub, **kw):
+    umap = U.UnitMap.load(w["umap_path"], allow_unaudited=True)
+    m = X.extract("mikra", w["repo"], w["lex"], umap, w["flist"], mode="lexicon", git=GIT, out_root=w["tmp"] / sub,
+                  progress=False, **kw)
+    f = w["tmp"] / sub / "mikra" / m["output_id"]
+    return m, {r["instance_id"]: r for r in _table(f, "instances")}, _table(f, "arguments")
+
+
+def _iid(u, w):
+    return f"mikra:d0:{u}:0|0|{w}"
+
+
+def test_d3b_extract_r21_s1_s2(r21world):
+    m0, i0, a0 = _x21(r21world, "r20")
+    m1, i1, a1 = _x21(r21world, "r21", version="r2.1")
+    assert m0["extract_version"] == "extract-r2.0" and "components" not in m0 and "-r21-" not in m0["output_id"]
+    assert m1["extract_version"] == "extract-r2.1" and "-r21-" in m1["output_id"] and m1["components"]["applied"]
+    assert "do_source" not in next(iter(i0.values())) and "do_source" not in a0[0]
+    # S1
+    s = i1[_iid(1, 0)]
+    assert (s["do_kind"], s["do_source"], s["has_do"]) == ("suffix", "morph", True) and i0[_iid(1, 0)]["do_kind"] == "none"
+    sa = [a for a in a1 if a["instance_id"] == _iid(1, 0) and a["slot"] == "DO"]
+    assert len(sa) == 1 and sa[0]["do_source"] == "morph" and sa[0]["pron_feats"] == "Gender=Masc|Number=Sing|Person=3"
+    assert i1[_iid(2, 0)]["do_kind"] == "noun" and i1[_iid(2, 0)]["do_source"] == "dicta"
+    assert not [a for a in a1 if a["instance_id"] == _iid(2, 0) and a["do_kind"] == "suffix"]
+    assert i1[_iid(3, 0)]["do_source"] == "dicta" and i1[_iid(3, 0)]["do_kind"] == "suffix"
+    # S2
+    p = i1[_iid(4, 0)]
+    assert (p["voice"], p["voice_source"]) == ("passive", "morph") and i0[_iid(4, 0)]["voice"] == "active"
+    assert i0[_iid(4, 0)]["lone_min_complement"] and "partitive_candidate" in i0[_iid(4, 0)]["flags"]
+    assert not p["lone_min_complement"] and "partitive_candidate" not in p["flags"]
+    mid = i1[_iid(5, 1)]
+    assert (mid["voice"], mid["do_kind"], mid["do_source"]) == ("middle", "passive_subject", "dicta")
+    assert i0[_iid(5, 1)]["do_kind"] == "none"
+    # untouched
+    assert i1[_iid(6, 0)]["do_kind"] == "none" and i1[_iid(6, 0)]["lone_min_complement"]
+    assert i1[_iid(6, 0)]["voice_source"] == "lemma" and i1[_iid(6, 0)]["do_source"] is None
+    for iid in (_iid(3, 0), _iid(6, 0)):
+        assert {k: v for k, v in i1[iid].items() if k in i0[iid]} == i0[iid]
+    assert m1["counts"]["morph"]["s1_do_added"] == 1 and m1["counts"]["morph"]["s2_voice_morph"] == 2
+
+
+def test_d3b_extract_r21_switches_and_scope(r21world, monkeypatch):
+    _, i, _ = _x21(r21world, "off", version="r2.1", s1=False, s2_scope="off")
+    assert all(r["do_source"] != "morph" and r["voice_source"] != "morph" for r in i.values())
+    _, i, _ = _x21(r21world, "um", version="r2.1", s2_scope="unknown_mixed")
+    assert i[_iid(4, 0)]["voice"] == "active" and i[_iid(1, 0)]["do_source"] == "morph"   # lemma voice active: out of scope
+    with pytest.raises(X.ExtractError):
+        _x21(r21world, "bad", s2_scope="off")                                              # switches are r2.1 options
+    with pytest.raises(X.ExtractError):
+        _x21(r21world, "bad2", version="r2.1", s2_scope="some")
+    # not a MORPH corpus (Ori, D3b: Mikra only): the r2.0 rows, plus the source columns
+    monkeypatch.setattr(X, "MORPH_CORPORA", ())
+    m0, i0, a0 = _x21(r21world, "r20")
+    m, i, a = _x21(r21world, "nomorph", version="r2.1")
+    assert not m["components"]["applied"] and m["counts"]["morph"]["s1_do_added"] == 0
+    for iid, r in i0.items():
+        assert {k: v for k, v in i[iid].items() if k in r} == r
+    assert [{k: v for k, v in x.items() if k != "do_source"} for x in a] == a0
+
+
+def test_d3b_r20_output_id_unchanged(r21world):
+    import hashlib
+
+    umap = U.UnitMap.load(r21world["umap_path"], allow_unaudited=True)
+    lex, fl = r21world["lex"], r21world["flist"]
+    key = "|".join(["extract-r2.0", "mikra", "lexicon", lex.sha256, str(umap.sha256), str(umap.audit.get("status")),
+                    str(umap.allow_unaudited), str(fl.sha256), ""])
+    base = X.output_id("mikra", "lexicon", lex, umap, fl, None)
+    assert base == f"mikra-lexicon-{hashlib.sha256(key.encode()).hexdigest()[:10]}"
+    assert X.output_id("mikra", "lexicon", lex, umap, fl, None, comps=X.components()) != base
+    assert X.output_id("mikra", "lexicon", lex, umap, fl, None, comps=X.components(s1=False)) != \
+        X.output_id("mikra", "lexicon", lex, umap, fl, None, comps=X.components())
+
+
+def test_d3b_extract_r21_deterministic(r21world):
+    _, i1, a1 = _x21(r21world, "d1", version="r2.1")
+    _, i2, a2 = _x21(r21world, "d2", version="r2.1")
+    assert i1 == i2 and a1 == a2
+
+
+def _bm_row(**kw):
+    r = {"dicta_suffix": False, "s1": False, "s2_voice": None, "ident_voice": "active", "final_voice": "active",
+         "t_suffix": False, "t_voice": "active"}
+    r.update(kw)
+    return r
+
+
+def test_d3b_bhsa_morph_truth_tally_decide():
+    v = {"language": "Hebrew", "sp": "verb", "prs": "W", "vt": "wayq", "vs": "qal"}
+    assert BM.suffix_truth(v) and not BM.suffix_truth({**v, "prs": "absent"}) and not BM.suffix_truth({**v, "vt": "infc"})
+    assert not BM.suffix_truth({**v, "sp": "subs"}) and BM.voice_truth({**v, "vs": "nif"}) == "passive"
+    assert BM.voice_truth({**v, "vs": "hit"}) == "middle" and BM.voice_truth({**v, "sp": "subs"}) is None
+    rows = ([_bm_row(s1=True, t_suffix=True)] * 19 + [_bm_row(s1=True)] + [_bm_row(dicta_suffix=True, t_suffix=True)] * 2
+            + [_bm_row(s2_voice="passive", t_voice="passive", final_voice="passive")] * 9
+            + [_bm_row(s2_voice="passive", final_voice="passive")]
+            + [_bm_row(s2_voice="passive", ident_voice="unknown", t_voice="passive", final_voice="passive")] * 5)
+    m = BM.tally(rows)
+    assert m["suffix"]["s1"] == {"n_flagged": 20, "n_correct": 19, "n_true": 21, "precision": 0.95, "recall": 0.9048}
+    assert m["voice"]["s2_active_subset"]["precision"] == 0.9 and m["voice"]["s2_all"]["n"] == 15
+    d = BM.decide(m)
+    assert d["s1"]["on"] and d["extract_r21_flags"] == {"s1": True, "s2_scope": "all"}
+    # active subset below 0.90 -> the pre-registered fallback scope; that scope's precision decides
+    rows2 = rows + [_bm_row(s2_voice="passive", final_voice="passive")]
+    d2 = BM.decide(BM.tally(rows2))
+    assert d2["s2"]["fallback_to_unknown_mixed"] and d2["extract_r21_flags"]["s2_scope"] == "unknown_mixed"
+    rows3 = [r for r in rows2 if r["ident_voice"] != "unknown"] + [_bm_row(s2_voice="middle", ident_voice="mixed", t_voice="passive")]
+    d3 = BM.decide(BM.tally(rows3 + [_bm_row(s1=True)]))
+    assert d3["extract_r21_flags"] == {"s1": False, "s2_scope": "off"}
+    assert BM.decide(BM.tally([]))["extract_r21_flags"] == {"s1": False, "s2_scope": "off"}   # no evidence: off
+
+
+def test_d3b_bhsa_morph_refuses_wrong_input(r21world):
+    m, _, _ = _x21(r21world, "r20")
+    with pytest.raises(BM.BhsaMorphError):
+        BM._check_input(r21world["tmp"] / "r20" / "mikra" / m["output_id"], r21world["lex"])
+    m, _, _ = _x21(r21world, "um", version="r2.1", s2_scope="unknown_mixed")
+    with pytest.raises(BM.BhsaMorphError):
+        BM._check_input(r21world["tmp"] / "um" / "mikra" / m["output_id"], r21world["lex"])
+    m, _, _ = _x21(r21world, "ok", version="r2.1")
+    assert BM._check_input(r21world["tmp"] / "ok" / "mikra" / m["output_id"], r21world["lex"])["corpus"] == "mikra"
+
+
+def test_d3b_score_do_hit_corrected():
+    assert S.do_hit_corrected("5", False, {"5"}) and not S.do_hit_corrected("5", False, {"4"})
+    assert S.do_hit_corrected("suffix", True, set()) and not S.do_hit_corrected("subject", False, {"5"})

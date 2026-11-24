@@ -45,6 +45,12 @@ from hebloc.paths import DATA_DIR
 from hebloc.store.io import atomic_write_parquet
 
 EXTRACT_VERSION = "extract-r2.0"
+#: D-077 (D3b): the opt-in candidate. r2.0 stays the default and its rows / ids are byte-identical.
+EXTRACT_R21 = "extract-r2.1"
+EXTRACT_VERSIONS = {"r2.0": EXTRACT_VERSION, "r2.1": EXTRACT_R21}
+S2_SCOPES = ("all", "unknown_mixed", "off")
+#: Ori (D3b, 2026-11-24): S1 / S2 apply to Mikra only (the only corpus where AC2 can measure them against BHSA)
+MORPH_CORPORA = ("mikra",)
 OUT_DIR = DATA_DIR / "loc"
 MODES = ("lexicon", "all-verbs")
 #: CSV copies (UTF-8 BOM) are written next to a parquet file only up to this many rows (Modern files are too large)
@@ -72,20 +78,56 @@ ARGUMENTS_SCHEMA = pa.schema([
     ("p_family", pa.string()), ("flags", pa.list_(pa.string())), ("head_gender", pa.string()),
     ("head_number", pa.string()), ("head_definite", pa.bool_()), ("ante_lemma", pa.string()),
     ("ante_upos", pa.string()), ("ante_sent_word_idx", pa.int32())])
+#: extract-r2.1 (D-077): the r2.0 columns, then the sources of the DO and of the voice
+INSTANCES_SCHEMA_R21 = pa.schema(list(INSTANCES_SCHEMA) + [pa.field("do_source", pa.string()), pa.field("voice_source", pa.string())])
+ARGUMENTS_SCHEMA_R21 = pa.schema(list(ARGUMENTS_SCHEMA) + [pa.field("do_source", pa.string())])
 
 
 class ExtractError(Exception):
     pass
 
 
+def components(s1: bool = True, s2_scope: str = "all") -> dict:
+    """The extract-r2.1 component switches (D-077 S1 / S2), as recorded in the id key and the manifest."""
+    from hebloc.loc import morph
+
+    if s2_scope not in S2_SCOPES:
+        raise ExtractError(f"s2_scope must be one of {S2_SCOPES}")
+    return {"s1": bool(s1), "s2_scope": s2_scope, "corpora": list(MORPH_CORPORA), "morph_version": morph.MORPH_VERSION}
+
+
 def output_id(corpus: str, mode: str, lex: Lexicon, umap: UnitMap, flist: FunctionList, runs: list[str] | None,
-              override_sha256: str | None = None) -> str:
+              override_sha256: str | None = None, comps: dict | None = None) -> str:
     """Depends on the code version, corpus, mode, the three maps and the run scope — never on the data source.
-    G6 (D-075): a BHSA identification override adds its sha256 and the ``bhsa`` tag (default ids unchanged)."""
-    key = "|".join([EXTRACT_VERSION, corpus, mode, lex.sha256, str(umap.sha256), str(umap.audit.get("status")),
-                    str(umap.allow_unaudited), str(flist.sha256), ",".join(sorted(runs or []))]
-                   + ([f"override:{override_sha256}"] if override_sha256 else []))
-    return f"{corpus}-{mode}{'-bhsa' if override_sha256 else ''}-{hashlib.sha256(key.encode()).hexdigest()[:10]}"
+    G6 (D-075): a BHSA identification override adds its sha256 and the ``bhsa`` tag (default ids unchanged).
+    D-077: ``comps`` (extract-r2.1 only) changes the version in the key, adds the switches and the ``r21`` tag."""
+    key = "|".join([EXTRACT_R21 if comps else EXTRACT_VERSION, corpus, mode, lex.sha256, str(umap.sha256),
+                    str(umap.audit.get("status")), str(umap.allow_unaudited), str(flist.sha256), ",".join(sorted(runs or []))]
+                   + ([f"override:{override_sha256}"] if override_sha256 else [])
+                   + ([f"components:s1={comps['s1']}:s2={comps['s2_scope']}:{comps['morph_version']}"] if comps else []))
+    return (f"{corpus}-{mode}{'-bhsa' if override_sha256 else ''}{'-r21' if comps else ''}-"
+            f"{hashlib.sha256(key.encode()).hexdigest()[:10]}")
+
+
+def morph_table(con, lex: Lexicon) -> pa.Table:
+    """D-077 S1 / S2 decisions for every distinct (members, host) of the identified tokens in ``idn`` / ``tok``:
+    ``mkey`` (members joined by ``|``), ``host``, ``m_suffix_feats``, ``m_voice``."""
+    from hebloc.loc import morph
+
+    by = lex.by_id()
+    rows = con.sql("""SELECT DISTINCT array_to_string(i.members, '|') AS mkey, t.host
+                      FROM idn i JOIN tok t USING (sent_id, piece_idx, word_idx) WHERE t.host IS NOT NULL
+                      ORDER BY 1, 2""").fetchall()
+    cache: dict = {}
+    out = {"mkey": [], "host": [], "m_suffix_feats": [], "m_voice": []}
+    for mkey, host in rows:
+        mem = [(by[m].root, by[m].template) for m in mkey.split("|") if m in by]
+        suf, voice = morph.decide(mem, host, cache) if len(mem) == len(mkey.split("|")) else (None, None)
+        if suf is None and voice is None:
+            continue
+        for k, v in (("mkey", mkey), ("host", host), ("m_suffix_feats", suf), ("m_voice", voice)):
+            out[k].append(v)
+    return pa.table(out, schema=pa.schema([(k, pa.string()) for k in out]))
 
 
 def _lexkey_table(lex: Lexicon, keys: list[str]) -> pa.Table:
@@ -122,10 +164,13 @@ def _match_sql(a: str, b: str) -> str:
 
 
 def run_tables(con, source: Source, run, corpus: str, lex: Lexicon, umap: UnitMap, flist: FunctionList,
-               ident_override: pa.Table | None = None) -> tuple[pa.Table, pa.Table]:
+               ident_override: pa.Table | None = None, comps: dict | None = None) -> tuple[pa.Table, pa.Table]:
     """The instances and arguments of one run, all VERB tokens (the caller filters for lexicon mode).
     ``ident_override`` (G6, D-075; the BHSA sensitivity run only): the identification rows to use instead of the
-    lexicon rule; its tokens are taken even when Dicta did not tag them VERB."""
+    lexicon rule; its tokens are taken even when Dicta did not tag them VERB.
+    ``comps`` (D-077, extract-r2.1; None = r2.0, unchanged): S2 sets the voice of lexicon tokens BEFORE the
+    arguments are read (voice drives PASSIVE_SUBJ and ``lone_min``); S1 then adds a ``DO`` / ``suffix`` argument to a
+    lexicon token that has no DO of any kind. Both only on ``MORPH_CORPORA``; the source columns are always written."""
     con.execute(f"CREATE OR REPLACE TEMP TABLE tok AS SELECT * FROM {source.tokens_sql(run)}")
     if ident_override is None:
         con.execute(f"CREATE OR REPLACE TEMP TABLE idn AS {ID.identify_sql('tok')}")
@@ -149,7 +194,38 @@ def run_tables(con, source: Source, run, corpus: str, lex: Lexicon, umap: UnitMa
                CASE WHEN i.verb_key IS NOT NULL THEN i.voice WHEN {blank} THEN 'unknown' ELSE coalesce(l.map_voice, 'unknown') END AS voice
         FROM tok t LEFT JOIN idn i USING (sent_id, piece_idx, word_idx) LEFT JOIN lem l ON l.lemma = t.lemma
         WHERE t.upos = 'VERB'{" OR i.verb_key IS NOT NULL" if ident_override is not None else ""}""")
+    r21 = comps is not None
+    morph_on = r21 and corpus in MORPH_CORPORA
+    if r21:
+        # voice_source: the r2.0 source of the voice, then S2 (Mikra) where it decides and is in scope
+        con.execute(f"""CREATE OR REPLACE TEMP TABLE v AS
+            SELECT v.*, CASE WHEN v.lex_key IS NOT NULL THEN 'lemma' WHEN v.is_blank THEN 'none'
+                             WHEN l.map_voice IS NOT NULL THEN 'unit_map' ELSE 'none' END AS voice_source,
+                   NULL::VARCHAR AS m_suffix_feats, NULL::VARCHAR AS m_voice
+            FROM v LEFT JOIN lem l ON l.lemma = v.lemma""")
+        if morph_on:
+            con.register("mor_in", morph_table(con, lex))
+            con.execute("""CREATE OR REPLACE TEMP TABLE v AS
+                SELECT v.* REPLACE (m.m_suffix_feats AS m_suffix_feats, m.m_voice AS m_voice)
+                FROM v LEFT JOIN mor_in m ON v.lex_key IS NOT NULL AND m.mkey = array_to_string(v.members, '|') AND m.host = v.host""")
+            con.unregister("mor_in")
+            if comps["s2_scope"] != "off":
+                scope = "" if comps["s2_scope"] == "all" else " AND voice IN ('unknown', 'mixed')"
+                con.execute(f"UPDATE v SET voice = m_voice, voice_source = 'morph' WHERE m_voice IS NOT NULL{scope}")
     con.execute(f"CREATE OR REPLACE TEMP TABLE a AS {TR.arguments_sql('v', 'tok')}")
+    if r21:
+        con.execute("CREATE OR REPLACE TEMP TABLE a AS SELECT *, CASE WHEN slot = 'DO' THEN 'dicta' END AS do_source FROM a")
+        if morph_on and comps["s1"]:
+            con.execute("""CREATE OR REPLACE TEMP TABLE s1 AS
+                SELECT v.sent_id, v.piece_idx, v.word_idx, v.m_suffix_feats FROM v
+                WHERE v.lex_key IS NOT NULL AND v.m_suffix_feats IS NOT NULL
+                  AND NOT EXISTS (SELECT 1 FROM a WHERE a.sent_id = v.sent_id AND a.piece_idx = v.piece_idx
+                                  AND a.verb_word_idx = v.word_idx AND a.slot IN ('DO', 'PASSIVE_SUBJ'))""")
+            con.execute("""INSERT INTO a SELECT sent_id, piece_idx, word_idx, 'DO', 'suffix', word_idx, NULL, NULL, NULL, TRUE,
+                           NULL, NULL, NULL, 'morph' FROM s1""")
+            # the suffix features drive pron_feats, head_* and the antecedent search, exactly as Dicta's do
+            con.execute("""UPDATE v SET suffix_feats = s1.m_suffix_feats FROM s1
+                           WHERE v.sent_id = s1.sent_id AND v.piece_idx = s1.piece_idx AND v.word_idx = s1.word_idx""")
     con.execute("""CREATE OR REPLACE TEMP TABLE ch AS
         SELECT v.sent_id, v.piece_idx, v.word_idx,
                bool_or(c.deprel IN ('ccomp', 'xcomp') AND c.upos IN ('VERB', 'AUX')) AS has_clausal_comp,
@@ -163,6 +239,7 @@ def run_tables(con, source: Source, run, corpus: str, lex: Lexicon, umap: UnitMa
                count(*) FILTER (WHERE slot = 'PP' AND p_family = 'B') AS n_b, count(*) FILTER (WHERE slot = 'PP' AND p_family = 'MIN') AS n_min,
                count(*) FILTER (WHERE slot = 'PP' AND p_family = 'AL') AS n_al,
                list(p_family ORDER BY {_family_rank_sql('p_family')}, head_word_idx) FILTER (WHERE slot = 'PP') AS fams
+               {", bool_or(slot = 'DO' AND do_source = 'morph') AS do_morph" if r21 else ""}
         FROM a GROUP BY ALL""")
     inst = con.sql(f"""
         WITH x AS (
@@ -171,7 +248,7 @@ def run_tables(con, source: Source, run, corpus: str, lex: Lexicon, umap: UnitMa
                       WHEN ag.do_pass THEN 'passive_subject' ELSE 'none' END AS do_kind_,
                  coalesce(ag.n_b, 0) AS n_b, coalesce(ag.n_min, 0) AS n_min, coalesce(ag.n_al, 0) AS n_al,
                  coalesce(ag.fams, []::VARCHAR[]) AS fams, coalesce(ch.has_clausal_comp, false) AS cc,
-                 coalesce(ch.has_clausal_subj, false) AS cs
+                 coalesce(ch.has_clausal_subj, false) AS cs{", coalesce(ag.do_morph, false) AS do_morph_" if r21 else ""}
           FROM v LEFT JOIN ag USING (sent_id, piece_idx, word_idx) LEFT JOIN ch USING (sent_id, piece_idx, word_idx)),
         y AS (
           SELECT x.*, do_kind_ <> 'none' AS has_do_,
@@ -204,6 +281,7 @@ def run_tables(con, source: Source, run, corpus: str, lex: Lexicon, umap: UnitMa
                (y.function_class IS NOT NULL AND NOT has_do_
                 AND (cc OR cs OR y.function_class IN ('EXISTENTIAL', 'COPULA'))) AS function_use,
                y.n_pieces, y.piece_tree_valid
+               {", CASE WHEN NOT has_do_ THEN NULL WHEN do_morph_ THEN 'morph' ELSE 'dicta' END AS do_source, y.voice_source" if r21 else ""}
         FROM y LEFT JOIN units u USING (sent_id) LEFT JOIN docs d USING (doc_id) LEFT JOIN lk ON lk.lex_key = y.lex_key
         ORDER BY y.sent_id, y.piece_idx, y.word_idx""").to_arrow_table()
     # pronoun antecedents (R2): nearest preceding noun in the same unit or the previous unit of the document
@@ -248,8 +326,11 @@ def run_tables(con, source: Source, run, corpus: str, lex: Lexicon, umap: UnitMa
                list_filter([CASE WHEN ax.head_definite THEN 'definite' END, CASE WHEN an.ante_lemma IS NOT NULL THEN 'antecedent' END],
                            lambda z: z IS NOT NULL) AS flags,
                ax.head_gender, ax.head_number, ax.head_definite, an.ante_lemma, an.ante_upos, an.ante_pos AS ante_sent_word_idx
+               {", ax.do_source" if r21 else ""}
         FROM ax LEFT JOIN an USING (sent_id, piece_idx, verb_word_idx, arg_idx)
         ORDER BY ax.sent_id, ax.piece_idx, ax.verb_word_idx, ax.arg_idx""").to_arrow_table()
+    if r21:
+        return inst.cast(INSTANCES_SCHEMA_R21), args.cast(ARGUMENTS_SCHEMA_R21)
     return inst.cast(INSTANCES_SCHEMA), args.cast(ARGUMENTS_SCHEMA)
 
 
@@ -261,9 +342,14 @@ def _write_table(t: pa.Table, path: Path) -> None:
 
 def extract(corpus: str, source: Source, lex: Lexicon, umap: UnitMap, flist: FunctionList, *, mode: str, git: dict,
             out_root: Path = OUT_DIR, runs: list[str] | None = None, progress: bool = True,
-            ident_override: Path | None = None) -> dict:
+            ident_override: Path | None = None, version: str = "r2.0", s1: bool = True, s2_scope: str = "all") -> dict:
     if mode not in MODES:
         raise ExtractError(f"mode must be one of {MODES}")
+    if version not in EXTRACT_VERSIONS:
+        raise ExtractError(f"version must be one of {tuple(EXTRACT_VERSIONS)}")
+    if version == "r2.0" and (not s1 or s2_scope != "all"):
+        raise ExtractError("the S1 / S2 switches are extract-r2.1 options (D-077); r2.0 has no morphology components")
+    comps = components(s1, s2_scope) if version == "r2.1" else None
     ovr = ovr_sha = ovr_info = None
     if ident_override is not None:          # G6 (D-075): the BHSA identification sensitivity run (Mikra, lexicon mode)
         from hebloc.loc import bhsa_ident as BI
@@ -282,7 +368,7 @@ def extract(corpus: str, source: Source, lex: Lexicon, umap: UnitMap, flist: Fun
         unknown = sorted(set(runs) - set(names))
         if unknown:
             raise ExtractError(f"unknown runs for {corpus}: {unknown}")
-    oid = output_id(corpus, mode, lex, umap, flist, runs, ovr_sha)
+    oid = output_id(corpus, mode, lex, umap, flist, runs, ovr_sha, comps)
     folder = Path(out_root) / corpus / oid
     if (folder / "manifest.json").exists():
         raise ExtractError(f"{folder} already exists (an output is written once; its id fixes its inputs)")
@@ -292,13 +378,15 @@ def extract(corpus: str, source: Source, lex: Lexicon, umap: UnitMap, flist: Fun
                 f"{source.units_sql(corpus, ('sent_id', 'ref', 'in_full_view', 'in_curated_view'))}")
     con.execute(f"CREATE OR REPLACE TEMP TABLE docs AS SELECT doc_id, subcorpus FROM {source.documents_sql(('doc_id', 'subcorpus'))}")
     counts = {"instances": 0, "arguments": 0, "in_lexicon": 0, "by_link_status": {}, "function_use": 0}
+    if comps:
+        counts["morph"] = {"s1_do_added": 0, "s2_voice_morph": 0, "by_do_source": {}, "by_voice_source": {}}
     done = []
     for run in all_runs:
         if runs and run.run_id not in runs:
             continue
         if progress:
-            print(f"  extract {corpus} ({mode}): {run.run_id}", flush=True)
-        inst, args = run_tables(con, source, run, corpus, lex, umap, flist, ident_override=ovr)
+            print(f"  extract {corpus} ({mode}{', ' + EXTRACT_R21 if comps else ''}): {run.run_id}", flush=True)
+        inst, args = run_tables(con, source, run, corpus, lex, umap, flist, ident_override=ovr, comps=comps)
         if mode == "lexicon":      # a pure filter of the all-verbs rows: same rows, same order (§5.3 design rule)
             inst = inst.filter(pc.field("in_lexicon"))
             args = args.filter(pc.is_in(args["instance_id"], value_set=inst["instance_id"]))
@@ -311,11 +399,20 @@ def extract(corpus: str, source: Source, lex: Lexicon, umap: UnitMap, flist: Fun
         counts["function_use"] += con.sql("SELECT count(*) FROM i_now WHERE function_use").fetchall()[0][0]
         for k, n in con.sql("SELECT link_status, count(*) FROM i_now GROUP BY 1").fetchall():
             counts["by_link_status"][k] = counts["by_link_status"].get(k, 0) + n
+        if comps:
+            mc = counts["morph"]
+            mc["s1_do_added"] += con.sql("SELECT count(*) FROM i_now WHERE do_source = 'morph'").fetchall()[0][0]
+            mc["s2_voice_morph"] += con.sql("SELECT count(*) FROM i_now WHERE voice_source = 'morph'").fetchall()[0][0]
+            for col in ("do_source", "voice_source"):
+                for k, n in con.sql(f"SELECT coalesce({col}, 'null'), count(*) FROM i_now GROUP BY 1").fetchall():
+                    mc[f"by_{col}"][k] = mc[f"by_{col}"].get(k, 0) + n
         con.unregister("i_now")
         done.append(run.run_id)
     m = write_manifest(folder, what=f"extractor output ({mode}): instances + arguments", git=git,
                        source=source.describe(corpus),
-                       extra={"corpus": corpus, "mode": mode, "output_id": oid, "extract_version": EXTRACT_VERSION,
+                       extra={"corpus": corpus, "mode": mode, "output_id": oid,
+                              "extract_version": EXTRACT_R21 if comps else EXTRACT_VERSION,
+                              **({"components": {**comps, "applied": corpus in MORPH_CORPORA}} if comps else {}),
                               "lexicon_sha256": lex.sha256, "forms_rule": lex.forms_meta.get("rule_version"),
                               "units": umap.describe(), "functions": flist.describe(),
                               "scope": {"runs": done, "complete": not runs or sorted(done) == sorted(names)},

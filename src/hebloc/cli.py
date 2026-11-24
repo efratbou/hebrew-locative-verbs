@@ -590,6 +590,12 @@ def _loc_r2_options(q: argparse.ArgumentParser) -> None:
     q.add_argument("--draws", action="append", default=None, help="ident screen (C1 part 2): an I-3 screen draw folder (repeat)")
     q.add_argument("--bhsa-override", default=None,
                    help="extract (G6, D-075): a BHSA identification override folder (loc ident bhsa); Mikra lexicon mode only")
+    q.add_argument("--extract-version", default="r2.0", choices=["r2.0", "r2.1"],
+                   help="extract (D-077): r2.0 (default, unchanged) or the candidate r2.1 (S1 morph suffix object, S2 morph "
+                        "voice; Mikra only)")
+    q.add_argument("--s2-scope", default="all", choices=["all", "unknown_mixed", "off"],
+                   help="extract r2.1 (D-077): where S2 sets the voice (unknown_mixed = the pre-registered fallback)")
+    q.add_argument("--no-s1", action="store_true", help="extract r2.1 (D-077): S1 switched off (an AC2 failure)")
     q.add_argument("--i3-keys", default=None,
                    help="ident build (D-071): apply I-3 only to these entry ids (comma-separated, or a decision.json from "
                         "loc ident decide)")
@@ -730,6 +736,28 @@ def _cmd_loc_r2(args: argparse.Namespace) -> int:
                 return 2
             _json(BI.compare(Path(args.input[0]), Path(args.input[1]), args.variant or "R0", git=st))
             print(f"-> {Path(args.input[1]) / ('compare-' + (args.variant or 'R0'))}")
+            return 0
+        if group == "ident" and action == "bhsa-morph":
+            from hebloc.loc import bhsa_morph as BM
+
+            st = M.require_clean(args.dev)
+            if args.ident != IDN.FROZEN_NAME:
+                print("REFUSED: ident bhsa-morph needs --ident frozen (the identification of the evaluated extract; D-077)")
+                return 2
+            if not args.input or len(args.input) != 1:
+                print("REFUSED: ident bhsa-morph needs --input <the Mikra extract-r2.1 evaluation build>")
+                return 2
+            try:
+                m = BM.run(Path(args.input[0]), lex, git=st)
+            except BM.BhsaMorphError as e:
+                print(f"REFUSED: {e}")
+                return 2
+            d = m["decision"]
+            print(f"{m['morph_id']}: S1 precision {d['s1']['precision']} -> {'on' if d['s1']['on'] else 'OFF'}; "
+                  f"S2 active-subset precision {d['s2']['active_subset_precision']}, scope precision "
+                  f"{d['s2']['scope_precision']} -> {d['s2']['scope']}")
+            print(f"extract-r2.1 flags (pre-registered AC2): {d['extract_r21_flags']}")
+            print(f"-> {BM.OUT_DIR / m['morph_id']}  (Ori reviews AC2)")
             return 0
         if group == "ident":
             from hebloc.loc import inventory as INV
@@ -920,9 +948,12 @@ def _cmd_loc_r2(args: argparse.Namespace) -> int:
             m = X.extract(args.corpus, source, lex, umap, U.FunctionList.load(), mode=args.mode, git=st,
                           runs=[x for x in (args.runs or "").split(",") if x] or None,
                           ident_override=Path(args.bhsa_override) if args.bhsa_override else None,
+                          version=args.extract_version, s1=not args.no_s1, s2_scope=args.s2_scope,
                           **({"out_root": Path(args.out)} if args.out else {}))
             print(f"{m['output_id']}: {m['counts']['instances']:,} instances, {m['counts']['arguments']:,} arguments; "
                   f"units: audit {m['units']['audit']}, auto links in force {m['units']['auto_links_in_force']}")
+            if "morph" in m["counts"]:
+                print(f"extract-r2.1 components {m['components']}: {m['counts']['morph']}")
             print(f"-> {Path(args.out or X.OUT_DIR) / args.corpus / m['output_id']}")
             return 0
     except errors as e:
@@ -1358,12 +1389,13 @@ def main(argv: list[str] | None = None) -> int:
                                ("nouns", ["list", "merge"], "frequent-argument-noun list / merge reviewed types (Ori only)"),
                                ("units", ["inventory", "build", "review", "merge", "audit"],
                                 "R2 (D-059): tense-aware inventory, verb-unit map, review sheets, merge / audit (Ori only)"),
-                               ("ident", ["build", "dev", "supplement", "screen", "decide", "freeze", "bhsa", "bhsa-compare"],
+                               ("ident", ["build", "dev", "supplement", "screen", "decide", "freeze", "bhsa", "bhsa-compare", "bhsa-morph"],
                                 "Phase C (D-065): build an identification candidate folder (I-1 ... I-4); "
                                 "dev (C1, D-067): R1 vs the candidate (--ident) on the dev items + dev paper examples; "
                                 "supplement / screen / decide (C1 part 2, D-071): the I-1 / I-4 / I-3 rules; "
                                 "freeze (G4, D-072): the decided candidate -> config/ident/ (--ident, --approval); "
-                                "bhsa / bhsa-compare (G6, D-075): the BHSA identification sensitivity run (Mikra)"),
+                                "bhsa / bhsa-compare (G6, D-075): the BHSA identification sensitivity run (Mikra); "
+                                "bhsa-morph (D3b, D-077): extract-r2.1 S1 / S2 vs BHSA (AC2; --ident frozen --input <r2.1 build>)"),
                                ("diagnose", ["run"],
                                 "D-076: D1 + D2 diagnostic record and robustness views (dev silver, paper, anchor, unlabelled "
                                 "extracts, reported aggregates; never validation / test labels)"),

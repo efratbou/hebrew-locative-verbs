@@ -129,9 +129,11 @@ def _causative(a: str, b: str, c: str) -> dict[str, set[str]]:
     }
 
 
-def forms(root: str, template: str, exclude_kinds: tuple[str, ...] = ()) -> set[str]:
-    """All candidate host strings (final letters normalized) of ``root`` in ``template`` (minus ``exclude_kinds``)."""
-    out: set[str] = set()
+def _generate(root: str, template: str, exclude_kinds: tuple[str, ...] = ()) -> set[tuple[str, str, str]]:
+    """Every generated (unfinalized form, kind, object suffix) of ``root`` in ``template`` (minus ``exclude_kinds``).
+    The object suffix is ``""`` for a form without one (always for participles and the ``*_n`` kinds).
+    :func:`forms` and :func:`analyses` both read this one generator (D-077: forms() = the union of analyses())."""
+    out: set[tuple[str, str, str]] = set()
     variants = _root_variants(root)
     for slots, tags in variants:
         if template == "Simple":
@@ -154,10 +156,86 @@ def forms(root: str, template: str, exclude_kinds: tuple[str, ...] = ()) -> set[
                 elif kind == "impf":
                     stems = {p + base + e for p, e in IMPF_PAIRS}
                 elif kind.startswith("part"):
-                    stems = {base + e for e in PART_END}
-                    out.update(stems)
+                    out.update((s, kind, "") for s in (base + e for e in PART_END))
                     continue
                 else:   # imp / inf
                     stems = {base, base + "ו", base + "י"} | ({"ל" + base} if kind.startswith("inf") else set())
-                out.update(s + o for s in stems for o in (("",) if passive_kind else OBJ))
-    return {finalize(f) for f in out if len(f) >= 2}
+                out.update((s + o, kind, o) for s in stems for o in (("",) if passive_kind else OBJ))
+    return out
+
+
+def forms(root: str, template: str, exclude_kinds: tuple[str, ...] = ()) -> set[str]:
+    """All candidate host strings (final letters normalized) of ``root`` in ``template`` (minus ``exclude_kinds``)."""
+    return {finalize(f) for f, _k, _o in _generate(root, template, exclude_kinds) if len(f) >= 2}
+
+
+def analyses(root: str, template: str) -> dict[str, frozenset[tuple[str, str]]]:
+    """D-077 (extract-r2.1): host (final letters normalized, as :func:`forms`) -> every (kind, object suffix) that
+    generates it. ``set(analyses(r, t)) == forms(r, t)`` (tested). Kinds: perf, impf, imp, inf, part, and the
+    ``*_n`` kinds (Simple: nif'al; Intensive ``perf_n``: hitpa'el)."""
+    acc: dict[str, set[tuple[str, str]]] = {}
+    for f, kind, obj in _generate(root, template):
+        if len(f) >= 2:
+            acc.setdefault(finalize(f), set()).add((kind, obj))
+    return {h: frozenset(v) for h, v in acc.items()}
+
+
+# ---------------------------------------------------------------------------------------------- D-077 S1 / S2
+#: the finite kinds that may carry an object suffix for S1 (infinitives and participles are excluded)
+S1_KINDS = ("perf", "impf", "imp")
+#: object suffix ending -> Dicta-style pronoun features (D-077 S1: "pronoun features come from the suffix ending")
+SUFFIX_FEATS = {
+    "ו": "Gender=Masc|Number=Sing|Person=3", "הו": "Gender=Masc|Number=Sing|Person=3", "יו": "Gender=Masc|Number=Sing|Person=3",
+    "ה": "Gender=Fem|Number=Sing|Person=3", "יה": "Gender=Fem|Number=Sing|Person=3", "נה": "Gender=Fem|Number=Sing|Person=3",
+    "ם": "Gender=Masc|Number=Plur|Person=3", "הם": "Gender=Masc|Number=Plur|Person=3", "מו": "Gender=Masc|Number=Plur|Person=3",
+    "הן": "Gender=Fem|Number=Plur|Person=3",
+    "ני": "Number=Sing|Person=1", "נו": "Number=Plur|Person=1",
+    "ך": "Number=Sing|Person=2", "כם": "Gender=Masc|Number=Plur|Person=2",
+}
+
+
+def _common_feats(suffixes: set[str]) -> str:
+    """The key=value pairs shared by the features of every suffix (Dicta's order: Gender, Number, Person)."""
+    sets = [dict(x.split("=") for x in SUFFIX_FEATS[finalize(s)].split("|")) for s in suffixes]
+    keep = {k: v for k, v in sets[0].items() if all(s.get(k) == v for s in sets[1:])}
+    return "|".join(f"{k}={keep[k]}" for k in ("Gender", "Number", "Person") if k in keep)
+
+
+def decide(members: list[tuple[str, str]], host: str | None, _cache: dict | None = None) -> tuple[str | None, str | None]:
+    """D-077 S1 / S2 for one token: ``members`` = the (root, template) of each MEMBER entry of its identification
+    (``~`` partners are not entries and are ignored); ``host`` = Dicta's host. Returns (suffix features or None,
+    voice or None).
+
+    Every member must have at least one analysis of the host, else no decision (pre-registered reading, D3b).
+    S1: every analysis under every member is finite (perf / impf / imp) with an object suffix -> its features.
+    S2: every analysis is a Simple ``*_n`` (nif'al) -> ``passive``; every analysis is an Intensive ``perf_n``
+    (hitpa'el) -> ``middle``; else None."""
+    if not host or not members:
+        return None, None
+    h = finalize(host)
+    found: list[tuple[str, frozenset[tuple[str, str]]]] = []
+    for root, template in members:
+        key = (root, template)
+        if _cache is not None and key in _cache:
+            an = _cache[key]
+        else:
+            try:
+                an = analyses(root, template)
+            except ValueError:
+                an = {}
+            if _cache is not None:
+                _cache[key] = an
+        a = an.get(h)
+        if not a:
+            return None, None
+        found.append((template, a))
+    flat = [(t, k, o) for t, a in found for k, o in a]
+    suf = None
+    if all(k in S1_KINDS and o for _t, k, o in flat):
+        suf = _common_feats({o for _t, _k, o in flat}) or None
+    voice = None
+    if all(t == "Simple" and k.endswith("_n") for t, k, _o in flat):
+        voice = "passive"
+    elif all(t == "Intensive" and k == "perf_n" for t, k, _o in flat):
+        voice = "middle"
+    return suf, voice
