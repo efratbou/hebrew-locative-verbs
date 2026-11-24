@@ -1866,3 +1866,25 @@ Design: [m6_design.md](m6_design.md).
   opened.
 - *Unchanged:* `config/` (since `775f956`); the pinned protocol files (= `s56-r1.1`); `FROZEN_SILVER.json`; the frozen
   samples, supplements and every frozen job; the D-059 rules; S56-v1. Nothing drawn; nothing pushed.
+
+### D-074 · G5: the pre-registered variant choice on the validation silver (2026-11-24) · in progress (Ori: the G5 plan + checkpoint A)
+- *Scope.* Stage G5 (STAGES.md §3): `loc score --choose`, **once**, on the clean validation silver of Mikra and Modern
+  (frozen sample + the registered supplement, the pre-registered set of D-073), with the C2 extracts made with
+  `--ident frozen`. The rule is unchanged (S56-v1 §5.4: pooled macro-F1 over A/B; the simpler variant wins within 0.01
+  or at McNemar p ≥ 0.05).
+- *The approved plan (recorded here: plan files are not durable).* 1. Pre-flight, read-only: `hebloc check`, `loc lexicon
+  check --ident frozen`, `loc verify` on both extracts and their roles, frozen manifests, `frozen_file_ok` on the 4
+  validation files, both ledgers absent. 2. Exposure register: a trial rebuild in the scratchpad, the diff, then
+  `loc gold exposure` and a local commit (★ checkpoint A) **before** the read. 3. One `--choose` call with both
+  corpora. 4. A report of aggregates only (agreement with SILVER, not accuracy). 5. Records + local commit (★ checkpoint
+  B); push at G7.
+- *Pre-flight (done).* All checks OK. Extracts `mikra-lexicon-050bcb214f` (manifest sha256 `c2ed4d24…7d9e`) and
+  `modern-lexicon-809d3c3aef` (`775474ac…bfdb`): clean `ccb7b21`, `lexicon_sha256` `74940f4a…`, roles R0 / R1 / R2
+  (resolver-r2.0); `git diff ccb7b21 HEAD -- src/ config/ pyproject.toml uv.lock` is empty, so no re-run.
+- *Exposure register regenerated (checkpoint A, approved by Ori).* It was last written at `ebabdfc`, before the
+  supplements were registered and the I-3 screens drawn. The rebuild adds 7 rows, all for Mikra supplement items, from
+  R1-era readings: dev MIS1023, MIS1027 (R1 sense screen, SENTENCE), MIS1078 (R1 form audit, TOKEN); test MIS1008,
+  MIS1030 (R1 sense screen, SENTENCE), MIS1076 (R1 form audit, SENTENCE), MIS1108 (paper example, TOKEN). No row is
+  removed, and no validation item is added: exposed validation items stay Mikra 12, Modern 2. The I-3 screens add
+  nothing, because their draw excludes every frozen-sample and supplement sentence (`draws._sample_sent_ids`).
+  The new `annotation/gold/EXPOSURE.csv` has sha256 `89bce2a6…6a61` (identical to the trial rebuild).
