@@ -1,11 +1,38 @@
-# Session Handoff: stage 3 — D3 (D-077): D3a, D3b, D3c done (noun types v2 approved); next D3d; G7 / D4 / EA paused
+# Session Handoff: stage 3 — D3 (D-077): D3a–D3d done (resolver / classify r2.1 built); next D3e; G7 / D4 / EA paused
 
 ## ★ CURRENT POSITION (read first; updated by every `end-of-session`)
 
 - **The ordered workflow is [STAGES.md](STAGES.md).** Every session: `start` (STAGES.md §1) → one stage →
   `end-of-session` (STAGES.md §2: CONTINUE / SEND TO PARTNER / WAIT).
-- **D3c DONE (2026-11-24; Ori approved the scope, the code commit, checkpoint A (sizes) and checkpoint B (the file)).
-  Next: D3d (resolver / classify r2.1). G7, D4 and EA stay PAUSED.**
+- **D3d DONE (2026-11-24; Ori approved the plan, the local code commit `b401d52` and the two readings). Next: D3e in a
+  fresh session. G7, D4 and EA stay PAUSED; no push, no tag.**
+  - **Readings (Ori):**
+    1. ANIMATE counts as typed: `complementary_two_sided` = the DO and the chosen PP both non-UNCLEAR; otherwise
+       `complementary_one_sided`.
+    2. Strong-first uses only strong evidence whenever a key has any, at every k, even when that gives
+       INSUFFICIENT_EVIDENCE at k = 2 / 3.
+  - **Code** (382 tests):
+    - `config/locative_resolver_r2.1.yaml` (r2.0 values + tiers);
+    - `loc resolve --resolver r2.1 [--noun-types v2]` → `roles-R0.r21[.ntv2]` (R0 only; outcomes = r2.0; `tier`
+      strong / weak from the reason);
+    - classify-r2.1, chosen automatically from the roles manifest: strong-first, `weak_only`, `class_all_evidence`,
+      `n_{a,b}_{strong,weak}`, `identity_verdict_m2`;
+    - `--roles <R0|R1|R2>[.r21][.ntv2]` for classify / swap / stats / score (dev only) / diagnose / draws /
+      `ident bhsa-compare`.
+  - **Checks:**
+    - The r2.0 SQL is byte-identical (hashed in tests).
+    - The frozen Mikra `050bcb214f` re-resolved and re-classified in the scratchpad = the frozen roles / classes, byte
+      for byte.
+    - r2.1 + v2 on `mikra-lexicon-r21-e512b9346b` vs `roles-R0.ntv2`: 0 / 12,016 differ. Tiers: strong 1,855,
+      weak 1,638. Complementary: two-sided 714, one-sided 1,014.
+    - Classify smoke: 30 / 380 lexicon keys change class (k = 1), 66 `weak_only`. Nothing kept or scored.
+    - All D-077 hashes unchanged; `hebloc check`, `loc verify` OK.
+  - **D3e (next) builds in `data/loc/` with `--ident frozen`:**
+    - L2 = `roles-R0.ntv2` (exists on the r2.1 extracts for Mikra; Modern to build);
+    - L3 = `roles-R0.r21.ntv2` + `classify --roles R0.r21.ntv2`;
+    - then the D-077 evaluation (AC1–AC6) → `docs/S56_R2.md` §13 → ★ Ori decides D4 / EA / G7.
+  - Records: D-077 addendum D3d; `docs/S56_R2.md` §13.3.
+- **D3c DONE (2026-11-24; Ori approved the scope, the code commit, checkpoint A (sizes) and checkpoint B (the file)).**
   - **Scope (Ori):** Mikra now. v2 = v1 under conflict rule v2 + `noun-mikra-r3`. The historical r3 extracts / lists /
     jobs and Efrat's `noun-modern-r3` are merged later as **v2.1** (an addendum, after D3e).
   - **Code** (local `0f275a9`, `cbfecb7`; not pushed; 367 tests):

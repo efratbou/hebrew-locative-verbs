@@ -2314,3 +2314,42 @@ Design: [m6_design.md](m6_design.md).
     - The package: `data/outbox/ori-d3c/` (`D3C.json` `a5034b8e…751f`), message M11, her stage EN.
   - **Checks:** every D-077 hash unchanged; pinned files = `s56-r1.1`; `annotation/` unchanged; the only `config/`
     change is the new file; `loc verify` OK; `hebloc check` OK. No validation or test label was read.
+
+- *Addendum, D3d (2026-11-24; Ori approved the plan, the local code commit `b401d52` and the two readings below).*
+  - **Readings confirmed by Ori (fixed in Plan Mode before any code):**
+    1. A "typed" side is a noun type other than UNCLEAR, so **ANIMATE counts as typed**:
+       - `complementary_two_sided` = the DO and the chosen PP both typed;
+       - `complementary_one_sided` = one of them UNCLEAR (this includes every R0 suffix / pronoun object).
+    2. **Strong-first uses only strong evidence whenever the key has any (≥ 1 strong A / B instance), at every k.** At
+       k = 2 / 3 this can give INSUFFICIENT_EVIDENCE where the weak evidence alone would decide (a stated limitation).
+       At k = 1 (primary) it makes no difference.
+  - **Other readings (plan):**
+    - `tier` is read from the reason only: `strong` = the two complementary reasons + `bare_np`; `weak` =
+      `do_only_*` (incl. `_multi_pp`) + `partitive`; NULL for NON_LOCATIVE / AMBIGUOUS / UNDETERMINED.
+    - resolver-r2.1 is R0 only.
+    - The classify version follows the resolver that wrote the roles.
+    - `class_without_partitive` keeps its r2.0 definition.
+    - `identity_verdict_m2` = strict families with ≥ 2 role-PP instances (= `diagnose.identity_views`).
+  - **Code** (local commit `b401d52`, not pushed; 382 tests):
+    - `config/locative_resolver_r2.1.yaml` (r2.0 values + the tiers; its version and tiers are checked against the
+      code);
+    - `resolve --resolver r2.1` → `roles-R0.r21[.ntv2]`;
+    - classify-r2.1 adds `class_all_evidence`, `n_{a,b}_{strong,weak}` and `identity_verdict_m2`;
+    - `--roles <R0|R1|R2>[.r21][.ntv2]` for classify, swap, stats, score (dev only: refused with `--choose`,
+      `--final-test`, validation, test and human labels), diagnose (run id suffix; the D-076 id unchanged), draws and
+      `ident bhsa-compare`.
+  - **Checks:**
+    - The r2.0 decision / typing SQL is byte-identical (sha256 in the tests).
+    - New tests: every rule incl. `do_only_*`, `_multi_pp`, `multiple_bare_np`, `same_inherent_type`; rule zero by
+      permutation for r2.1; the outcome invariance on both synthetic worlds; determinism; the refusals.
+    - **Real data (scratchpad, nothing kept, nothing scored):** the frozen Mikra extract `050bcb214f` re-resolved and
+      re-classified with the defaults gives roles (2 files) and classes (10 files) byte-identical to the frozen ones.
+    - r2.1 + v2 on `mikra-lexicon-r21-e512b9346b` vs `roles-R0.ntv2`: 0 of 12,016 instances differ (outcome, indices,
+      `decided_by`, types; reason after mapping back).
+      - Tiers: strong 1,855 (A 1,264, B 591), weak 1,638 (A 963, B 675); complementary two-sided 714, one-sided
+        1,014.
+      - Classify smoke: 30 of 380 lexicon keys change class under strong-first (k = 1); 66 are `weak_only`.
+        Description only; D3e evaluates.
+    - Every D-077 hash unchanged (16 checked, incl. `noun_types_v2.yaml`); pinned protocol files = `s56-r1.1`;
+      `annotation/` unchanged; the only `config/` change is the new file; `hebloc check` OK; `loc verify` OK.
+    - No validation or test label was read.

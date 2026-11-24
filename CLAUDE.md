@@ -82,7 +82,17 @@ DONE.** **D3b DONE (2026-11-24; Ori accepted):**
 Pre-registered r2.1 extracts `mikra-lexicon-r21-e512b9346b` / `modern-lexicon-r21-9deeda7aaa` (rows = r2.0). Local
 commits `0f275a9` + `cbfecb7`, NOT pushed.
 
-**Next: D3d (resolver / classify r2.1).**
+**D3d DONE (2026-11-24; Ori approved the code commit and two readings: ANIMATE counts as typed; strong-first at every
+k):**
+- `resolver-r2.1` (`config/locative_resolver_r2.1.yaml`; `resolve --resolver r2.1`, R0 only; outcomes = r2.0;
+  complementary two- / one-sided; `tier`);
+- classify-r2.1 (strong-first, `weak_only`, `class_all_evidence`, `identity_verdict_m2`);
+- `--roles <tag>` selectors (score: dev only).
+
+r2.0 is reproduced byte for byte; on Mikra, r2.1 vs r2.0 + v2 differs in 0 of 12,016 instances. Local commit
+`b401d52`, NOT pushed.
+
+**Next: D3e (build + ablation L0–L3 + evaluation AC1–AC6), in a fresh session.**
 - **THE ORDERED WORKFLOW IS `docs/STAGES.md`** (both people, through §5 and §6 completion): every session starts with
   `start` (STAGES.md §1: sync, checks, the next eligible stage) and ends with `end-of-session` (STAGES.md §2: update
   the docs, then exactly one of CONTINUE / SEND TO PARTNER / WAIT). One stage per session. Plan files are not durable:
