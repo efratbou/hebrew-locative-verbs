@@ -58,7 +58,11 @@ R0 Mikra 0.156, Modern 0.230 (agreement with SILVER). Paper replication: Mikra c
 repo = package OK after a `classify` fix (code commit `42bf981`, NOT pushed). Mikra audit draw `mikra-audit-0d6606657f`
 (807 ids) → `data/outbox/ori-g6/` → Efrat (M9, stage EA).
 G6 results approved by Ori (2026-11-24); record committed locally, NOT pushed.
-**Next: G7** (CHECKPOINT 2; fresh session, Plan Mode, ★). Efrat: EA (M9).
+**2026-11-24: D1 + D2 DONE** (D-076; Ori approved D1 + D2 only): the diagnosis of the low G6 agreement (`loc diagnose
+run`, code `a0e6678`, `docs/S56_R2.md` §12). Most COUNTEREXAMPLEs rest on one instance (Mikra 21 / 22 vanish at m = 2);
+the weak DO-only / partitive rules drive the decided errors; the silver is not the main cause (anchor 44 / 46).
+Recommendation: improve first (D3), then a smaller re-drawn audit. **PAUSED: G7, D3, D4, EA** (the M9 package was
+delivered; EA on hold, Ori tells Efrat). All annotation stays AI-based. **Next: Ori decides**; nothing starts without his approval.
 - **THE ORDERED WORKFLOW IS `docs/STAGES.md`** (both people, through §5 and §6 completion): every session starts with
   `start` (STAGES.md §1: sync, checks, the next eligible stage) and ends with `end-of-session` (STAGES.md §2: update
   the docs, then exactly one of CONTINUE / SEND TO PARTNER / WAIT). One stage per session. Plan files are not durable:

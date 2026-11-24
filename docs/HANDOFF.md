@@ -1,9 +1,32 @@
-# Session Handoff: stage 3 — G6 done (final test once, BHSA sensitivity, audit draw; D-075); approved; next G7 (CHECKPOINT 2)
+# Session Handoff: stage 3 — G6 approved; D1 + D2 diagnosis done (D-076); G7 / D3 / D4 / EA paused, Ori decides
 
 ## ★ CURRENT POSITION (read first; updated by every `end-of-session`)
 
 - **The ordered workflow is [STAGES.md](STAGES.md).** Every session: `start` (STAGES.md §1) → one stage →
   `end-of-session` (STAGES.md §2: CONTINUE / SEND TO PARTNER / WAIT).
+- **D1 + D2 DONE (2026-11-24, D-076); Ori approved D1 + D2 only. G7, D3, D4 and EA are PAUSED. Next: Ori decides.**
+  - Why: Ori asked for a serious investigation of the low G6 agreement (R0 Mikra 0.156, Modern 0.230) before G7.
+  - Method: a Plan-Mode diagnosis, then the D-076 pre-registration (view definitions + criteria C1 / C2) and code
+    `hebloc.loc.diagnose` / `loc diagnose run` (commit `a0e6678`; 338 tests).
+    - Official run → `data/loc/diagnose/diagnose-d076-a0e6678/` (`loc verify` OK).
+    - Dev silver only (refuses validation / test); no validation or test item read.
+    - `FINAL_TEST.json`, `VALIDATION_CHOICE.json`, `config/`, `annotation/` and the G6 outputs are unchanged.
+  - Findings (`docs/S56_R2.md` §12):
+    - the scored sets include strata the frozen identification cannot find (supplement; Modern NONPAPER);
+    - UNDETERMINED dominates (missing objects, noun types, Mikra DO extraction: suffixes not split, nif'al voice);
+    - the weak DO-only / partitive rules decide 46% / 37% of frames with low precision (dev 4 / 11, 6 / 10; the
+      complementary rule 4 / 5, 7 / 8, paper 14 / 16);
+    - Modern extraction is adequate once a scorer artefact (the passive-subject index) is corrected: DO 0.875;
+    - the silver is not the main cause (anchor 44 / 46, run for the first time).
+  - Robustness:
+    - 21 / 22 Mikra and 34 / 40 Modern COUNTEREXAMPLEs vanish at m = 2; at m = 2, Mikra 19 attested : 5
+      counterexample, Modern 170 : 19;
+    - strong-evidence classes agree more with the paper (Mikra 0.38 vs 0.31 on the same verbs).
+  - **Recommendation (pre-registered rule; C1 0.508 borderline, C2 0.955 decisive): improve first (D3), then a smaller
+    re-drawn audit; EA stays on hold.** It is advice only.
+  - **EA:** the G6 audit package (M9) WAS delivered to Efrat; EA is on hold. Ori tells Efrat not to start EA (no git announcement: nothing is pushed).
+  - A scratch trial before the official run showed that view (b) needed a clarification (compare frame classes only).
+    It is recorded in D-076; the trial's C1 (0.52) is not used.
 - **G6 DONE (2026-11-24, D-075); approved by Ori 2026-11-24 (results as reported, incl. the low silver agreement, the limitations and the BHSA findings). Next: G7 (CHECKPOINT 2, fresh session, Plan Mode).**
   - `start` checks: clean tree at `b6652ab` (11 ahead of origin `4e9e29f`, by design); 334 tests; whoami Ori; `hebloc
     check` OK; no new delivery.

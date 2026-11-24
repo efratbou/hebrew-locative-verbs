@@ -125,10 +125,21 @@ only orders the approved work, names who hands what to whom, and says when the n
     - Determinism and repo = package OK, after a fix to two informational `classify` columns (Ori: fix + rebuild).
     - Mikra audit draw `mikra-audit-0d6606657f` (807 ids) → `data/outbox/ori-g6/` → Efrat (M9, stage EA).
     - Details: `docs/S56_R2.md` §11.
-  - Next: **G7** (CHECKPOINT 2; fresh session, Plan Mode, ★). Efrat: EA (M9 sent with `data/outbox/ori-g6/`).
+  - **D1 + D2 done (2026-11-24, D-076; Ori approved D1 + D2 only).** A diagnostic track before G7: `loc diagnose run`
+    (code `a0e6678`) → `data/loc/diagnose/diagnose-d076-a0e6678/`. No validation or test item was read; G5 / G6
+    artefacts are unchanged.
+    - Causes of the low agreement: design strata the frozen identification cannot find; UNDETERMINED (missing
+      objects, noun types, Mikra DO extraction); weak DO-only / partitive rules. Not mainly the silver (anchor 44 / 46).
+    - Robustness: 21 / 22 Mikra and 34 / 40 Modern COUNTEREXAMPLEs disappear at ≥ 2 role-PP instances per frame
+      (m = 2: Mikra 19 attested : 5 counterexample; Modern 170 : 19).
+    - **Recommendation (D-076 criteria: C1 0.508, C2 0.955): improve first (D3), then a smaller re-drawn audit.**
+      Details: `docs/S56_R2.md` §12.
+  - **Paused by D-076: G7, D3, D4 and EA.** M9 (the G6 audit package) was already delivered to Efrat; EA is on hold (Ori tells her not to start it).
+  - Next: **Ori decides** on the D-076 recommendation (D3 or not; EA now or after D3; when G7). Nothing starts without
+    his separate approval.
 - §6: Efrat has done EF, E3, E4, ES (parts 1 and 2), E5 and **E6** (deliveries 4–6 received 2026-11-24). She WAITs for
-  `s56-v1` (→ E7) or an audit draw (→ EA, after G6). **The Mikra audit draw is ready (`data/outbox/ori-g6/`, M9) →
-  her next stage is EA.** Her progress is in her `STATE.md`.
+  `s56-v1` (→ E7) or an audit draw (→ EA, after G6). **The Mikra audit draw was delivered (`data/outbox/ori-g6/`, M9),
+  but EA is ON HOLD (D-076) until Ori decides after D2.** Her progress is in her `STATE.md`.
   - **E5 STOP decided (2026-11-23, D-066):** `sentence-modern-validation` stopped on **T5** (9/101 = 8.9% `qc_format`
     after the rerun; frame κ 0.938, 0 breaches). Ori accepted it with stated reliability (SG3 option 1). Inferred
     cause: the pinned prompt and the checker disagree (`none`/`none` on a non-locative item; empty `confidence` when
@@ -226,7 +237,9 @@ Claude Code does these steps in order and shows each result.
 | **C2** | G4 | Resolver development on dev silver + the paper examples | Determinism | Commit | DEP: validation silver (E5) received → G5 | **done 2026-11-23 (D-073)**: resolver-r2.0 unchanged, scored on dev + paper (`S56_R2.md` §9); code `ccb7b21`; determinism identical; Ori accepted P1 + P3 + P4 (keep resolver-r2.0 for G5), rejected P2 |
 | **G5** | C2, validation silver of both corpora received | `loc score --choose` (once; ledger) | Ledger `annotation/gold/VALIDATION_CHOICE.json` written | Commit (★) | DEP: test silver (E6) received → G6 | **done 2026-11-24 (D-074): R0 chosen** (pooled clean macro-F1 R0 0.307 / R1 0.333 / R2 0.325; R1 vs R0 one discordant item, McNemar p = 1.0); ledger `5aba011b…`; exposure register regenerated first (`498a9e8`) |
 | **G6** | G5, test silver of both corpora received | `loc score --final-test` once per corpus; the BHSA identification sensitivity run; the paper replication; determinism; repo = package; then the Mikra class / identity audit ids (`loc draw audit --input <Mikra extract> --variant <chosen>`, D-065) | Ledgers; all checks | Results in `docs/S56_R2.md` (★); the audit draw folder → **SEND TO PARTNER** (§8 M9) | ★ APPROVAL → G7 | **done 2026-11-24 (D-075)**: test once (`FINAL_TEST.json` `2d7897b3…`; clean R0 Mikra 0.156, Modern 0.230); paper replication (Mikra 0.202; 39 / 22 / 39); BHSA sensitivity (per-verb changes, aggregate holds); determinism + repo = package OK after the classify fix (`42bf981`); audit draw `mikra-audit-0d6606657f` (807) → `data/outbox/ori-g6/` (M9); **results approved by Ori 2026-11-24** |
-| **G7** | G6 | **CHECKPOINT 2.** R2 release notes; EFRAT_SECTION_6 §7 I2 / I3 and §9.3 exact commands; tag **`s56-v1`**, push. Decide the stage-2 split and the historical test silver. Build and test Adi's M5-style workflow, write `docs/ADI_SECTION_5.md` and her `start` | Tag on origin; Adi's workflow tested | **SEND TO PARTNER** (§8 M4 to Efrat, M5 to Adi) | DEP: Adi's stage-2 delivery → O4 | |
+| **D1** | G6; Ori's approval (D-076) | Read-only diagnosis of the low G6 agreement: `loc diagnose run` (dev silver, dev paper examples, anchor, unlabelled extracts, reported aggregates; never validation / test labels) | `loc verify`; tests; ledgers and `config/` unchanged | `docs/S56_R2.md` §12 | AUTO → D2 | **done 2026-11-24** (`a0e6678`; `data/loc/diagnose/diagnose-d076-a0e6678/`) |
+| **D2** | D1; view definitions + criteria fixed in D-076 | Robustness views: identity at m = 1 / 2 / 3 + dominant family; strong-evidence classes; conditional extraction recall; per-stratum CIs; the audit-draw profile; the C1 / C2 recommendation | m = 1 reproduces the primary verdict | §12 + the recommendation | ★ Ori decides (D3 / D4 / EA / G7, each paused) | **done 2026-11-24**: C1 0.508, C2 0.955 → "improve first (D3), then a smaller re-drawn audit" |
+| **G7** | G6 (**paused by D-076** until Ori decides after D2) | **CHECKPOINT 2.** R2 release notes; EFRAT_SECTION_6 §7 I2 / I3 and §9.3 exact commands; tag **`s56-v1`**, push. Decide the stage-2 split and the historical test silver. Build and test Adi's M5-style workflow, write `docs/ADI_SECTION_5.md` and her `start` | Tag on origin; Adi's workflow tested | **SEND TO PARTNER** (§8 M4 to Efrat, M5 to Adi) | DEP: Adi's stage-2 delivery → O4 | |
 | **O4** | G7 | Ori's stage-2 corpora; `hebloc merge` of Adi's delivery | Merge OK; all five corpora present | Merged §5 outputs | AUTO → O5 | |
 | **O5** | O4 | Central §5 statistics (identity, classes, §8 predictions, per corpus); the class / identity audit ids of every corpus (`loc draw audit`, D-065) → Efrat (§8 M9, stage EA) → R; the audits are reported as error analysis (agreement with SILVER); `loc verify` → `docs/SECTION_5.md` | `loc verify` OK; reconciliation | **§5 COMPLETE** (★ Ori approves) | — | |
 
