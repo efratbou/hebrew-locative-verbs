@@ -216,11 +216,25 @@ def _decide_sql(variant: str, t_min: float) -> str:
     FROM res ORDER BY instance_id"""
 
 
+def roles_dirname(variant: str, noun_types: str | None = None) -> str:
+    """``roles-<variant>`` (r2.0 + noun types v1, the legacy name); D-077: ``.ntv2`` when noun types v2 are used."""
+    return f"roles-{variant}" + (".ntv2" if noun_types == "v2" else "")
+
+
 def resolve(extract_folder: Path, variant: str, lex: Lexicon, cfg: dict, *, git: dict,
-            noun_types_path: Path = NOUN_TYPES_PATH, induced_folder: Path | None = None, progress: bool = True) -> dict:
-    """Roles of every instance of an extractor output, one resolver variant; written to ``<folder>/roles-<variant>``."""
+            noun_types_path: Path = NOUN_TYPES_PATH, induced_folder: Path | None = None, progress: bool = True,
+            noun_types: str | None = None) -> dict:
+    """Roles of every instance of an extractor output, one resolver variant; written to ``<folder>/roles-<variant>``
+    (``noun_types`` = a registered version, D-077: its file is verified; v2 writes ``roles-<variant>.ntv2``)."""
     if variant not in VARIANTS:
         raise ResolveError(f"variant must be one of {VARIANTS}")
+    if noun_types is not None:
+        from hebloc.loc.nouns import NounsError, types_file
+
+        try:
+            noun_types_path = types_file(noun_types)
+        except NounsError as e:
+            raise ResolveError(str(e)) from e
     folder = Path(extract_folder)
     man = read_json(folder / "manifest.json")
     if variant in ("R1", "R2") and induced_folder is None:
@@ -246,7 +260,7 @@ def resolve(extract_folder: Path, variant: str, lex: Lexicon, cfg: dict, *, git:
     con.execute(f"CREATE OR REPLACE TEMP TABLE ut AS SELECT unit_id, avg(has_do::INTEGER) AS do_share "
                 f"FROM read_parquet({_lst(ip)}) GROUP BY 1")
     t_min = float(cfg["partitive"]["transitive_min_do_share"])
-    out = folder / f"roles-{variant}"
+    out = folder / roles_dirname(variant, noun_types)
     if (out / "manifest.json").exists():
         raise ResolveError(f"{out} already exists")
     counts: dict[str, int] = {}
@@ -273,6 +287,8 @@ def resolve(extract_folder: Path, variant: str, lex: Lexicon, cfg: dict, *, git:
                           source={"extract": man.get("output_id"), "extract_manifest_sha256": file_sha256(folder / "manifest.json")},
                           extra={"resolver_id": resolver_id(variant), "resolver_version": RESOLVER_VERSION, "variant": variant,
                                  "config_sha256": cfg["_sha256"], "noun_types_sha256": nt_sha, "n_noun_types": len(types),
+                                 **({"noun_types_version": noun_types,
+                                     "noun_types_path": f"config/{Path(noun_types_path).name}"} if noun_types is not None else {}),
                                  "induced": ind_info, "transitive_min_do_share": t_min,
                                  "rule_zero": {"instance_columns": list(INSTANCE_COLUMNS), "argument_columns": list(ARGUMENT_COLUMNS)},
                                  "outcomes": counts, "reasons": reasons})

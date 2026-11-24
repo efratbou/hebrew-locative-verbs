@@ -31,7 +31,7 @@ from hebloc.loc.lexicon import Lexicon
 from hebloc.loc.manifest import write_csv, write_manifest
 from hebloc.loc.source import Source, connect
 from hebloc.paths import CONFIG_DIR, DATA_DIR
-from hebloc.store.io import atomic_write_parquet, atomic_write_text
+from hebloc.store.io import atomic_write_parquet, atomic_write_text, file_sha256, read_json
 
 NOUN_TYPES_PATH = CONFIG_DIR / "noun_types.yaml"
 NOUNS_DIR = DATA_DIR / "loc" / "nouns"
@@ -184,19 +184,39 @@ def merge(reviewed: Path, path: Path = NOUN_TYPES_PATH, *, replace: bool = False
         probs += [f"conflict (use --replace deliberately): {c}" for c in conflicts]
     if probs:
         return {"ok": False, "problems": probs}
+    _apply(current, rows, automated=automated is not None)
+    _dump(current, path, V1_META)
+    return {"ok": True, "merged": len(rows), "total": len(current),
+            ("cross_corpus_conflicts_unclear" if automated is not None else "replaced"): len(conflicts),
+            **({"conflicts": conflicts} if automated is not None else {})}
+
+
+V1_META = {"methodology": "S56-v1", "types": list(NOUN_TYPES),
+           "rule": "human rows: reviewed by a human (D-054); automated rows: SILVER noun types by two "
+                   "independent AI passes, approved by Ori per file (D-061). Pass disagreement or low "
+                   "confidence -> UNCLEAR (silver_status abstained); a cross-corpus type conflict -> UNCLEAR "
+                   "(silver_status cross_corpus_conflict)"}
+
+
+def _row(r: dict, automated: bool) -> dict:
+    return {"lemma": r["lemma"], "type": r["type"].strip(), "corpus_source": (r.get("corpus_source") or "").strip(),
+            "proposed_by": (r.get("proposed_by") or "human").strip(), "reviewed_by": r["reviewed_by"].strip(),
+            **({"review_mode": "automated", "label_source": "ai",
+                "silver_status": (r.get("silver_status") or "").strip()} if automated else {}),
+            "note": (r.get("note") or "").strip()}
+
+
+def _apply(current: dict[str, dict], rows: list[dict], *, automated: bool) -> None:
+    """The v1 merge of ``rows`` into ``current`` (in place; the conflict rule of D-061 G1)."""
     for r in rows:
         lem, typ = r["lemma"], r["type"].strip()
-        row = {"lemma": lem, "type": typ, "corpus_source": (r.get("corpus_source") or "").strip(),
-               "proposed_by": (r.get("proposed_by") or "human").strip(), "reviewed_by": r["reviewed_by"].strip(),
-               **({"review_mode": "automated", "label_source": "ai",
-                   "silver_status": (r.get("silver_status") or "").strip()} if automated is not None else {}),
-               "note": (r.get("note") or "").strip()}
+        row = _row(r, automated)
         old = current.get(lem)
-        if automated is not None and old is not None and old.get("silver_status") == "cross_corpus_conflict":
+        if automated and old is not None and old.get("silver_status") == "cross_corpus_conflict":
             row.update({"type": "UNCLEAR", "silver_status": "cross_corpus_conflict",
                         "corpus_source": f"{old.get('corpus_source')}; {row['corpus_source']}",
                         "note": f"{old.get('note')}; {row['corpus_source'] or '?'}={typ}"})
-        elif automated is not None and old is not None and old["type"] != typ:
+        elif automated and old is not None and old["type"] != typ:
             # D-061 (Ori, G1): a lemma typed differently in two corpora is UNCLEAR, both types recorded (never resolved
             # by merge order; uncertainty is preserved)
             row.update({"type": "UNCLEAR", "silver_status": "cross_corpus_conflict",
@@ -204,14 +224,195 @@ def merge(reviewed: Path, path: Path = NOUN_TYPES_PATH, *, replace: bool = False
                         "note": f"cross-corpus conflict: {old.get('corpus_source') or '?'}={old['type']}; "
                                 f"{row['corpus_source'] or '?'}={typ}"})
         current[lem] = row
-    doc = {"meta": {"methodology": "S56-v1", "types": list(NOUN_TYPES),
-                    "rule": "human rows: reviewed by a human (D-054); automated rows: SILVER noun types by two "
-                            "independent AI passes, approved by Ori per file (D-061). Pass disagreement or low "
-                            "confidence -> UNCLEAR (silver_status abstained); a cross-corpus type conflict -> UNCLEAR "
-                            "(silver_status cross_corpus_conflict)"},
-           "nouns": [current[k] for k in sorted(current)]}
+
+
+def _dump(current: dict[str, dict], path: Path, meta: dict) -> None:
+    doc = {"meta": meta, "nouns": [current[k] for k in sorted(current)]}
     atomic_write_text("# Noun types of S56-v1 (I1). Written by `hebloc loc nouns merge` (Ori only).\n"
                       + yaml.safe_dump(doc, allow_unicode=True, sort_keys=False, width=200), path)
-    return {"ok": True, "merged": len(rows), "total": len(current),
-            ("cross_corpus_conflicts_unclear" if automated is not None else "replaced"): len(conflicts),
-            **({"conflicts": conflicts} if automated is not None else {})}
+
+
+# ============================================================================================ D-077: noun types v2
+NOUN_TYPES_V2_PATH = CONFIG_DIR / "noun_types_v2.yaml"
+#: the noun-type files a resolver run may use (D-077); a file is used only if its sha256 matches. v2's sha256 is
+#: written here only after Ori approves the file (D3c checkpoint B); until then v2 is refused.
+NOUN_TYPE_VERSIONS = {
+    "v1": {"path": NOUN_TYPES_PATH, "decision": "O3 (D-061)",
+           "sha256": "88fb829e997efa8eceeed0c2316e15f87a0fa365fe52218f2f3d632322ee6b99"},
+    "v2": {"path": NOUN_TYPES_V2_PATH, "decision": "D-077 (D3c)", "sha256": None},
+}
+LIST_VERSION_R3 = "nouns-r3"
+#: D-077 cuts of the nouns-r3 lists (lemmas absent from v1 only): Mikra every untyped lemma; the others 95% of the
+#: UNTYPED argument tokens; at most 2,000 rows everywhere
+CUT_R3 = {"mikra": {"min_n": 1, "max_rows": 2000},
+          **{c: {"coverage": 0.95, "max_rows": 2000} for c in ("hazal", "medieval", "haskala", "modern")}}
+CONFLICT_RULES = ("v1", "v2")
+V2_STATUS = "cross_corpus_type_over_unclear"
+
+
+def types_file(version: str, reg: dict = NOUN_TYPE_VERSIONS) -> Path:
+    """The registered noun-type file of ``version``, after checking its sha256 (refused on any mismatch)."""
+    if version not in reg:
+        raise NounsError(f"noun types must be one of {sorted(reg)}")
+    e = reg[version]
+    if not e["sha256"]:
+        raise NounsError(f"noun types {version} is not registered yet ({e['decision']}: Ori approves the file first)")
+    p = Path(e["path"])
+    if not p.exists() or file_sha256(p) != e["sha256"]:
+        raise NounsError(f"{p} differs from the registered noun types {version} ({e['decision']}): refused")
+    return p
+
+
+def list_nouns_r3(extract_folder: Path, *, out_root: Path = NOUNS_DIR, git: dict, v1_path: Path = NOUN_TYPES_PATH) -> dict:
+    """D-077 ``nouns-r3``: the NOUN / PROPN heads of the DO, passive subject and PP arguments of the lexicon instances
+    (full view) of a pre-registered extract-r2.1 output, keeping only lemmas ABSENT from v1 (v1's UNCLEAR rows are
+    never relabelled). Same label columns as ``nouns-r2``, so ``loc silver create --task noun`` makes ``noun-<c>-r3``."""
+    import duckdb
+
+    folder = Path(extract_folder)
+    man = read_json(folder / "manifest.json")
+    corpus = man["corpus"]
+    comps = man.get("components") or {}
+    if man.get("mode") != "lexicon" or man.get("extract_version") != "extract-r2.1":
+        raise NounsError(f"{folder}: nouns-r3 lists come from an extract-r2.1 lexicon output (D-077)")
+    if comps.get("s1") or comps.get("s2_scope") != "off":
+        raise NounsError(f"{folder}: not the pre-registered r2.1 configuration (S1 and S2 are off after AC2, D-077)")
+    if corpus not in CUT_R3:
+        raise NounsError(f"no nouns-r3 cut for corpus {corpus!r}")
+    v1 = load_types(v1_path)
+    con = duckdb.connect()
+    ip, ap = (folder / "instances").as_posix(), (folder / "arguments").as_posix()
+    rows = con.sql(f"""
+        WITH a AS (SELECT a.head_lemma AS lemma, a.head_upos AS upos, a.slot, a.p_family, i.verb_key
+                   FROM read_parquet('{ap}/*.parquet') a JOIN read_parquet('{ip}/*.parquet') i USING (instance_id)
+                   WHERE i.in_full_view AND i.in_lexicon AND a.head_upos IN ('NOUN', 'PROPN') AND a.head_lemma IS NOT NULL
+                     AND a.head_lemma <> '[BLANK]' AND a.slot IN ('DO', 'PASSIVE_SUBJ', 'PP')),
+             lu AS (SELECT lemma, upos, count(*) AS n FROM a GROUP BY ALL),
+             b AS (SELECT lemma, string_agg(upos, '|' ORDER BY upos) AS upos,
+                          string_agg(upos || '=' || n, '; ' ORDER BY upos) AS upos_breakdown FROM lu GROUP BY lemma)
+        SELECT a.lemma, any_value(b.upos) AS upos, any_value(b.upos_breakdown) AS upos_breakdown, count(*)::BIGINT AS n,
+               count(*) FILTER (WHERE slot IN ('DO', 'PASSIVE_SUBJ'))::BIGINT AS n_as_do,
+               count(*) FILTER (WHERE slot = 'PP' AND p_family = 'B')::BIGINT AS n_pp_B,
+               count(*) FILTER (WHERE slot = 'PP' AND p_family = 'MIN')::BIGINT AS n_pp_MIN,
+               count(*) FILTER (WHERE slot = 'PP' AND (p_family IS NULL OR p_family NOT IN ('B', 'MIN')))::BIGINT AS n_other_pp,
+               list_sort(list_distinct(list(verb_key) FILTER (WHERE verb_key IS NOT NULL))) AS verbs
+        FROM a JOIN b USING (lemma) GROUP BY a.lemma""").to_arrow_table().to_pylist()
+    for r in rows:
+        r["n_verbs"] = len(r["verbs"])
+        r["verbs"] = r["verbs"][:10]
+        r["already_typed"] = r["lemma"] in v1
+    rows.sort(key=lambda r: (r["already_typed"], -r["n"], r["lemma"]))
+    if len({r["lemma"] for r in rows}) != len(rows):                    # D-062 invariant
+        raise NounsError("noun list: a lemma occurs in more than one row")
+    cut = CUT_R3[corpus]
+    untyped_total = sum(r["n"] for r in rows if not r["already_typed"])
+    cum, rank = 0, 0
+    for r in rows:
+        r["included"] = False
+        r["rank"] = r["cum_coverage"] = None
+        if r["already_typed"]:
+            continue
+        rank += 1
+        r["rank"] = rank
+        before = cum
+        cum += r["n"]
+        r["cum_coverage"] = cum / untyped_total if untyped_total else 0.0
+        if "min_n" in cut:
+            r["included"] = r["n"] >= cut["min_n"] and rank <= cut["max_rows"]
+        else:
+            r["included"] = rank <= cut["max_rows"] and before / untyped_total < cut["coverage"]
+    lex_sha = man["lexicon_sha256"]
+    lid = f"{corpus}-{LIST_VERSION_R3}-{lex_sha[:10]}"
+    out = Path(out_root) / corpus / lid
+    out.mkdir(parents=True, exist_ok=True)
+    atomic_write_parquet(pa.Table.from_pylist(rows), out / "nouns.parquet")
+    inc = [r for r in rows if r["included"]]
+    label = [{"lemma": r["lemma"], "upos": r["upos"], "n": r["n"], "n_as_do": r["n_as_do"], "n_pp_B": r["n_pp_B"],
+              "n_pp_MIN": r["n_pp_MIN"], "n_other_pp": r["n_other_pp"], "n_verbs": r["n_verbs"],
+              "example_verbs": "; ".join(r["verbs"][:5]), "corpus_source": corpus, **{c: "" for c in LABEL_COLUMNS}}
+             for r in inc]
+    write_csv(pa.Table.from_pylist(label) if label else pa.table({"lemma": pa.array([], pa.string())}), out / "nouns_to_label.csv")
+    covered = sum(r["n"] for r in inc)
+    total = sum(r["n"] for r in rows)
+    return write_manifest(out, what="frequent-argument-noun list (nouns-r3, D-077: lemmas absent from v1)", git=git,
+                          source={"extract": man["output_id"], "extract_manifest_sha256": file_sha256(folder / "manifest.json")},
+                          extra={"corpus": corpus, "list_id": lid, "list_version": LIST_VERSION_R3, "lexicon_sha256": lex_sha,
+                                 "noun_types_v1_sha256": file_sha256(Path(v1_path)), "cut": cut, "n_lemmas": len(rows),
+                                 "n_typed_in_v1": sum(r["already_typed"] for r in rows), "n_untyped": rank,
+                                 "n_included": len(inc), "n_to_label": len(label), "argument_tokens": total,
+                                 "untyped_argument_tokens": untyped_total,
+                                 "coverage_of_untyped": round(covered / untyped_total, 4) if untyped_total else 0.0,
+                                 "coverage_of_all_with_v1": round((total - untyped_total + covered) / total, 4) if total else 0.0})
+
+
+def _job_final(job_folder: Path) -> Path:
+    fz = read_json(Path(job_folder) / "FROZEN.json")
+    finals = [k for k in fz.get("files", {}) if k.startswith("final/noun_types_") and k.endswith(".csv")]
+    if len(finals) != 1:
+        raise NounsError(f"{job_folder}: expected one frozen final noun_types_<corpus>.csv, found {finals}")
+    return Path(job_folder) / finals[0]
+
+
+def build_types(job_folders: list[Path], out: Path, *, rule: str, protect: tuple[Path, ...] = (NOUN_TYPES_PATH,)) -> dict:
+    """Rebuild a noun-type file from frozen SILVER noun jobs, merged in the given order (D-077).
+
+    Rule ``v1`` = the merge of O3 (D-061 G1: any two different types, UNCLEAR included, -> UNCLEAR); used to show that
+    the inputs reproduce v1 byte for byte. Rule ``v2`` (D-077, B6) = v1, then every cross-corpus conflict whose
+    observations hold exactly ONE type other than UNCLEAR takes that type (an UNCLEAR / abstained label is not
+    counter-evidence); a conflict of two different types stays UNCLEAR. The frozen v1 file is never written."""
+    import csv
+
+    from hebloc.loc.silver import check_automated
+
+    if rule not in CONFLICT_RULES:
+        raise NounsError(f"rule must be one of {CONFLICT_RULES}")
+    if any(Path(out).resolve() == Path(p).resolve() for p in protect):
+        raise NounsError(f"{out} is a frozen noun-type file: never rewritten (D-077)")
+    current: dict[str, dict] = {}
+    obs: dict[str, list[dict]] = {}
+    inputs = []
+    for jf in job_folders:
+        csv_path = _job_final(jf)
+        qc_id, probs = check_automated(csv_path, Path(jf))
+        if probs:
+            raise NounsError(f"{jf}: " + "; ".join(probs[:5]))
+        with open(csv_path, encoding="utf-8-sig", newline="") as f:
+            rows = [r for r in csv.DictReader(f) if (r.get("type") or "").strip()]
+        bad = [r["lemma"] for r in rows if r["type"].strip() not in NOUN_TYPES]
+        if bad:
+            raise NounsError(f"{csv_path}: types not in {NOUN_TYPES} (e.g. {bad[:3]})")
+        for r in rows:
+            obs.setdefault(r["lemma"], []).append(r)
+        _apply(current, rows, automated=True)
+        inputs.append({"job_id": read_json(Path(jf) / "FROZEN.json")["job_id"], "file": csv_path.name,
+                       "sha256": file_sha256(csv_path), "qc_id": qc_id, "rows": len(rows)})
+    changed = []
+    if rule == "v2":
+        for lem, row in current.items():
+            if row.get("silver_status") != "cross_corpus_conflict":
+                continue
+            typed = {r["type"].strip() for r in obs[lem]} - {"UNCLEAR"}
+            if len(typed) != 1:
+                continue
+            t = next(iter(typed))
+            src = [r for r in obs[lem] if r["type"].strip() == t][-1]
+            new = _row(src, True)
+            new.update({"corpus_source": row["corpus_source"], "silver_status": V2_STATUS,
+                        "note": f"conflict rule v2 (D-077): {row['note']}"})
+            current[lem] = new
+            changed.append(lem)
+    conflicts = sorted(k for k, r in current.items() if r.get("silver_status") == "cross_corpus_conflict")
+    meta = V1_META if rule == "v1" else {
+        **V1_META, "version": "v2", "decision": "D-077",
+        "rule": V1_META["rule"].replace("a cross-corpus type conflict -> UNCLEAR (silver_status cross_corpus_conflict)",
+                                        "conflict rule v2 (D-077): a type in one corpus vs UNCLEAR / abstained in another "
+                                        f"-> the type (silver_status {V2_STATUS}); two different types -> UNCLEAR "
+                                        "(silver_status cross_corpus_conflict)"),
+        "inputs": inputs}
+    _dump(current, Path(out), meta)
+    by_type: dict[str, int] = {}
+    for r in current.values():
+        by_type[r["type"]] = by_type.get(r["type"], 0) + 1
+    return {"ok": True, "rule": rule, "out": str(out), "sha256": file_sha256(Path(out)), "total": len(current),
+            "by_type": dict(sorted(by_type.items())), "inputs": inputs, "type_over_unclear": len(changed),
+            "type_over_unclear_lemmas": sorted(changed), "cross_corpus_conflicts": len(conflicts)}

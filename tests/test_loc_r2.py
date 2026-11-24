@@ -1435,3 +1435,135 @@ def test_d3b_bhsa_morph_refuses_wrong_input(r21world):
 def test_d3b_score_do_hit_corrected():
     assert S.do_hit_corrected("5", False, {"5"}) and not S.do_hit_corrected("5", False, {"4"})
     assert S.do_hit_corrected("suffix", True, set()) and not S.do_hit_corrected("subject", False, {"5"})
+
+
+# ============================================================================================ D3c (D-077): noun types v2
+def _noun_job(root: Path, corpus: str, rows: list[tuple[str, str, str]]) -> Path:
+    """A frozen SILVER noun job folder (FROZEN.json + qc.json + final CSV), rows = (lemma, type, silver_status)."""
+    jf = root / f"noun-{corpus}-rX"
+    (jf / "final").mkdir(parents=True)
+    qc = f"q-{corpus}"
+    p = jf / "final" / f"noun_types_{corpus}.csv"
+    with open(p, "w", encoding="utf-8-sig", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(["lemma", "type", "corpus_source", "proposed_by", "reviewed_by", "review_mode", "silver_status", "note"])
+        for lem, t, s in rows:
+            w.writerow([lem, t, corpus, "claude_code", f"auto-qc:{qc}", "automated", s, f"A={t}; B={t}"])
+    (jf / "qc.json").write_text(json.dumps({"qc_id": qc, "stops": []}), encoding="utf-8")
+    (jf / "FROZEN.json").write_text(json.dumps({"job_id": jf.name, "files": {f"final/{p.name}": file_sha256(p)}}),
+                                    encoding="utf-8")
+    return jf
+
+
+@pytest.fixture()
+def noun_jobs(tmp_path):
+    return [_noun_job(tmp_path, "c1", [("a", "LOCATION", "agreed"), ("b", "LOCATION", "agreed"), ("c", "ANIMATE", "agreed"),
+                                       ("d", "LOCATION", "agreed")]),
+            _noun_job(tmp_path, "c2", [("a", "UNCLEAR", "abstained"), ("b", "LOCATUM", "agreed"), ("c", "UNCLEAR", "agreed"),
+                                       ("d", "UNCLEAR", "agreed")]),
+            _noun_job(tmp_path, "c3", [("c", "ANIMATE", "agreed"), ("d", "LOCATUM", "agreed"), ("e", "LOCATUM", "agreed")])]
+
+
+def test_d3c_build_rule_v1_equals_the_o3_merge(noun_jobs, tmp_path):
+    from hebloc.loc import nouns as N
+
+    seq = tmp_path / "seq.yaml"
+    for jf in noun_jobs:
+        assert N.merge(N._job_final(jf), seq, automated=jf)["ok"]
+    r = N.build_types(noun_jobs, tmp_path / "v1.yaml", rule="v1")
+    assert (tmp_path / "v1.yaml").read_bytes() == seq.read_bytes()
+    assert r["cross_corpus_conflicts"] == 4 and r["type_over_unclear"] == 0
+
+
+def test_d3c_conflict_rule_v2(noun_jobs, tmp_path):
+    from hebloc.loc import nouns as N
+
+    r = N.build_types(noun_jobs, tmp_path / "v2.yaml", rule="v2")
+    t = N.load_types(tmp_path / "v2.yaml")
+    assert t["a"]["type"] == "LOCATION" and t["a"]["silver_status"] == N.V2_STATUS       # type vs abstained -> type
+    assert t["c"]["type"] == "ANIMATE" and t["c"]["corpus_source"] == "c1; c2; c3"       # type vs UNCLEAR -> type
+    assert t["b"]["type"] == "UNCLEAR" and t["b"]["silver_status"] == "cross_corpus_conflict"   # two types -> UNCLEAR
+    assert t["d"]["type"] == "UNCLEAR" and t["d"]["silver_status"] == "cross_corpus_conflict"
+    assert t["e"]["type"] == "LOCATUM" and t["e"]["silver_status"] == "agreed"
+    assert r["type_over_unclear_lemmas"] == ["a", "c"] and r["cross_corpus_conflicts"] == 2
+    assert N.build_types(noun_jobs, tmp_path / "v2b.yaml", rule="v2")["sha256"] == r["sha256"]   # deterministic
+
+
+def test_d3c_build_refuses_frozen_v1_and_unfrozen_inputs(noun_jobs, tmp_path):
+    from hebloc.loc import nouns as N
+
+    with pytest.raises(N.NounsError, match="frozen noun-type file"):
+        N.build_types(noun_jobs, N.NOUN_TYPES_PATH, rule="v2")
+    with pytest.raises(N.NounsError, match="rule"):
+        N.build_types(noun_jobs, tmp_path / "x.yaml", rule="v3")
+    p = N._job_final(noun_jobs[0])
+    p.write_text(p.read_text(encoding="utf-8-sig") + "z,LOCATION,c1,claude_code,auto-qc:q-c1,automated,agreed,x\n",
+                 encoding="utf-8-sig")
+    with pytest.raises(N.NounsError, match="not the frozen final file"):
+        N.build_types(noun_jobs, tmp_path / "x.yaml", rule="v2")
+
+
+def test_d3c_noun_type_registry(tmp_path):
+    from hebloc.loc import nouns as N
+
+    assert N.types_file("v1") == N.NOUN_TYPES_PATH                    # the frozen v1 (O3) matches its registered sha
+    f = tmp_path / "nt.yaml"
+    f.write_text("nouns: []\n", encoding="utf-8")
+    reg = {"v2": {"path": f, "decision": "t", "sha256": None}}
+    with pytest.raises(N.NounsError, match="not registered"):
+        N.types_file("v2", reg)
+    reg["v2"]["sha256"] = file_sha256(f)
+    assert N.types_file("v2", reg) == f
+    f.write_text("nouns: [x]\n", encoding="utf-8")
+    with pytest.raises(N.NounsError, match="differs"):
+        N.types_file("v2", reg)
+    with pytest.raises(N.NounsError, match="must be one of"):
+        N.types_file("v9", reg)
+    assert R.roles_dirname("R0") == "roles-R0" and R.roles_dirname("R0", "v1") == "roles-R0"
+    assert R.roles_dirname("R0", "v2") == "roles-R0.ntv2"
+
+
+def test_d3c_list_nouns_r3(r21world):
+    from hebloc.loc import nouns as N
+    from hebloc.loc.silver import BLIND_COLUMNS, job_id
+
+    m, inst, args = _x21(r21world, "off", version="r2.1", s1=False, s2_scope="off")
+    folder = r21world["tmp"] / "off" / "mikra" / m["output_id"]
+    v1 = r21world["tmp"] / "v1.yaml"
+    v1.write_text("nouns:\n- {lemma: ספר, type: LOCATUM}\n", encoding="utf-8")
+    lm = N.list_nouns_r3(folder, out_root=r21world["tmp"] / "nouns", git=GIT, v1_path=v1)
+    assert lm["list_version"] == "nouns-r3" and lm["list_id"].startswith("mikra-nouns-r3-")
+    assert job_id("noun", "mikra", list_version=lm["list_version"]) == "noun-mikra-r3"
+    expect: dict[str, int] = {}
+    for a in args:
+        i = inst[a["instance_id"]]
+        if (i["in_full_view"] and i["in_lexicon"] and a["head_upos"] in ("NOUN", "PROPN")
+                and a["slot"] in ("DO", "PASSIVE_SUBJ", "PP") and a["head_lemma"] != "ספר"):
+            expect[a["head_lemma"]] = expect.get(a["head_lemma"], 0) + 1
+    out = r21world["tmp"] / "nouns" / "mikra" / lm["list_id"]
+    with open(out / "nouns_to_label.csv", encoding="utf-8-sig", newline="") as f:
+        rows = list(csv.DictReader(f))
+    assert expect and {r["lemma"]: int(r["n"]) for r in rows} == expect      # v1 lemmas excluded; one row per lemma
+    assert set(BLIND_COLUMNS["noun"][1:]) <= set(rows[0]) and lm["n_typed_in_v1"] == 1
+    assert lm["coverage_of_untyped"] == 1.0 and not verify(out)
+    m1, _, _ = _x21(r21world, "on", version="r2.1")                         # S1 on: not the pre-registered config
+    with pytest.raises(N.NounsError, match="pre-registered"):
+        N.list_nouns_r3(r21world["tmp"] / "on" / "mikra" / m1["output_id"], out_root=r21world["tmp"] / "n2", git=GIT, v1_path=v1)
+    m0, _, _ = _x21(r21world, "r20")
+    with pytest.raises(N.NounsError, match="extract-r2.1"):
+        N.list_nouns_r3(r21world["tmp"] / "r20" / "mikra" / m0["output_id"], out_root=r21world["tmp"] / "n3", git=GIT, v1_path=v1)
+
+
+def test_d3c_r3_coverage_cut():
+    from hebloc.loc import nouns as N
+
+    assert N.CUT_R3["mikra"] == {"min_n": 1, "max_rows": 2000}
+    assert all(N.CUT_R3[c] == {"coverage": 0.95, "max_rows": 2000} for c in ("hazal", "medieval", "haskala", "modern"))
+
+
+def test_d3c_resolve_refuses_unregistered_v2(r21world):
+    m, _, _ = _x21(r21world, "off", version="r2.1", s1=False, s2_scope="off")
+    folder = r21world["tmp"] / "off" / "mikra" / m["output_id"]
+    with pytest.raises(R.ResolveError, match="not registered"):
+        R.resolve(folder, "R0", r21world["lex"], R.load_config(), git=GIT, progress=False, noun_types="v2")
+    assert not (folder / "roles-R0.ntv2").exists()

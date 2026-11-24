@@ -596,6 +596,14 @@ def _loc_r2_options(q: argparse.ArgumentParser) -> None:
     q.add_argument("--s2-scope", default="all", choices=["all", "unknown_mixed", "off"],
                    help="extract r2.1 (D-077): where S2 sets the voice (unknown_mixed = the pre-registered fallback)")
     q.add_argument("--no-s1", action="store_true", help="extract r2.1 (D-077): S1 switched off (an AC2 failure)")
+    q.add_argument("--noun-types", default=None, choices=["v1", "v2"],
+                   help="resolve (D-077): a registered noun-type file, verified on use (v2 -> roles-<variant>.ntv2); "
+                        "omitted = config/noun_types.yaml as before")
+    q.add_argument("--from-extract", default=None,
+                   help="nouns list (D-077): a nouns-r3 list from this pre-registered extract-r2.1 lexicon output")
+    q.add_argument("--jobs", action="append", default=None,
+                   help="nouns build (D-077): a frozen SILVER noun job folder (repeat, in merge order)")
+    q.add_argument("--rule", default=None, choices=["v1", "v2"], help="nouns build (D-077): the cross-corpus conflict rule")
     q.add_argument("--i3-keys", default=None,
                    help="ident build (D-071): apply I-3 only to these entry ids (comma-separated, or a decision.json from "
                         "loc ident decide)")
@@ -838,8 +846,8 @@ def _cmd_loc_r2(args: argparse.Namespace) -> int:
                         m = R.induce(src, lex, cfg, git=st)
                         print(f"induced scores: {m['n_location']} LOCATION nouns of {m['n_nouns_scored']} scored -> {src / 'induced'}")
                     ind = src / "induced"
-                m = R.resolve(folder, variant, lex, cfg, git=st, induced_folder=ind)
-                print(f"{m['resolver_id']}: {m['outcomes']} -> {folder / ('roles-' + variant)}")
+                m = R.resolve(folder, variant, lex, cfg, git=st, induced_folder=ind, noun_types=args.noun_types)
+                print(f"{m['resolver_id']}: {m['outcomes']} -> {folder / R.roles_dirname(variant, args.noun_types)}")
                 return 0
             if group == "classify":
                 m = C.classify(folder, variant, lex, cfg, git=st)
@@ -1080,6 +1088,20 @@ def _cmd_loc(args: argparse.Namespace) -> int:
             r = N.merge(Path(args.target), replace=args.replace, automated=Path(args.automated) if args.automated else None)
             _json(r)
             return 0 if r["ok"] else 1
+        if group == "nouns" and action == "build":
+            if not args.jobs or not args.rule or not args.out:
+                print("REFUSED: nouns build --rule v1|v2 --jobs <frozen noun job folder> (repeat, in order) --out <yaml>")
+                return 2
+            _json(N.build_types([Path(j) for j in args.jobs], Path(args.out), rule=args.rule))
+            return 0
+        if group == "nouns" and action == "list" and args.from_extract:
+            st = M.require_clean(args.dev)
+            m = N.list_nouns_r3(Path(args.from_extract), git=st, **({"out_root": Path(args.out)} if args.out else {}))
+            print(f"list {m['list_id']}: {m['n_to_label']} nouns to label ({m['n_untyped']} untyped of {m['n_lemmas']} lemmas; "
+                  f"coverage {m['coverage_of_untyped']:.1%} of {m['untyped_argument_tokens']:,} untyped argument tokens, "
+                  f"{m['coverage_of_all_with_v1']:.1%} of all {m['argument_tokens']:,} with v1)")
+            print(f"-> {Path(args.out or N.NOUNS_DIR) / m['corpus'] / m['list_id']}")
+            return 0
         if group == "gold" and action == "check":
             if not args.sample or not args.annotator:
                 print("REFUSED: gold check needs --sample <sample folder> and --annotator <name>")
@@ -1386,7 +1408,9 @@ def main(argv: list[str] | None = None) -> int:
     for name, actions, hlp in (("lexicon", ["check", "inventory", "forms", "bhsa-eval"], "the verb lexicon (forms, bhsa-eval: Ori only)"),
                                ("gold", ["sample", "check", "exposure", "paper", "supplement"],
                                 "gold sampler / text-free check / R2: exposure register, paper examples, supplement (Ori)"),
-                               ("nouns", ["list", "merge"], "frequent-argument-noun list / merge reviewed types (Ori only)"),
+                               ("nouns", ["list", "merge", "build"],
+                                "frequent-argument-noun list / merge reviewed types / build (D-077: rebuild a noun-type file "
+                                "from frozen jobs, conflict rule v1 | v2) (Ori only)"),
                                ("units", ["inventory", "build", "review", "merge", "audit"],
                                 "R2 (D-059): tense-aware inventory, verb-unit map, review sheets, merge / audit (Ori only)"),
                                ("ident", ["build", "dev", "supplement", "screen", "decide", "freeze", "bhsa", "bhsa-compare", "bhsa-morph"],
