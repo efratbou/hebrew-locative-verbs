@@ -2272,3 +2272,45 @@ Design: [m6_design.md](m6_design.md).
     - The frozen ident manifest records `changes.csv` in full as `7d35217f…471ab9`.
     - `FROZEN_SILVER.json` was last committed in `0f23d7e`.
     - Every other D-077 hash matched.
+- *Addendum, D3c (2026-11-24; Ori approved the scope, the code commit, checkpoint A and checkpoint B in the session).*
+  - **Scope (Ori, Plan Mode): Mikra now, the rest later.**
+    - v2 = v1 under conflict rule v2 + `noun-mikra-r3`.
+    - The historical r3 extracts / lists / jobs and Efrat's `noun-modern-r3` are merged later as **v2.1** (an addendum,
+      after D3e). This applies D-077's "the historical jobs do not block D3e"; the cuts are unchanged.
+  - **Reading fixed before any run (Plan Mode):** v2 is built from the frozen noun-job files, not by editing v1.
+    - `loc nouns build` merges them in a fixed order with the O3 merge (rule v1), then applies rule v2 to each
+      `cross_corpus_conflict` row whose observations hold exactly one type other than UNCLEAR. Such a row takes that
+      type, with `silver_status` `cross_corpus_type_over_unclear`, both corpora in `corpus_source`, and the v1 note
+      kept.
+    - The nouns-r3 lists count NOUN / PROPN heads of DO / PASSIVE_SUBJ / PP of the lexicon instances in the full view.
+      They are made only from an extract-r2.1 lexicon output with S1 / S2 off, and they keep only lemmas absent from v1.
+  - **Code:** local commits `0f275a9` (lists, build, registry `nouns.NOUN_TYPE_VERSIONS`, `resolve --noun-types`,
+    folder `roles-<v>.ntv2`; 7 tests) and `cbfecb7` (the file + its registered sha256). 367 tests.
+  - **AC1 part:**
+    - Rule v1 over `noun-modern-r2`, `noun-mikra-r2`, `noun-hazal-r2`, `noun-medieval-r2`, `noun-haskala-r2` (O3 order)
+      rebuilds `config/noun_types.yaml` **byte for byte** (`88fb829e…`).
+    - Rule v2 on the same inputs changes exactly **112** lemmas and keeps **13** as UNCLEAR (= the D-077 counts).
+    - The pre-registered extracts `mikra-lexicon-r21-e512b9346b` and `modern-lexicon-r21-9deeda7aaa` (S1 / S2 off,
+      `--ident frozen`) have exactly the rows of `050bcb214f` / `809d3c3aef`. D3e reuses them.
+    - `resolve` with the default on the Mikra r2.1 extract = the frozen r2.0 `roles-R0` exactly.
+  - **Lists (checkpoint A, before any job):**
+    - `mikra-nouns-r3-74940f4a88`: 519 lemmas (all n = 1; 100% of the untyped tokens).
+    - `modern-nouns-r3-74940f4a88`: 2,000 lemmas (the cap binds: 66.1% of 294,591 untyped tokens; 95.9% of all
+      2,419,531 tokens with v1).
+  - **Job `noun-mikra-r3`:**
+    - QC: κ(type) 0.842 [0.800, 0.882]; 12 / 12 chunks ok; 0 breaches / invalid / missing; no STOP.
+    - Types: LOCATION 53 / LOCATUM 58 / ANIMATE 83 / UNCLEAR 325 (147 abstained). Final `65bb8691…db42`.
+  - **`config/noun_types_v2.yaml`** `c9ddbac692a5774825c6d970909261714cb3cdab9688f790708ac0c9d15c7d69`, approved by
+    Ori (checkpoint B) and registered:
+    - 3,296 lemmas: ANIMATE 517, LOCATION 424, LOCATUM 672, UNCLEAR 1,683.
+    - vs v1: 2,665 rows identical; the 112 take LOCATUM 63 / LOCATION 32 / ANIMATE 17; 519 new.
+    - Typed (non-UNCLEAR) noun-argument tokens: Mikra 0.609 → 0.739, Modern 0.372 → 0.431.
+    - SILVER, never gold. v1 is unchanged and stays the default.
+  - **Smoke (Mikra r2.1, R0, nothing scored):** `roles-R0.ntv2`: 640 UNDETERMINED → A / B, 102 → AMBIGUOUS, 17
+    A → UNDETERMINED. Description only; D3e evaluates.
+  - **Modern via Efrat (D-077 step 2):**
+    - In a scratch clone at `s56-r1.3`, her unchanged code creates `noun-modern-r3` from the list (2,000 items,
+      `items_sha256` `c793b01f…936e`). So no release is needed.
+    - The package: `data/outbox/ori-d3c/` (`D3C.json` `a5034b8e…751f`), message M11, her stage EN.
+  - **Checks:** every D-077 hash unchanged; pinned files = `s56-r1.1`; `annotation/` unchanged; the only `config/`
+    change is the new file; `loc verify` OK; `hebloc check` OK. No validation or test label was read.

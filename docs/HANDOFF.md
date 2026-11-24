@@ -1,10 +1,35 @@
-# Session Handoff: stage 3 — D3 (D-077): D3a + D3b done (S1 / S2 failed AC2 → off); next D3c; G7 / D4 / EA paused
+# Session Handoff: stage 3 — D3 (D-077): D3a, D3b, D3c done (noun types v2 approved); next D3d; G7 / D4 / EA paused
 
 ## ★ CURRENT POSITION (read first; updated by every `end-of-session`)
 
 - **The ordered workflow is [STAGES.md](STAGES.md).** Every session: `start` (STAGES.md §1) → one stage →
   `end-of-session` (STAGES.md §2: CONTINUE / SEND TO PARTNER / WAIT).
-- **D3b DONE (2026-11-24; Ori accepted the AC2 result). Next: D3c (noun types v2). G7, D4 and EA stay PAUSED.**
+- **D3c DONE (2026-11-24; Ori approved the scope, the code commit, checkpoint A (sizes) and checkpoint B (the file)).
+  Next: D3d (resolver / classify r2.1). G7, D4 and EA stay PAUSED.**
+  - **Scope (Ori):** Mikra now. v2 = v1 under conflict rule v2 + `noun-mikra-r3`. The historical r3 extracts / lists /
+    jobs and Efrat's `noun-modern-r3` are merged later as **v2.1** (an addendum, after D3e).
+  - **Code** (local `0f275a9`, `cbfecb7`; not pushed; 367 tests):
+    - `loc nouns list --from-extract` (nouns-r3: lemmas absent from v1; pre-registered r2.1 extracts only);
+    - `loc nouns build --rule v1|v2 --jobs …` (rebuild from frozen noun jobs; v1 reproduces `noun_types.yaml` byte for
+      byte from the 5 r2 jobs in O3 order: Modern, Mikra, Hazal, Medieval, Haskala);
+    - registry `nouns.NOUN_TYPE_VERSIONS` {v1, v2} (sha256 verified on use);
+    - `resolve --noun-types v1|v2` (v2 → `roles-<v>.ntv2`; omitted = as before).
+  - **Extracts (pre-registered r2.1, S1 / S2 off, `--ident frozen`):** `mikra-lexicon-r21-e512b9346b`,
+    `modern-lexicon-r21-9deeda7aaa`; rows = the frozen r2.0 rows exactly (D3e reuses them).
+  - **Lists:** `mikra-nouns-r3-74940f4a88` 519 (all n = 1); `modern-nouns-r3-74940f4a88` 2,000 (the cap binds: 66.1% of
+    294,591 untyped tokens; 95.9% of all tokens with v1).
+  - **Job `noun-mikra-r3`** frozen: κ(type) 0.842 [0.800, 0.882]; 12 / 12 chunks ok; 0 breaches; no STOP; LOCATION 53 /
+    LOCATUM 58 / ANIMATE 83 / UNCLEAR 325 (147 abstained). Final sha256 `65bb8691…db42`.
+  - **`config/noun_types_v2.yaml`** sha256 `c9ddbac6…c7d69` (approved, registered): 3,296 lemmas (ANIMATE 517, LOCATION
+    424, LOCATUM 672, UNCLEAR 1,683). vs v1 (unchanged): 2,665 rows identical; 112 type-vs-UNCLEAR conflicts take the
+    type; 13 type-vs-type stay UNCLEAR; 519 new. Typed (non-UNCLEAR) noun-argument tokens: Mikra 0.609 → 0.739,
+    Modern 0.372 → 0.431.
+  - **Smoke (Mikra r2.1, R0, nothing scored):** `roles-R0` (v1) = the frozen r2.0 roles exactly; `roles-R0.ntv2`: 640
+    UNDETERMINED → A / B, 102 → AMBIGUOUS, 17 A → UNDETERMINED (description only; D3e evaluates).
+  - **Efrat (M11):** `data/outbox/ori-d3c/` (the Modern list + `D3C.json` `a5034b8e…751f`); rehearsal at `s56-r1.3` in a
+    scratch clone: her code creates `noun-modern-r3` (2,000 items, `items_sha256` `c793b01f…936e`) with no release.
+    Sent by Drive; her job comes back as a delivery → R → v2.1. D3d / D3e do not wait for it.
+- **D3b DONE (2026-11-24; Ori accepted the AC2 result).**
   - **Built:** code `7fbf80e` (local, not pushed): `morph.analyses` / `decide`, the opt-in `extract --extract-version
     r2.1` (S1 / S2 on Mikra only, by Ori's decision), `loc ident bhsa-morph`, `score` `do_recall_corrected`; 360 tests.
   - **Regression:** the r2.0 re-extract = `mikra-lexicon-050bcb214f`, table for table.

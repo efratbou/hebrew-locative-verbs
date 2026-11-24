@@ -76,7 +76,13 @@ DONE.** **D3b DONE (2026-11-24; Ori accepted):**
 - So both are **OFF, never tuned or retried**: r2.1 extraction = r2.0 rows + source columns.
 - Code `7fbf80e` (local, NOT pushed); `docs/S56_R2.md` §13.1.
 
-**Next: D3c (noun types v2).**
+**D3c DONE (2026-11-24; Ori approved the file):** `config/noun_types_v2.yaml` (`c9ddbac6…`, 3,296 lemmas; v1 unchanged)
+= the 5 r2 jobs + `noun-mikra-r3` (519, κ 0.842) under conflict rule v2 (112 type-over-UNCLEAR, 13 stay UNCLEAR); use
+`resolve --noun-types v2` (→ `roles-<v>.ntv2`). Historical r3 + Efrat's `noun-modern-r3` (M11, stage EN) → v2.1 later.
+Pre-registered r2.1 extracts `mikra-lexicon-r21-e512b9346b` / `modern-lexicon-r21-9deeda7aaa` (rows = r2.0). Local
+commits `0f275a9` + `cbfecb7`, NOT pushed.
+
+**Next: D3d (resolver / classify r2.1).**
 - **THE ORDERED WORKFLOW IS `docs/STAGES.md`** (both people, through §5 and §6 completion): every session starts with
   `start` (STAGES.md §1: sync, checks, the next eligible stage) and ends with `end-of-session` (STAGES.md §2: update
   the docs, then exactly one of CONTINUE / SEND TO PARTNER / WAIT). One stage per session. Plan files are not durable:
