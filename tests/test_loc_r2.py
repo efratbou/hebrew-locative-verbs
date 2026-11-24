@@ -1879,3 +1879,168 @@ def test_d3d_r21_resolve_is_deterministic(d3dworld):
         assert file_sha256(f) == file_sha256(copy / "roles-R0.r21" / "roles" / f.name), f.name
     with pytest.raises(R.ResolveError, match="already exists"):
         _resolve_r(w, folder, "r2.1")
+
+# ============================================================================================ D3e (D-077): the ablation ladder
+from hebloc.loc import diagnose as DG3  # noqa: E402
+from hebloc.loc import ladder as LD  # noqa: E402
+
+TYPES_V2_YAML = TYPES_YAML + "- {lemma: כסף, type: LOCATUM, reviewed_by: test}\n"
+
+
+def _ladder_world(w, monkeypatch, *, dev_rows=None, paper_rows=None):
+    """r2.0 + r2.1 extracts of the d3d world with L0-L3 roles and classes; the dev silver and the paper examples are
+    synthetic (patched); noun types v2 = v1 + כסף LOCATUM."""
+    from hebloc.loc import nouns as N
+
+    umap = U.UnitMap.load(w["umap_path"], allow_unaudited=True)
+    m0 = X.extract("mikra", w["repo"], w["lex"], umap, w["flist"], mode="all-verbs", git=GIT, out_root=w["tmp"] / "x20",
+                   progress=False)
+    m1 = X.extract("mikra", w["repo"], w["lex"], umap, w["flist"], mode="all-verbs", git=GIT, out_root=w["tmp"] / "x21",
+                   progress=False, version="r2.1", s1=False, s2_scope="off")
+    f0, f1 = w["tmp"] / "x20" / "mikra" / m0["output_id"], w["tmp"] / "x21" / "mikra" / m1["output_id"]
+    (w["tmp"] / "types_v2.yaml").write_text(TYPES_V2_YAML, encoding="utf-8")
+    monkeypatch.setattr(N, "types_file", lambda v, reg=None: w["tmp"] / "types_v2.yaml")
+    cfg0, cfg1 = R.load_config(), R.load_config(resolver="r2.1")
+    R.resolve(f0, "R0", w["lex"], cfg0, git=GIT, noun_types_path=w["types"], progress=False)
+    R.resolve(f1, "R0", w["lex"], cfg0, git=GIT, noun_types_path=w["types"], progress=False)
+    R.resolve(f1, "R0", w["lex"], cfg0, git=GIT, noun_types="v2", progress=False)
+    R.resolve(f1, "R0", w["lex"], cfg1, git=GIT, noun_types="v2", progress=False)
+    C.classify(f0, "R0", w["lex"], cfg0, git=GIT, progress=False)
+    for tag, cfg in (("R0", cfg0), ("R0.ntv2", cfg0), ("R0.r21.ntv2", cfg1)):
+        C.classify(f1, tag, w["lex"], cfg, git=GIT, progress=False)
+    dev = dev_rows if dev_rows is not None else [
+        {"item_id": f"MI{u:04d}", "sample_id": "s", "instance_key": _unit(u), "stratum": "PAPER", "is_target_verb": "Y",
+         "locative": "Y", "frame": fr, "do": "2", "pps": ""}
+        for u, fr in ((1, "B"), (2, "A"), (6, "B"), (8, "A"), (11, "A"), (13, "B"), (10, "A"))]
+    monkeypatch.setattr(S, "load_gold", lambda corpus, split, **kw: [dict(r) for r in dev])
+    pp = w["tmp"] / "paper.csv"
+    with open(pp, "w", encoding="utf-8-sig", newline="") as fh:
+        wr = csv.DictWriter(fh, fieldnames=["instance_key", "entry_id", "frame", "where", "ref", "status", "frozen_split"])
+        wr.writeheader()
+        for r in (paper_rows if paper_rows is not None else
+                  [{"instance_key": _unit(u), "entry_id": "x", "frame": fr, "where": f"ex. {u}", "ref": "", "status": "dev",
+                    "frozen_split": ""} for u, fr in ((7, "A"), (8, "A"), (9, "B"), (14, "B"), (11, "B"))]):
+            wr.writerow(r)
+    monkeypatch.setattr(S, "PAPER_EXAMPLES", pp)
+    dec = w["tmp"] / "decision.json"
+    dec.write_text(json.dumps({"s1": {"precision": 0.8, "on": False}, "s2": {"scope_precision": 0.2, "scope": "off"}}),
+                   encoding="utf-8")
+    ex = {"mikra": {"r2.0": m0["output_id"], "r2.1": m1["output_id"]}}
+    return f0, f1, ex, dec
+
+
+def test_d3e_ladder_is_fixed_and_refuses_other_inputs(d3dworld, monkeypatch):
+    f0, f1, ex, _ = _ladder_world(d3dworld, monkeypatch)
+    with pytest.raises(LD.LadderError, match="not a pre-registered"):
+        LD.check_inputs([f0, f1])                                         # the default ladder names the real extracts
+    with pytest.raises(LD.LadderError, match="missing"):
+        LD.check_inputs([f1], extracts=ex)
+    assert LD.check_inputs([f0, f1], extracts=ex) == ({"mikra": {"r2.0": f0, "r2.1": f1}}, None, None)
+    with pytest.raises(LD.LadderError, match="given twice"):
+        LD.check_inputs([f0, f0, f1], extracts=ex)
+    bad = {"mikra": {"r2.0": ex["mikra"]["r2.0"], "r2.1": ex["mikra"]["r2.0"]}}
+    with pytest.raises(LD.LadderError, match="given twice|pre-registered flags"):
+        LD.check_inputs([f0], extracts=bad)                               # an r2.0 extract in the r2.1 slot
+    assert [s for s, _, _ in LD.STEPS] == ["L0", "L1", "L2", "L3"]
+    assert [t for _, _, t in LD.STEPS] == ["R0", "R0", "R0.ntv2", "R0.r21.ntv2"]
+    from hebloc import cli
+
+    assert cli.main(["loc", "diagnose", "ladder", "--input", str(f0), "--roles", "R0.ntv2", "--dev"]) == 2
+
+
+def test_d3e_ladder_reads_dev_only():
+    for split in ("validation", "test"):
+        with pytest.raises(DG3.DiagnoseError):
+            DG3.read_dev("mikra", split)
+
+
+def test_d3e_cause_direction_and_tiers():
+    a = {"outcome": "UNDETERMINED", "reason": "do_only_untyped", "do_type": None, "pp_type": None, "extraction": (True,)}
+    b = {**a, "outcome": "A", "reason": "do_only_locatum", "do_type": "LOCATUM"}
+    assert LD.cause(a, b) == "noun_types: do None->LOCATUM, pp None->None; resolver_reason: do_only_untyped->do_only_locatum"
+    assert LD.cause(a, dict(a)) == "unexplained" and LD.cause(None, a) == "identification"
+    assert LD.cause(a, {**a, "extraction": (False,)}) == "extraction"
+    assert LD.direction("A", "A", "B") == "right->wrong" and LD.direction("A", "B", "A") == "wrong->right"
+    assert LD.direction("A", "B", "UNDETERMINED") == "wrong->wrong" and LD.direction("A", "A", "A") == "same"
+    t = LD.tier_rollup({"complementary_two_sided": {"agree": 3, "n": 4}, "bare_np": {"agree": 1, "n": 1},
+                        "partitive": {"agree": 0, "n": 2}, "idiom": {"agree": 0, "n": 1}})
+    assert t["strong"] == {"agree": 4, "n": 5, "precision": 0.8} and t["weak"]["n"] == 2 and t["other"]["n"] == 1
+
+
+def _fake_res(d0, d3, dr0=0.5, dr3=0.5, strong=(14, 16), u=(0.6, 0.5), tr=()):
+    def step(d, dr, uu):
+        return {"dev": {"decided": {"agree": d[0], "n": d[1]}, "extraction": {"do_recall_identified_corrected": dr}},
+                "undetermined": {"share": uu}, "paper": {"by_tier": {"strong": {"agree": strong[0], "n": strong[1]}}},
+                "classes": {"keys_without_class": 0, "ab_keys_with_m1_m2": {"ab_keys": 3, "m1": 3, "m2": 3}}}
+
+    return {"steps": {"mikra": {"L0": step(d0, dr0, u[0]), "L3": step(d3, dr3, u[1])}},
+            "transitions": {"mikra": {"dev": list(tr), "paper": []}},
+            "integrity": {"frozen_hashes": {"x": {"ok": True}}, "l1_roles_equal_l0": {"mikra": {"rows_identical": True}},
+                          "r21_rows_equal_r20": {"mikra": {"instances": {"equal": True}}}},
+            "ac2": {"s1_on": False, "s2_scope": "off", "morph_rows_in_r21": {}}, "bhsa": {"L3": {"x": 1}}}
+
+
+def test_d3e_criteria_readings():
+    ac = LD.criteria(_fake_res((8, 10), (7, 10)))                     # one more wrong item: allowed (reading 2)
+    p = ac["AC3"]["decided_precision"]["mikra"]
+    assert p["met"] and p["floor"] == 0.7
+    assert not LD.criteria(_fake_res((8, 10), (6, 10)))["AC3"]["decided_precision"]["mikra"]["met"]
+    p13 = LD.criteria(_fake_res((8, 10), (9, 13)))["AC3"]["decided_precision"]["mikra"]
+    assert p13["L3_precision"] == round(9 / 13, 4) and p13["met"] is False  # 0.692 < 0.7
+    assert not ac["AC3"]["mikra_do_recall_corrected"]["rises"] and not ac["AC3"]["met"]   # reading 1: strict
+    assert LD.criteria(_fake_res((8, 10), (8, 10), dr3=0.6))["AC3"]["met"]
+    tr = [{"direction": "right->wrong", "cause": "unexplained"}]
+    assert not LD.criteria(_fake_res((8, 10), (8, 10), dr3=0.6, tr=tr))["AC3"]["met"]   # reading 3
+    assert ac["AC4"]["met"] and not LD.criteria(_fake_res((8, 10), (8, 10), strong=(13, 16)))["AC4"]["met"]
+    assert ac["AC5"]["met"] and not LD.criteria(_fake_res((8, 10), (8, 10), u=(0.5, 0.5)))["AC5"]["met"]
+    assert ac["AC2"]["met"] is False and ac["overall_by_the_letter"].startswith("NOT accepted")
+
+
+def test_d3e_ladder_run_end_to_end_and_deterministic(d3dworld, monkeypatch):
+    w = d3dworld
+    f0, f1, ex, dec = _ladder_world(w, monkeypatch)
+    res = LD.run([f0, f1], git=GIT, out_root=w["tmp"] / "lad1", extracts=ex, frozen={}, ac2_decision=dec)
+    st = res["steps"]["mikra"]
+    assert set(st) == {"L0", "L1", "L2", "L3"}
+    assert res["integrity"]["l1_roles_equal_l0"]["mikra"]["rows_identical"]
+    assert all(v["equal"] for v in res["integrity"]["r21_rows_equal_r20"]["mikra"].values())
+    ts = res["transitions_summary"]["mikra"]["dev"]
+    assert "L0->L1" not in ts                                             # L1 = L0 (same extraction rows, same resolver)
+    assert ts["L1->L2"]["changed"] >= 1                                   # v2 types כסף: a do_only_untyped item decides
+    assert "L2->L3" not in ts                                             # r2.1 never changes an outcome
+    out = w["tmp"] / "lad1" / LD.run_id(GIT)
+    rows = list(csv.DictReader(open(out / "transitions.csv", encoding="utf-8-sig")))
+    assert rows and all(r["cause"] != "unexplained" for r in rows)
+    assert any(r["cause"].startswith("noun_types") for r in rows)
+    assert st["L3"]["classes"]["classify"].startswith("strong_first") and st["L0"]["classes"]["classify"].startswith("all")
+    assert st["L3"]["paper"]["by_tier"]["strong"]["n"] >= 1
+    assert res["criteria"]["AC2"]["met"] is False and "AC5" in res["criteria"]
+    assert verify(out) == []
+    res2 = LD.run([f0, f1], git=GIT, out_root=w["tmp"] / "lad2", extracts=ex, frozen={}, ac2_decision=dec)
+    for f in sorted(out.glob("*.csv")):
+        assert file_sha256(f) == file_sha256(w["tmp"] / "lad2" / LD.run_id(GIT) / f.name), f.name
+    assert res2["criteria"] == res["criteria"]
+    with pytest.raises(LD.LadderError, match="already exists"):
+        LD.run([f0, f1], git=GIT, out_root=w["tmp"] / "lad1", extracts=ex, frozen={}, ac2_decision=dec)
+
+
+def test_d3e_weak_share_reading(d3dworld, monkeypatch):
+    w = d3dworld
+    f0, f1, ex, _ = _ladder_world(w, monkeypatch)
+    for tag, r21 in (("R0.ntv2", False), ("R0.r21.ntv2", True)):
+        con = DG3._views(f1, tag)
+        cr, _ = DG3.class_views(con)
+        p = LD.class_profile(con, cr)
+        exp_w = exp_c = 0
+        for r in cr:
+            if r["class"] not in ("A", "B", "A/B"):
+                continue
+            s, wk = r["n_a_strong"] + r["n_b_strong"], r["n_a_weak"] + r["n_b_weak"]
+            if r21:
+                exp_c += s if s else wk
+                exp_w += 0 if s else wk
+            else:
+                exp_c += r["n_a"] + r["n_b"]
+                exp_w += wk
+        assert (p["weak_share_of_class_evidence"]["weak"], p["weak_share_of_class_evidence"]["counted"]) == (exp_w, exp_c)
+        assert "weak_only_keys" in p and (("class_differs_from_all_evidence" in p) == r21)

@@ -664,6 +664,22 @@ def _cmd_loc_r2(args: argparse.Namespace) -> int:
               RP.ReportError, S.ScoreError, M.ReleaseRefusal, FileNotFoundError, IDN.IdentError, DR.DrawError,
               BI.BhsaIdentError)
     try:
+        if group == "diagnose" and action == "ladder":   # D-077 (D3e): the ablation ladder L0-L3; dev silver only
+            from hebloc.loc import ladder as LD
+
+            st = M.require_clean(args.dev)
+            if args.roles is not None or args.variant is not None:
+                print("REFUSED: the ladder's steps and roles tags are fixed (D-077); no --roles / --variant")
+                return 2
+            try:
+                res = LD.run([Path(f) for f in args.input or []], git=st,
+                             audit_draw=Path(args.draws[0]) if args.draws else None)
+            except LD.LadderError as e:
+                print(f"REFUSED: {e}")
+                return 2
+            _json({k: v for k, v in res["criteria"].items()})
+            print(f"-> {LD.OUT_DIR / LD.run_id(st)}")
+            return 0
         if group == "diagnose":        # D-076: D1 + D2, read-only on every frozen artefact; dev silver only
             from hebloc.loc import diagnose as DG
 
@@ -1455,9 +1471,11 @@ def main(argv: list[str] | None = None) -> int:
                                 "freeze (G4, D-072): the decided candidate -> config/ident/ (--ident, --approval); "
                                 "bhsa / bhsa-compare (G6, D-075): the BHSA identification sensitivity run (Mikra); "
                                 "bhsa-morph (D3b, D-077): extract-r2.1 S1 / S2 vs BHSA (AC2; --ident frozen --input <r2.1 build>)"),
-                               ("diagnose", ["run"],
+                               ("diagnose", ["run", "ladder"],
                                 "D-076: D1 + D2 diagnostic record and robustness views (dev silver, paper, anchor, unlabelled "
-                                "extracts, reported aggregates; never validation / test labels)"),
+                                "extracts, reported aggregates; never validation / test labels); ladder (D3e, D-077): the "
+                                "ablation ladder L0-L3 + the AC table (--input: the 4 pre-registered extracts [+ both BHSA "
+                                "extracts]; --draws: the audit draw)"),
                                ("draw", ["screen", "review", "template", "audit"],
                                 "Phase C (D-065): id lists for the new SILVER jobs (screen: G3, with Ori's approval)")):
         q = lsub.add_parser(name, help=hlp)
