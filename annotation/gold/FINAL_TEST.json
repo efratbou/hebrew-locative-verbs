@@ -1,0 +1,24 @@
+{
+  "mikra": {
+    "when": "2026-11-24T09:58:30+00:00",
+    "n_gold": 246,
+    "label_source": "silver",
+    "extract": "data\\loc\\mikra\\mikra-lexicon-050bcb214f",
+    "variants": [
+      "R0",
+      "R1",
+      "R2"
+    ]
+  },
+  "modern": {
+    "when": "2026-11-24T09:58:32+00:00",
+    "n_gold": 252,
+    "label_source": "silver",
+    "extract": "data\\loc\\modern\\modern-lexicon-809d3c3aef",
+    "variants": [
+      "R0",
+      "R1",
+      "R2"
+    ]
+  }
+}

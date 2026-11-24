@@ -114,10 +114,21 @@ only orders the approved work, names who hands what to whom, and says when the n
     - Checkpoint A, before the read: the exposure register was regenerated (+7 Mikra supplement dev / test rows; no
       validation item changed) and committed locally as `498a9e8`.
     - No validation item was opened; no test label was read; `FINAL_TEST.json` is absent.
-  - Next: **G6** (fresh session, Plan Mode, ★): `loc score --final-test` once per corpus with **R0**, then the rest of the
-    G6 row. Its prerequisites (G5 + the test silver of both corpora, delivery 5) are met.
+  - **G6 done (2026-11-24, D-075; approved by Ori 2026-11-24 (results as reported, incl. the low silver agreement, the limitations and the BHSA findings)).** On the clean HEAD `b6652ab`, `loc score --split test
+    --final-test` was run once per corpus (ledger `annotation/gold/FINAL_TEST.json` `2d7897b3…`).
+    - Clean macro-F1 **R0**: Mikra 0.156, Modern 0.230 (validation: 0.185 / 0.428). Agreement with SILVER, not
+      accuracy. R1 / R2 secondary.
+    - Paper replication (R0, k = 1): Mikra class = paper 0.202, identity strict 39 attested / 22 counterexample / 39 not
+      testable.
+    - BHSA sensitivity (`hebloc.loc.bhsa_ident`, commit `42bf981`): conclusions change per verb (49 of 155 shared keys
+      change class), but the aggregate holds (paper agreement 0.290; counterexamples 20 / 61).
+    - Determinism and repo = package OK, after a fix to two informational `classify` columns (Ori: fix + rebuild).
+    - Mikra audit draw `mikra-audit-0d6606657f` (807 ids) → `data/outbox/ori-g6/` → Efrat (M9, stage EA).
+    - Details: `docs/S56_R2.md` §11.
+  - Next: **G7** (CHECKPOINT 2; fresh session, Plan Mode, ★). Efrat: EA (M9 sent with `data/outbox/ori-g6/`).
 - §6: Efrat has done EF, E3, E4, ES (parts 1 and 2), E5 and **E6** (deliveries 4–6 received 2026-11-24). She WAITs for
-  `s56-v1` (→ E7) or an audit draw (→ EA, after G6). Her progress is in her `STATE.md`.
+  `s56-v1` (→ E7) or an audit draw (→ EA, after G6). **The Mikra audit draw is ready (`data/outbox/ori-g6/`, M9) →
+  her next stage is EA.** Her progress is in her `STATE.md`.
   - **E5 STOP decided (2026-11-23, D-066):** `sentence-modern-validation` stopped on **T5** (9/101 = 8.9% `qc_format`
     after the rerun; frame κ 0.938, 0 breaches). Ori accepted it with stated reliability (SG3 option 1). Inferred
     cause: the pinned prompt and the checker disagree (`none`/`none` on a non-locative item; empty `confidence` when
@@ -214,7 +225,7 @@ Claude Code does these steps in order and shows each result.
 | **G4** | C1 complete | Freeze `lexicon-v2` / `forms-v3` (P5 decided here, file level) | Tests; `loc lexicon check`; `loc verify` | Commit (★) | ★ APPROVAL → C2 | **done 2026-11-23 (D-072)**: frozen next to R1 in `config/ident/I-3p-ee9b370a92/` (`lexicon_sha256` `74940f4a…`; R1 `826929…` unchanged); use `--ident frozen`; local commits `51e7a5c`, `8567f0a` (not pushed) |
 | **C2** | G4 | Resolver development on dev silver + the paper examples | Determinism | Commit | DEP: validation silver (E5) received → G5 | **done 2026-11-23 (D-073)**: resolver-r2.0 unchanged, scored on dev + paper (`S56_R2.md` §9); code `ccb7b21`; determinism identical; Ori accepted P1 + P3 + P4 (keep resolver-r2.0 for G5), rejected P2 |
 | **G5** | C2, validation silver of both corpora received | `loc score --choose` (once; ledger) | Ledger `annotation/gold/VALIDATION_CHOICE.json` written | Commit (★) | DEP: test silver (E6) received → G6 | **done 2026-11-24 (D-074): R0 chosen** (pooled clean macro-F1 R0 0.307 / R1 0.333 / R2 0.325; R1 vs R0 one discordant item, McNemar p = 1.0); ledger `5aba011b…`; exposure register regenerated first (`498a9e8`) |
-| **G6** | G5, test silver of both corpora received | `loc score --final-test` once per corpus; the BHSA identification sensitivity run; the paper replication; determinism; repo = package; then the Mikra class / identity audit ids (`loc draw audit --input <Mikra extract> --variant <chosen>`, D-065) | Ledgers; all checks | Results in `docs/S56_R2.md` (★); the audit draw folder → **SEND TO PARTNER** (§8 M9) | ★ APPROVAL → G7 | **eligible 2026-11-24** (G5 done: variant R0; test silver of both corpora received, delivery 5); not started |
+| **G6** | G5, test silver of both corpora received | `loc score --final-test` once per corpus; the BHSA identification sensitivity run; the paper replication; determinism; repo = package; then the Mikra class / identity audit ids (`loc draw audit --input <Mikra extract> --variant <chosen>`, D-065) | Ledgers; all checks | Results in `docs/S56_R2.md` (★); the audit draw folder → **SEND TO PARTNER** (§8 M9) | ★ APPROVAL → G7 | **done 2026-11-24 (D-075)**: test once (`FINAL_TEST.json` `2d7897b3…`; clean R0 Mikra 0.156, Modern 0.230); paper replication (Mikra 0.202; 39 / 22 / 39); BHSA sensitivity (per-verb changes, aggregate holds); determinism + repo = package OK after the classify fix (`42bf981`); audit draw `mikra-audit-0d6606657f` (807) → `data/outbox/ori-g6/` (M9); **results approved by Ori 2026-11-24** |
 | **G7** | G6 | **CHECKPOINT 2.** R2 release notes; EFRAT_SECTION_6 §7 I2 / I3 and §9.3 exact commands; tag **`s56-v1`**, push. Decide the stage-2 split and the historical test silver. Build and test Adi's M5-style workflow, write `docs/ADI_SECTION_5.md` and her `start` | Tag on origin; Adi's workflow tested | **SEND TO PARTNER** (§8 M4 to Efrat, M5 to Adi) | DEP: Adi's stage-2 delivery → O4 | |
 | **O4** | G7 | Ori's stage-2 corpora; `hebloc merge` of Adi's delivery | Merge OK; all five corpora present | Merged §5 outputs | AUTO → O5 | |
 | **O5** | O4 | Central §5 statistics (identity, classes, §8 predictions, per corpus); the class / identity audit ids of every corpus (`loc draw audit`, D-065) → Efrat (§8 M9, stage EA) → R; the audits are reported as error analysis (agreement with SILVER); `loc verify` → `docs/SECTION_5.md` | `loc verify` OK; reconciliation | **§5 COMPLETE** (★ Ori approves) | — | |

@@ -1,9 +1,36 @@
-# Session Handoff: stage 3 — G5 done (variant R0 chosen on validation, D-074); next ★ G6
+# Session Handoff: stage 3 — G6 done (final test once, BHSA sensitivity, audit draw; D-075); approved; next G7 (CHECKPOINT 2)
 
 ## ★ CURRENT POSITION (read first; updated by every `end-of-session`)
 
 - **The ordered workflow is [STAGES.md](STAGES.md).** Every session: `start` (STAGES.md §1) → one stage →
   `end-of-session` (STAGES.md §2: CONTINUE / SEND TO PARTNER / WAIT).
+- **G6 DONE (2026-11-24, D-075); approved by Ori 2026-11-24 (results as reported, incl. the low silver agreement, the limitations and the BHSA findings). Next: G7 (CHECKPOINT 2, fresh session, Plan Mode).**
+  - `start` checks: clean tree at `b6652ab` (11 ahead of origin `4e9e29f`, by design); 334 tests; whoami Ori; `hebloc
+    check` OK; no new delivery.
+  - Ori's choices:
+    - the test read runs the code as is (R0 = the result; R1 / R2 secondary);
+    - BHSA design = "BHSA replaces on aligned verses";
+    - at the determinism STOP: fix + rebuild.
+  - **Test (once):** `loc score --split test --final-test` per corpus → `annotation/gold/FINAL_TEST.json` `2d7897b3…`
+    (Mikra n 246, Modern n 252). Clean macro-F1 R0: **Mikra 0.156, Modern 0.230** (R1 0.156 / 0.264, R2 0.173 / 0.276).
+    Modern is much lower than on validation (0.428); this is reported. Aggregates only; no test item opened.
+  - **Paper replication** (R0, `--ident frozen`; `classes-R0` / `report-R0` in both C2 extracts): Mikra class = paper
+    0.202 (346 keys), identity strict 39 / 22 / 39; Modern 0.235, 220 / 40 / 70.
+  - **BHSA sensitivity** (new `hebloc.loc.bhsa_ident`, commit `42bf981`):
+    - override `mikra-bhsa-50fd05dffd` → `mikra-lexicon-bhsa-42ab7537e7` → R0 → `compare-R0`;
+    - per-verb conclusions change (49 of 155 shared keys change class; 44 verdicts);
+    - the aggregate holds (paper agreement 0.290; strict counterexamples 20 / 61 vs 22 / 61).
+  - **Determinism / repo = package:** OK (Mikra 26 / 26; Modern 8 / 8 + 10 / 10).
+    - The first check found two nondeterministic informational `classify` columns (`function_class` via `any_value`;
+      the unordered `swap_candidates` id slice). They were fixed in `42bf981`; the pre-fix outputs are kept as
+      `classes-R0.pre-fix` / `report-R0.pre-fix`; no class, verdict or report table changed.
+  - **Audit draw:** `mikra-audit-0d6606657f`, 807 ids, `items_sha256` `4e27c11e…`.
+    - Transfer `data/outbox/ori-g6/` (`G6.json` `3fd6f1e6…`; no `audit_key.csv`) → Efrat by Drive, message M9 → her
+      stage EA.
+    - All 807 ids resolve from the package (dry check).
+  - Local commits: `42bf981` (code) + the G6 record (`FINAL_TEST.json` + docs). Not pushed (G7).
+    `config/`, `FROZEN_SILVER.json` and the pinned files are unchanged.
+  - Full record: `docs/S56_R2.md` §11, D-075.
 - **G5 DONE (2026-11-24, D-074): the pre-registered variant choice picked R0.** Next: **★ G6** (fresh session, Plan
   Mode): `loc score --final-test` once per corpus with R0, then the BHSA sensitivity run, the paper replication,
   determinism, repo = package, and the Mikra audit draw (`--variant R0`).

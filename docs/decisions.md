@@ -1909,3 +1909,67 @@ Design: [m6_design.md](m6_design.md).
   re-run after the read (results in STAGES / HANDOFF). Unchanged: `src/`, `config/`, the pinned protocol files,
   `FROZEN_SILVER.json`, every frozen job. `FINAL_TEST.json` is absent; no test label was read; no validation item was
   opened. Nothing pushed (G7).
+
+### D-075 · G6: the final test (once, R0), the paper replication, the BHSA sensitivity run, determinism, repo = package, the Mikra audit draw (2026-11-24) · done (Ori: the G6 plan + two choices + the determinism fix); results approved (Ori, 2026-11-24)
+- *Scope.* Stage G6 (STAGES.md §3; D-059 addendum steps 4–7), on Ori's computer, from the clean HEAD `b6652ab`.
+- *The approved plan (recorded here: plan files are not durable).*
+  - Part 1, no code change:
+    1. pre-flight + exposure check;
+    2. `loc score --split test --final-test`, once per corpus, with the C2 extracts;
+    3. `loc classify` + `loc stats` R0 with `--ident frozen` (paper replication; Modern for information);
+    4. determinism (rebuild in the scratchpad) and repo = package (Mikra in full, two Modern runs);
+    5. `loc draw audit --variant R0` → `data/outbox/ori-g6/` for Efrat (M9, stage EA).
+  - Part 2: the BHSA sensitivity run (new code, design fixed in the plan).
+  - Part 3: records; local commits; push at G7.
+- *Ori's choices.*
+  1. The test read uses the code as is. R0 is the result; R1 / R2 are scored and reported secondary only.
+  2. BHSA design = "BHSA replaces on aligned verses":
+     - truth = the `bhsa_eval` rule, on verses aligned ≥ 0.8, including tokens Dicta did not tag VERB;
+     - the frozen identification is kept for unaligned verses, unmapped entries and unpaired tokens (counted);
+     - voice from `dicta_lemmas`, else from the BHSA stem;
+     - compared per key in the PRIMARY view.
+     - "A conclusion changes" = any class or identity verdict change, or a change in the identity totals.
+  3. (At the determinism STOP) **fix now, rebuild**: `classify` used `any_value(function_class)` and an unordered
+     200-id slice for `swap_candidates.example_ids`.
+     - Fix: sorted distinct classes joined by `|`; ids sorted first; `paper_class` = min (constant per key).
+     - Pre-fix outputs kept as `*.pre-fix`.
+     - Only these informational columns changed; no class, count, verdict, deciding id or report table did.
+- *Code.* Local commit `42bf981` (336 tests):
+  - `hebloc.loc.bhsa_ident`; `extract(..., ident_override=)` (Mikra lexicon mode only; default ids and rows unchanged;
+    the override's sha256 enters the id as `-bhsa-`);
+  - `loc ident bhsa | bhsa-compare`, `loc extract --bhsa-override`; the classify fix; 2 tests.
+  - `bhsa_eval.py`, `config/` and the pinned files are unchanged.
+- *The final test (once).*
+  - `annotation/gold/FINAL_TEST.json` `2d7897b3…1bb0`: Mikra n 246 (2026-11-24T09:58:30Z), Modern n 252 (09:58:32Z);
+    extracts `mikra-lexicon-050bcb214f`, `modern-lexicon-809d3c3aef`; HEAD `b6652ab`; EXPOSURE.csv `89bce2a6…6a61`
+    (rebuilt, unchanged).
+  - Clean macro-F1, **R0**: **Mikra 0.156** (n 218), **Modern 0.230** (n 242). Secondary: R1 0.156 / 0.264,
+    R2 0.173 / 0.276.
+  - All figures: `docs/S56_R2.md` §11.1. These are agreement with SILVER labels, not accuracy. Modern is clearly lower
+    than on validation (0.428); this is reported, not acted on.
+- *Paper replication (R0, k = 1).*
+  - Mikra: class = paper class 0.202 (346 comparable keys); identity strict: attested 39, counterexample 22, not
+    testable 39.
+  - Modern: 0.235 (962); 220 / 40 / 70.
+- *BHSA sensitivity.*
+  - Override `mikra-bhsa-50fd05dffd` (`918d5904…0780`, rebuilt identical) → `mikra-lexicon-bhsa-42ab7537e7` → R0 →
+    `compare-R0` (`00d742b3…993f`).
+  - **Conclusions change by the pre-registered definition**:
+    - 49 of the 155 shared keys change class;
+    - 44 change verdict (of the 68 A/B in both runs, 57 keep it);
+    - 225 frozen-only combined keys and 55 BHSA-only keys.
+  - The aggregate picture holds: class agreement with the paper is 0.202 → 0.290, and strict counterexamples are
+    22 / 61 → 20 / 61 testable keys. Nothing is acted on.
+- *Determinism / repo = package.*
+  - Mikra: repo = package; 26 / 26 rebuilt files identical.
+  - Modern: two runs repo = package (8 / 8); classes 10 / 10 identical after the fix.
+- *Mikra audit draw.* `mikra-audit-0d6606657f`: 807 instances, 282 keys, `items_sha256` `4e27c11e…51ad`. The transfer
+  folder `data/outbox/ori-g6/` (`G6.json` `3fd6f1e6…15e3`) goes to Efrat by Drive with M9 (stage EA; the task is in
+  `s56-r1.3`). All 807 ids resolve from the package (dry check); `audit_key.csv` stays local.
+- *Unchanged.* `config/`, `annotation/` except the new `FINAL_TEST.json`, `FROZEN_SILVER.json`, every frozen job, the
+  G4 identification, resolver-r2.0. Nothing pushed (G7).
+- *Approval (Ori, 2026-11-24).* The G6 results are approved as reported, including the low silver agreement, the
+  limitations and the BHSA sensitivity findings. The frozen model, scoring and conclusions stay unchanged; no push
+  before G7.
+- *Next.* G7 (CHECKPOINT 2). Efrat: EA. The audit result comes back to R and is
+  reported as error analysis.

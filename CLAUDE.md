@@ -52,7 +52,13 @@ test):** hashes recorded (16 jobs); no labels read, nothing scored. Efrat waits 
 clean macro-F1 (agreement with SILVER) was R0 0.307 / R1 0.333 / R2 0.325, but R1 and R0 differ on one item (McNemar
 p = 1.0), so the simpler R0 wins. Ledger `annotation/gold/VALIDATION_CHOICE.json`. The exposure register was
 regenerated first (local commit `498a9e8`). Not pushed (G7).
-**Next: G6** (fresh session, Plan Mode, ★): `loc score --final-test` once per corpus with R0, + the rest of the G6 row.
+**2026-11-24: G6 DONE** (D-075): the test silver read once per corpus (`annotation/gold/FINAL_TEST.json`): clean macro-F1
+R0 Mikra 0.156, Modern 0.230 (agreement with SILVER). Paper replication: Mikra class = paper 0.202; identity 39 attested /
+22 counterexample. BHSA sensitivity (`hebloc.loc.bhsa_ident`): per-verb changes, aggregate holds. Determinism and
+repo = package OK after a `classify` fix (code commit `42bf981`, NOT pushed). Mikra audit draw `mikra-audit-0d6606657f`
+(807 ids) → `data/outbox/ori-g6/` → Efrat (M9, stage EA).
+G6 results approved by Ori (2026-11-24); record committed locally, NOT pushed.
+**Next: G7** (CHECKPOINT 2; fresh session, Plan Mode, ★). Efrat: EA (M9).
 - **THE ORDERED WORKFLOW IS `docs/STAGES.md`** (both people, through §5 and §6 completion): every session starts with
   `start` (STAGES.md §1: sync, checks, the next eligible stage) and ends with `end-of-session` (STAGES.md §2: update
   the docs, then exactly one of CONTINUE / SEND TO PARTNER / WAIT). One stage per session. Plan files are not durable:
