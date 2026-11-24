@@ -132,6 +132,84 @@
       "delivery_sha256": "5e99a32150b5d5b22b14c39aba52f98fe54b26c7c052db56023088aa8e478a48",
       "protocol_sha256": "a79e6ec61621b5e0dd8fc78423371746053ddd4bd70f4142bd160820fa9af945",
       "accepted_stop": null
+    },
+    "sentence-modern-test": {
+      "files": {
+        "final/modern_test_silver.csv": "a05d34dbf7b90450bba0613d91ff051c4b9e00b35b0dcfe13ae2350f5ccfa5ab"
+      },
+      "placed": {
+        "modern_test_silver.csv": "a05d34dbf7b90450bba0613d91ff051c4b9e00b35b0dcfe13ae2350f5ccfa5ab"
+      },
+      "frozen_at": "2026-11-23T18:56:00+00:00",
+      "received_at": "2026-11-24T08:08:23+00:00",
+      "delivery_sha256": "46cadcfe8b07f7141ddfa4149f0133ec0090f7c5428fa3370ac6228065ac3c73",
+      "protocol_sha256": "a79e6ec61621b5e0dd8fc78423371746053ddd4bd70f4142bd160820fa9af945",
+      "accepted_stop": null
+    },
+    "sentence-mikra-test": {
+      "files": {
+        "final/mikra_test_silver.csv": "bee4019369fec2ff7708a3e95e30685cd230df210ceebba482ab28a97ef6e0d1"
+      },
+      "placed": {
+        "mikra_test_silver.csv": "bee4019369fec2ff7708a3e95e30685cd230df210ceebba482ab28a97ef6e0d1"
+      },
+      "frozen_at": "2026-11-23T19:35:55+00:00",
+      "received_at": "2026-11-24T08:08:23+00:00",
+      "delivery_sha256": "46cadcfe8b07f7141ddfa4149f0133ec0090f7c5428fa3370ac6228065ac3c73",
+      "protocol_sha256": "a79e6ec61621b5e0dd8fc78423371746053ddd4bd70f4142bd160820fa9af945",
+      "accepted_stop": null
+    },
+    "sentence-modern-s1-62013e6a05-validation": {
+      "files": {
+        "final/modern-s1-62013e6a05_validation_silver.csv": "bfbcfe418616a99bc83780384e47005fa794f2b5c2105049db13f65b9d51caf3"
+      },
+      "placed": {
+        "modern-s1-62013e6a05_validation_silver.csv": "bfbcfe418616a99bc83780384e47005fa794f2b5c2105049db13f65b9d51caf3"
+      },
+      "frozen_at": "2026-11-23T20:37:06+00:00",
+      "received_at": "2026-11-24T08:08:23+00:00",
+      "delivery_sha256": "333b462366837767d3e310b53e4fe8cf9abc017eaf26b733cbe916daedbeeeb8",
+      "protocol_sha256": "a79e6ec61621b5e0dd8fc78423371746053ddd4bd70f4142bd160820fa9af945",
+      "accepted_stop": null
+    },
+    "sentence-mikra-s1-e134ad4c7e-validation": {
+      "files": {
+        "final/mikra-s1-e134ad4c7e_validation_silver.csv": "812ece9d8c5fc75c7351782728ff546c8e7516e3ef77a3e5916f1c0ec71ca73d"
+      },
+      "placed": {
+        "mikra-s1-e134ad4c7e_validation_silver.csv": "812ece9d8c5fc75c7351782728ff546c8e7516e3ef77a3e5916f1c0ec71ca73d"
+      },
+      "frozen_at": "2026-11-24T06:00:44+00:00",
+      "received_at": "2026-11-24T08:08:23+00:00",
+      "delivery_sha256": "333b462366837767d3e310b53e4fe8cf9abc017eaf26b733cbe916daedbeeeb8",
+      "protocol_sha256": "a79e6ec61621b5e0dd8fc78423371746053ddd4bd70f4142bd160820fa9af945",
+      "accepted_stop": null
+    },
+    "sentence-modern-s1-62013e6a05-test": {
+      "files": {
+        "final/modern-s1-62013e6a05_test_silver.csv": "7f87c5015618349074053791988d088ac4cce3349ca072d8cad11c9896384113"
+      },
+      "placed": {
+        "modern-s1-62013e6a05_test_silver.csv": "7f87c5015618349074053791988d088ac4cce3349ca072d8cad11c9896384113"
+      },
+      "frozen_at": "2026-11-24T06:09:43+00:00",
+      "received_at": "2026-11-24T08:08:23+00:00",
+      "delivery_sha256": "333b462366837767d3e310b53e4fe8cf9abc017eaf26b733cbe916daedbeeeb8",
+      "protocol_sha256": "a79e6ec61621b5e0dd8fc78423371746053ddd4bd70f4142bd160820fa9af945",
+      "accepted_stop": null
+    },
+    "sentence-mikra-s1-e134ad4c7e-test": {
+      "files": {
+        "final/mikra-s1-e134ad4c7e_test_silver.csv": "d775bee71f55260769a8b75c3732d9b5108059ab8e9053a0eb18f8d631a66c83"
+      },
+      "placed": {
+        "mikra-s1-e134ad4c7e_test_silver.csv": "d775bee71f55260769a8b75c3732d9b5108059ab8e9053a0eb18f8d631a66c83"
+      },
+      "frozen_at": "2026-11-24T06:21:45+00:00",
+      "received_at": "2026-11-24T08:08:23+00:00",
+      "delivery_sha256": "333b462366837767d3e310b53e4fe8cf9abc017eaf26b733cbe916daedbeeeb8",
+      "protocol_sha256": "a79e6ec61621b5e0dd8fc78423371746053ddd4bd70f4142bd160820fa9af945",
+      "accepted_stop": null
     }
   }
 }

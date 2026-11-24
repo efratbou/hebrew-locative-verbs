@@ -1,9 +1,23 @@
-# Session Handoff: stage 3 — R done (delivery 4 = E5 validation silver received); next ★ G5
+# Session Handoff: stage 3 — R done (deliveries 4, 5, 6: validation, test, supplement silver received); next ★ G5
 
 ## ★ CURRENT POSITION (read first; updated by every `end-of-session`)
 
 - **The ordered workflow is [STAGES.md](STAGES.md).** Every session: `start` (STAGES.md §1) → one stage →
   `end-of-session` (STAGES.md §2: CONTINUE / SEND TO PARTNER / WAIT).
+- **R DONE again (2026-11-24): deliveries 5 (E6) and 6 (ES part 2) received**, each verified separately; details in
+  STAGES.md §5 rows 5, 6. `FROZEN_SILVER.json` now records 16 jobs. Next: **★ G5** (unchanged).
+  - Identified by manifest sha256 (the folder names Ori gave, `data/efrat-s2/`, `data/efrat-s3/`, do not exist):
+    delivery 5 `46cadcfe…3c73` = `data/efrat-s6 (2)-20261124T080449Z-1-001/`; delivery 6 `333b4623…eeb8` =
+    `data/efrat-s6 (3)-20261124T080450Z-1-001/`. Drive appended " (1)" to repeated names; clean verified copies (manifest +
+    listed files) in `data/incoming/efrat-s6/5/`, `6/`; downloads kept.
+  - Delivery 5: `sentence-modern-test` 198, `sentence-mikra-test` 191. Delivery 6: supplement validation (Modern 30,
+    Mikra 31) and test (54, 55). Counts = the frozen splits. All at `4e9e29f` clean; protocol / guideline / prompts =
+    Ori's; no STOP; 0 breaches; 0 qc_format. Placed in `data/loc/silver/final/test/` and `final/validation/`; all
+    `frozen_file_ok`.
+  - Delivery 4 (also in both folders, `DELIVERY-4.json` `5e99a321…`) and deliveries 1–3: identical to their records, not
+    received again; D-066 still recorded on `sentence-modern-validation`.
+  - **No validation or test label read, nothing scored, no ledger.** `config/`, `src/`, pinned files unchanged.
+  - Efrat has finished E5, E6 and ES; she waits for `s56-v1` (E7) or an audit draw (EA after G6).
 - **R DONE (2026-11-24): Efrat's delivery 4 (E5) received.** Next: **G5** (fresh session, Plan Mode, ★ approval):
   `loc score --choose`, once, with `--ident frozen` → ledger `annotation/gold/VALIDATION_CHOICE.json`.
   - Download `data/efrat-s6-20261124T074929Z-1-001/efrat-s6/` (kept unchanged) → verified byte-identical copy
