@@ -1,0 +1,610 @@
+{
+  "when": "2026-11-24T08:54:53+00:00",
+  "label_source": "silver",
+  "choice": {
+    "pooled_macro_f1": {
+      "R0": 0.3066141773002883,
+      "R1": 0.3329299667739725,
+      "R2": 0.3250611396429445
+    },
+    "best": "R1",
+    "chosen": "R0",
+    "mcnemar": {
+      "R1_vs_R0": {
+        "best_only_correct": 1,
+        "simpler_only_correct": 0,
+        "p": 1.0,
+        "f1_difference": 0.026315789473684237
+      }
+    },
+    "rule": "simpler wins within 0.01 F1 or McNemar p >= 0.05"
+  },
+  "scores": {
+    "mikra": {
+      "corpus": "mikra",
+      "split": "validation",
+      "n_gold": 129,
+      "exposed_excluded": 12,
+      "primary": "clean",
+      "label_source": "silver",
+      "measure": "agreement with SILVER labels (AI, two independent passes, adjudicated) - not validated accuracy",
+      "sets": {
+        "full": {
+          "identification": {
+            "n": 129,
+            "target_Y": 99,
+            "precision": 0.7674418604651163
+          },
+          "variants": {
+            "R0": {
+              "n": 122,
+              "macro_f1": 0.19981060606060602,
+              "A": {
+                "tp": 7,
+                "fp": 6,
+                "fn": 46,
+                "precision": 0.5384615384615384,
+                "recall": 0.1320754716981132,
+                "f1": 0.2121212121212121
+              },
+              "B": {
+                "tp": 3,
+                "fp": 9,
+                "fn": 17,
+                "precision": 0.25,
+                "recall": 0.15,
+                "f1": 0.18749999999999997
+              },
+              "non_locative": {
+                "precision": null,
+                "recall": 0.0
+              },
+              "share_ambiguous": 0.02459016393442623,
+              "share_undetermined": 0.5327868852459017
+            },
+            "R1": {
+              "n": 122,
+              "macro_f1": 0.19981060606060602,
+              "A": {
+                "tp": 7,
+                "fp": 6,
+                "fn": 46,
+                "precision": 0.5384615384615384,
+                "recall": 0.1320754716981132,
+                "f1": 0.2121212121212121
+              },
+              "B": {
+                "tp": 3,
+                "fp": 9,
+                "fn": 17,
+                "precision": 0.25,
+                "recall": 0.15,
+                "f1": 0.18749999999999997
+              },
+              "non_locative": {
+                "precision": null,
+                "recall": 0.0
+              },
+              "share_ambiguous": 0.02459016393442623,
+              "share_undetermined": 0.5327868852459017
+            },
+            "R2": {
+              "n": 122,
+              "macro_f1": 0.2014423076923077,
+              "A": {
+                "tp": 7,
+                "fp": 5,
+                "fn": 46,
+                "precision": 0.5833333333333334,
+                "recall": 0.1320754716981132,
+                "f1": 0.21538461538461542
+              },
+              "B": {
+                "tp": 3,
+                "fp": 9,
+                "fn": 17,
+                "precision": 0.25,
+                "recall": 0.15,
+                "f1": 0.18749999999999997
+              },
+              "non_locative": {
+                "precision": null,
+                "recall": 0.0
+              },
+              "share_ambiguous": 0.03278688524590164,
+              "share_undetermined": 0.5327868852459017
+            }
+          },
+          "abstained_excluded": 7,
+          "extraction": {
+            "do_recall": 0.4642857142857143,
+            "do_n": 84,
+            "pp_recall": 0.47058823529411764,
+            "pp_n": 68
+          }
+        },
+        "clean": {
+          "identification": {
+            "n": 117,
+            "target_Y": 89,
+            "precision": 0.7606837606837606
+          },
+          "variants": {
+            "R0": {
+              "n": 110,
+              "macro_f1": 0.18531073446327684,
+              "A": {
+                "tp": 7,
+                "fp": 5,
+                "fn": 40,
+                "precision": 0.5833333333333334,
+                "recall": 0.14893617021276595,
+                "f1": 0.23728813559322032
+              },
+              "B": {
+                "tp": 2,
+                "fp": 9,
+                "fn": 17,
+                "precision": 0.18181818181818182,
+                "recall": 0.10526315789473684,
+                "f1": 0.13333333333333333
+              },
+              "non_locative": {
+                "precision": null,
+                "recall": 0.0
+              },
+              "share_ambiguous": 0.00909090909090909,
+              "share_undetermined": 0.5181818181818182
+            },
+            "R1": {
+              "n": 110,
+              "macro_f1": 0.18531073446327684,
+              "A": {
+                "tp": 7,
+                "fp": 5,
+                "fn": 40,
+                "precision": 0.5833333333333334,
+                "recall": 0.14893617021276595,
+                "f1": 0.23728813559322032
+              },
+              "B": {
+                "tp": 2,
+                "fp": 9,
+                "fn": 17,
+                "precision": 0.18181818181818182,
+                "recall": 0.10526315789473684,
+                "f1": 0.13333333333333333
+              },
+              "non_locative": {
+                "precision": null,
+                "recall": 0.0
+              },
+              "share_ambiguous": 0.00909090909090909,
+              "share_undetermined": 0.5181818181818182
+            },
+            "R2": {
+              "n": 110,
+              "macro_f1": 0.18735632183908046,
+              "A": {
+                "tp": 7,
+                "fp": 4,
+                "fn": 40,
+                "precision": 0.6363636363636364,
+                "recall": 0.14893617021276595,
+                "f1": 0.24137931034482757
+              },
+              "B": {
+                "tp": 2,
+                "fp": 9,
+                "fn": 17,
+                "precision": 0.18181818181818182,
+                "recall": 0.10526315789473684,
+                "f1": 0.13333333333333333
+              },
+              "non_locative": {
+                "precision": null,
+                "recall": 0.0
+              },
+              "share_ambiguous": 0.01818181818181818,
+              "share_undetermined": 0.5181818181818182
+            }
+          },
+          "abstained_excluded": 7,
+          "extraction": {
+            "do_recall": 0.46153846153846156,
+            "do_n": 78,
+            "pp_recall": 0.4067796610169492,
+            "pp_n": 59
+          }
+        },
+        "agreed_only": {
+          "identification": {
+            "n": 95,
+            "target_Y": 68,
+            "precision": 0.7157894736842105
+          },
+          "variants": {
+            "R0": {
+              "n": 91,
+              "macro_f1": 0.13272543059777103,
+              "A": {
+                "tp": 4,
+                "fp": 4,
+                "fn": 35,
+                "precision": 0.5,
+                "recall": 0.10256410256410256,
+                "f1": 0.1702127659574468
+              },
+              "B": {
+                "tp": 1,
+                "fp": 9,
+                "fn": 10,
+                "precision": 0.1,
+                "recall": 0.09090909090909091,
+                "f1": 0.09523809523809525
+              },
+              "non_locative": {
+                "precision": null,
+                "recall": 0.0
+              },
+              "share_ambiguous": 0.0,
+              "share_undetermined": 0.5274725274725275
+            },
+            "R1": {
+              "n": 91,
+              "macro_f1": 0.13272543059777103,
+              "A": {
+                "tp": 4,
+                "fp": 4,
+                "fn": 35,
+                "precision": 0.5,
+                "recall": 0.10256410256410256,
+                "f1": 0.1702127659574468
+              },
+              "B": {
+                "tp": 1,
+                "fp": 9,
+                "fn": 10,
+                "precision": 0.1,
+                "recall": 0.09090909090909091,
+                "f1": 0.09523809523809525
+              },
+              "non_locative": {
+                "precision": null,
+                "recall": 0.0
+              },
+              "share_ambiguous": 0.0,
+              "share_undetermined": 0.5274725274725275
+            },
+            "R2": {
+              "n": 91,
+              "macro_f1": 0.13457556935817805,
+              "A": {
+                "tp": 4,
+                "fp": 3,
+                "fn": 35,
+                "precision": 0.5714285714285714,
+                "recall": 0.10256410256410256,
+                "f1": 0.17391304347826086
+              },
+              "B": {
+                "tp": 1,
+                "fp": 9,
+                "fn": 10,
+                "precision": 0.1,
+                "recall": 0.09090909090909091,
+                "f1": 0.09523809523809525
+              },
+              "non_locative": {
+                "precision": null,
+                "recall": 0.0
+              },
+              "share_ambiguous": 0.01098901098901099,
+              "share_undetermined": 0.5274725274725275
+            }
+          },
+          "abstained_excluded": 4,
+          "extraction": {
+            "do_recall": 0.4426229508196721,
+            "do_n": 61,
+            "pp_recall": 0.3673469387755102,
+            "pp_n": 49
+          }
+        }
+      }
+    },
+    "modern": {
+      "corpus": "modern",
+      "split": "validation",
+      "n_gold": 131,
+      "exposed_excluded": 2,
+      "primary": "clean",
+      "label_source": "silver",
+      "measure": "agreement with SILVER labels (AI, two independent passes, adjudicated) - not validated accuracy",
+      "sets": {
+        "full": {
+          "identification": {
+            "n": 131,
+            "target_Y": 102,
+            "precision": 0.7786259541984732
+          },
+          "variants": {
+            "R0": {
+              "n": 119,
+              "macro_f1": 0.4279176201372998,
+              "A": {
+                "tp": 10,
+                "fp": 4,
+                "fn": 22,
+                "precision": 0.7142857142857143,
+                "recall": 0.3125,
+                "f1": 0.43478260869565216
+              },
+              "B": {
+                "tp": 4,
+                "fp": 5,
+                "fn": 6,
+                "precision": 0.4444444444444444,
+                "recall": 0.4,
+                "f1": 0.4210526315789474
+              },
+              "non_locative": {
+                "precision": 0.5,
+                "recall": 0.041666666666666664
+              },
+              "share_ambiguous": 0.0,
+              "share_undetermined": 0.31932773109243695
+            },
+            "R1": {
+              "n": 119,
+              "macro_f1": 0.4805491990846682,
+              "A": {
+                "tp": 10,
+                "fp": 4,
+                "fn": 22,
+                "precision": 0.7142857142857143,
+                "recall": 0.3125,
+                "f1": 0.43478260869565216
+              },
+              "B": {
+                "tp": 5,
+                "fp": 4,
+                "fn": 5,
+                "precision": 0.5555555555555556,
+                "recall": 0.5,
+                "f1": 0.5263157894736842
+              },
+              "non_locative": {
+                "precision": 0.5,
+                "recall": 0.041666666666666664
+              },
+              "share_ambiguous": 0.008403361344537815,
+              "share_undetermined": 0.31092436974789917
+            },
+            "R2": {
+              "n": 119,
+              "macro_f1": 0.4627659574468085,
+              "A": {
+                "tp": 10,
+                "fp": 5,
+                "fn": 22,
+                "precision": 0.6666666666666666,
+                "recall": 0.3125,
+                "f1": 0.425531914893617
+              },
+              "B": {
+                "tp": 5,
+                "fp": 5,
+                "fn": 5,
+                "precision": 0.5,
+                "recall": 0.5,
+                "f1": 0.5
+              },
+              "non_locative": {
+                "precision": 0.5,
+                "recall": 0.041666666666666664
+              },
+              "share_ambiguous": 0.008403361344537815,
+              "share_undetermined": 0.29411764705882354
+            }
+          },
+          "abstained_excluded": 12,
+          "extraction": {
+            "do_recall": 0.32926829268292684,
+            "do_n": 82,
+            "pp_recall": 0.3870967741935484,
+            "pp_n": 62
+          }
+        },
+        "clean": {
+          "identification": {
+            "n": 129,
+            "target_Y": 102,
+            "precision": 0.7906976744186046
+          },
+          "variants": {
+            "R0": {
+              "n": 117,
+              "macro_f1": 0.4279176201372998,
+              "A": {
+                "tp": 10,
+                "fp": 4,
+                "fn": 22,
+                "precision": 0.7142857142857143,
+                "recall": 0.3125,
+                "f1": 0.43478260869565216
+              },
+              "B": {
+                "tp": 4,
+                "fp": 5,
+                "fn": 6,
+                "precision": 0.4444444444444444,
+                "recall": 0.4,
+                "f1": 0.4210526315789474
+              },
+              "non_locative": {
+                "precision": 0.5,
+                "recall": 0.041666666666666664
+              },
+              "share_ambiguous": 0.0,
+              "share_undetermined": 0.3247863247863248
+            },
+            "R1": {
+              "n": 117,
+              "macro_f1": 0.4805491990846682,
+              "A": {
+                "tp": 10,
+                "fp": 4,
+                "fn": 22,
+                "precision": 0.7142857142857143,
+                "recall": 0.3125,
+                "f1": 0.43478260869565216
+              },
+              "B": {
+                "tp": 5,
+                "fp": 4,
+                "fn": 5,
+                "precision": 0.5555555555555556,
+                "recall": 0.5,
+                "f1": 0.5263157894736842
+              },
+              "non_locative": {
+                "precision": 0.5,
+                "recall": 0.041666666666666664
+              },
+              "share_ambiguous": 0.008547008547008548,
+              "share_undetermined": 0.3162393162393162
+            },
+            "R2": {
+              "n": 117,
+              "macro_f1": 0.4627659574468085,
+              "A": {
+                "tp": 10,
+                "fp": 5,
+                "fn": 22,
+                "precision": 0.6666666666666666,
+                "recall": 0.3125,
+                "f1": 0.425531914893617
+              },
+              "B": {
+                "tp": 5,
+                "fp": 5,
+                "fn": 5,
+                "precision": 0.5,
+                "recall": 0.5,
+                "f1": 0.5
+              },
+              "non_locative": {
+                "precision": 0.5,
+                "recall": 0.041666666666666664
+              },
+              "share_ambiguous": 0.008547008547008548,
+              "share_undetermined": 0.29914529914529914
+            }
+          },
+          "abstained_excluded": 12,
+          "extraction": {
+            "do_recall": 0.32926829268292684,
+            "do_n": 82,
+            "pp_recall": 0.3870967741935484,
+            "pp_n": 62
+          }
+        },
+        "agreed_only": {
+          "identification": {
+            "n": 100,
+            "target_Y": 75,
+            "precision": 0.75
+          },
+          "variants": {
+            "R0": {
+              "n": 98,
+              "macro_f1": 0.49390243902439024,
+              "A": {
+                "tp": 10,
+                "fp": 4,
+                "fn": 17,
+                "precision": 0.7142857142857143,
+                "recall": 0.37037037037037035,
+                "f1": 0.4878048780487805
+              },
+              "B": {
+                "tp": 4,
+                "fp": 5,
+                "fn": 3,
+                "precision": 0.4444444444444444,
+                "recall": 0.5714285714285714,
+                "f1": 0.5
+              },
+              "non_locative": {
+                "precision": 0.5,
+                "recall": 0.05128205128205128
+              },
+              "share_ambiguous": 0.0,
+              "share_undetermined": 0.29591836734693877
+            },
+            "R1": {
+              "n": 98,
+              "macro_f1": 0.5564024390243902,
+              "A": {
+                "tp": 10,
+                "fp": 4,
+                "fn": 17,
+                "precision": 0.7142857142857143,
+                "recall": 0.37037037037037035,
+                "f1": 0.4878048780487805
+              },
+              "B": {
+                "tp": 5,
+                "fp": 4,
+                "fn": 2,
+                "precision": 0.5555555555555556,
+                "recall": 0.7142857142857143,
+                "f1": 0.6250000000000001
+              },
+              "non_locative": {
+                "precision": 0.5,
+                "recall": 0.05128205128205128
+              },
+              "share_ambiguous": 0.01020408163265306,
+              "share_undetermined": 0.2857142857142857
+            },
+            "R2": {
+              "n": 98,
+              "macro_f1": 0.5322128851540615,
+              "A": {
+                "tp": 10,
+                "fp": 5,
+                "fn": 17,
+                "precision": 0.6666666666666666,
+                "recall": 0.37037037037037035,
+                "f1": 0.47619047619047616
+              },
+              "B": {
+                "tp": 5,
+                "fp": 5,
+                "fn": 2,
+                "precision": 0.5,
+                "recall": 0.7142857142857143,
+                "f1": 0.588235294117647
+              },
+              "non_locative": {
+                "precision": 0.5,
+                "recall": 0.05128205128205128
+              },
+              "share_ambiguous": 0.01020408163265306,
+              "share_undetermined": 0.2653061224489796
+            }
+          },
+          "abstained_excluded": 2,
+          "extraction": {
+            "do_recall": 0.3484848484848485,
+            "do_n": 66,
+            "pp_recall": 0.4,
+            "pp_n": 55
+          }
+        }
+      }
+    }
+  }
+}

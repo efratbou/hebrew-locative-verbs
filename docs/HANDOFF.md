@@ -1,9 +1,28 @@
-# Session Handoff: stage 3 — R done (deliveries 4, 5, 6: validation, test, supplement silver received); next ★ G5
+# Session Handoff: stage 3 — G5 done (variant R0 chosen on validation, D-074); next ★ G6
 
 ## ★ CURRENT POSITION (read first; updated by every `end-of-session`)
 
 - **The ordered workflow is [STAGES.md](STAGES.md).** Every session: `start` (STAGES.md §1) → one stage →
   `end-of-session` (STAGES.md §2: CONTINUE / SEND TO PARTNER / WAIT).
+- **G5 DONE (2026-11-24, D-074): the pre-registered variant choice picked R0.** Next: **★ G6** (fresh session, Plan
+  Mode): `loc score --final-test` once per corpus with R0, then the BHSA sensitivity run, the paper replication,
+  determinism, repo = package, and the Mikra audit draw (`--variant R0`).
+  - `start` checks: clean tree; local `main` `0f23d7e` 9 ahead of origin `4e9e29f` (by design); 334 tests; whoami Ori;
+    no new delivery.
+  - Pre-flight: `hebloc check` OK; `loc lexicon check --ident frozen` OK; `loc verify` OK on both C2 extracts and their
+    roles R0 / R1 / R2; 4 validation files `frozen_file_ok`; both ledgers absent. No code or config change since `ccb7b21`,
+    so the C2 extracts `mikra-lexicon-050bcb214f` / `modern-lexicon-809d3c3aef` were used without a re-run.
+  - **Checkpoint A (Ori approved):** `EXPOSURE.csv` was stale (written at `ebabdfc`, before the supplements). After
+    regeneration it has 7 more rows, all Mikra supplement items (dev MIS1023, MIS1027, MIS1078; test MIS1008, MIS1030,
+    MIS1076, MIS1108). No validation item changed. The I-3 screens add none, because they exclude sample sentences.
+    Local commit `498a9e8` (+ the D-074 stub).
+  - **The read (once):** `loc score --choose` with both extracts → `VALIDATION_CHOICE.json` `5aba011b…ed5f5`.
+    - Pooled clean macro-F1 (agreement with SILVER, not accuracy): R0 0.307, R1 0.333, R2 0.325.
+    - Mikra 0.185 / 0.185 / 0.187; Modern 0.428 / 0.481 / 0.463.
+    - R1 vs R0: one discordant item, so McNemar p = 1.0 → **R0**. Figures: `docs/S56_R2.md` §10.
+  - Aggregates only: no validation item opened, no test label read, `FINAL_TEST.json` absent. `src/`, `config/`, the
+    pinned files and `FROZEN_SILVER.json` are unchanged. The ledger and docs are committed at checkpoint B (local, not
+    pushed).
 - **R DONE again (2026-11-24): deliveries 5 (E6) and 6 (ES part 2) received**, each verified separately; details in
   STAGES.md §5 rows 5, 6. `FROZEN_SILVER.json` now records 16 jobs. Next: **★ G5** (unchanged).
   - Identified by manifest sha256 (the folder names Ori gave, `data/efrat-s2/`, `data/efrat-s3/`, do not exist):

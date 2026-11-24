@@ -48,7 +48,11 @@ dev; report per stratum) and rejected P2.
 no STOP) was received, its hashes recorded in `FROZEN_SILVER.json`; no labels read, nothing scored.
 **2026-11-24: R DONE (deliveries 5 = E6 test silver, Modern 198 / Mikra 191; 6 = ES part 2, supplement validation +
 test):** hashes recorded (16 jobs); no labels read, nothing scored. Efrat waits for `s56-v1` / EA.
-**Next: G5** (fresh session, Plan Mode, ★): `loc score --choose`, once, with `--ident frozen`.
+**2026-11-24: G5 DONE** (D-074): `loc score --choose` run once (C2 extracts, `--ident frozen`) → **R0 chosen**. Pooled
+clean macro-F1 (agreement with SILVER) was R0 0.307 / R1 0.333 / R2 0.325, but R1 and R0 differ on one item (McNemar
+p = 1.0), so the simpler R0 wins. Ledger `annotation/gold/VALIDATION_CHOICE.json`. The exposure register was
+regenerated first (local commit `498a9e8`). Not pushed (G7).
+**Next: G6** (fresh session, Plan Mode, ★): `loc score --final-test` once per corpus with R0, + the rest of the G6 row.
 - **THE ORDERED WORKFLOW IS `docs/STAGES.md`** (both people, through §5 and §6 completion): every session starts with
   `start` (STAGES.md §1: sync, checks, the next eligible stage) and ends with `end-of-session` (STAGES.md §2: update
   the docs, then exactly one of CONTINUE / SEND TO PARTNER / WAIT). One stage per session. Plan files are not durable:

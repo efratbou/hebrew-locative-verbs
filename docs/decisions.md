@@ -1867,7 +1867,7 @@ Design: [m6_design.md](m6_design.md).
 - *Unchanged:* `config/` (since `775f956`); the pinned protocol files (= `s56-r1.1`); `FROZEN_SILVER.json`; the frozen
   samples, supplements and every frozen job; the D-059 rules; S56-v1. Nothing drawn; nothing pushed.
 
-### D-074 · G5: the pre-registered variant choice on the validation silver (2026-11-24) · in progress (Ori: the G5 plan + checkpoint A)
+### D-074 · G5: the pre-registered variant choice on the validation silver: R0 (2026-11-24) · done (Ori: the G5 plan + checkpoint A; the rule decides)
 - *Scope.* Stage G5 (STAGES.md §3): `loc score --choose`, **once**, on the clean validation silver of Mikra and Modern
   (frozen sample + the registered supplement, the pre-registered set of D-073), with the C2 extracts made with
   `--ident frozen`. The rule is unchanged (S56-v1 §5.4: pooled macro-F1 over A/B; the simpler variant wins within 0.01
@@ -1888,3 +1888,24 @@ Design: [m6_design.md](m6_design.md).
   removed, and no validation item is added: exposed validation items stay Mikra 12, Modern 2. The I-3 screens add
   nothing, because their draw excludes every frozen-sample and supplement sentence (`draws._sample_sent_ids`).
   The new `annotation/gold/EXPOSURE.csv` has sha256 `89bce2a6…6a61` (identical to the trial rebuild).
+- *The read (once).* `uv run python -m hebloc loc score --choose --input data/loc/mikra/mikra-lexicon-050bcb214f
+  --input data/loc/modern/modern-lexicon-809d3c3aef` on the clean HEAD `498a9e8` (checkpoint A). The ledger is
+  `annotation/gold/VALIDATION_CHOICE.json` (sha256 `5aba011b9e8cee239c9e37973facad8a5d0c66d4ff267c39dd65f393100ed5f5`,
+  `when` 2026-11-24T08:54:53Z, `label_source` silver). The ledger has no provenance fields, so they are recorded
+  here: the extract ids and manifest sha256 above, HEAD `498a9e8`, and EXPOSURE.csv `89bce2a6…6a61`.
+- *Result (agreement with SILVER labels, not validated accuracy).*
+  - Pooled clean macro-F1: R0 0.307, R1 0.333 (best), R2 0.325.
+  - Per corpus (clean): Mikra 0.185 / 0.185 / 0.187 (n 110 scored; 12 exposed, 7 abstained left out); Modern
+    0.428 / 0.481 / 0.463 (n 117; 2 exposed, 12 abstained).
+  - R1 vs R0: difference 0.026 > 0.01, but exactly one discordant gold A/B item (R1-only correct 1, R0-only correct 0),
+    so exact McNemar gives p = 1.0 ≥ 0.05.
+  - **Under the pre-registered rule the simpler variant wins: R0 is chosen.** With one discordant item, no test could
+    be significant; the rule is applied as written.
+  - Full figures (full / clean / `agreed_only`, A / B precision and recall, NON_LOCATIVE, shares, extraction recall):
+    `docs/S56_R2.md` §10.
+- *Consequence.* G6 scores the test silver once per corpus with **R0** (`--final-test`), and the Mikra class / identity
+  audit draw uses `--variant R0`.
+- *Checks.* Pre-flight OK (see above); the ledger is written and `choice.chosen = R0`; full tests and `hebloc check`
+  re-run after the read (results in STAGES / HANDOFF). Unchanged: `src/`, `config/`, the pinned protocol files,
+  `FROZEN_SILVER.json`, every frozen job. `FINAL_TEST.json` is absent; no test label was read; no validation item was
+  opened. Nothing pushed (G7).
