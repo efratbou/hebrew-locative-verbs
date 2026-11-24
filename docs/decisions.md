@@ -2046,3 +2046,180 @@ Design: [m6_design.md](m6_design.md).
 - *Checks.* Full tests; `loc verify` on `data/loc/diagnose/`; `FINAL_TEST.json` (`2d7897b3…`),
   `VALIDATION_CHOICE.json` (`5aba011b…`), `FROZEN_SILVER.json`, `config/`, the frozen jobs and the G6 outputs are
   unchanged.
+- *Superseded in part by D-077 (2026-11-24):* Ori approved D3 (the plan in D-077). D4, G7 and EA stay paused.
+
+### D-077 · D3: a versioned pipeline candidate r2.1 (Mikra suffixes / voice, noun types v2, evidence tiers), pre-registered before any D3 run (2026-11-24) · plan approved (Ori); D3a = this record
+- *Why.* D2 (D-076) recommended "improve first (D3), then a smaller re-drawn audit". Ori approved planning D3 and then
+  the D3 plan below.
+  - The goal is a better pipeline, not a higher score.
+  - Any frame-level gain is claimed only after D4 (a new independent AI-silver sample, separate approval), because
+    validation and test are used up.
+- *Ori's three choices (Plan Mode, 2026-11-24).*
+  1. Weak rules: **evidence tiers + strong-first classes** (not "weak → UNDETERMINED"; not "report only").
+  2. Noun types: **v2 from Ori's jobs + a conflict rule; the Modern extension goes to Efrat** (not "no Modern"; not a
+     D-061 role change).
+  3. Mikra object suffixes and voice: **lexicon-guided morphology, checked against BHSA**. BHSA is never an input
+     (S56-v1 §5.2: BHSA is a sensitivity / validation resource only).
+- *Fixed boundaries.*
+  - **Byte-identical throughout D3** (sha256 taken at D3a from `ef1414a`; re-checked at the end of every sub-stage):
+    - `config/noun_types.yaml` `88fb829e997efa8eceeed0c2316e15f87a0fa365fe52218f2f3d632322ee6b99`;
+    - `config/locative_resolver.yaml` `25584a1c608b90e1f87116df34aa5c164ec46b54086c332f42e9afd61be7cdb9`;
+    - `config/verb_units.yaml` `37837aab80d1aa4b9c2ce69856a4a5e72ed73ab31ecc465a6431ae6d58511c0b`;
+    - `config/function_predicates.yaml` `8bd81ac16ddd3bbb69b1a84ed3b00058f8cd5f5d94c9224eda49b37dcb9b96e3`;
+    - `config/ident/I-3p-ee9b370a92/`:
+      - manifest `98fde84f…26e3`;
+      - `locative_verbs.yaml` `2c703641…f89a`;
+      - `locative_verb_forms.yaml` `cde20d2e…2716`;
+      - `changes.csv` `7d35217f…b9ab`.
+    - `annotation/gold/VALIDATION_CHOICE.json` `5aba011b…ed5f5`, `FINAL_TEST.json` `2d7897b3…1bb0`, `EXPOSURE.csv`
+      `89bce2a6…6a61`;
+    - `annotation/silver/FROZEN_SILVER.json` `268033c5…bcd8`;
+    - the pinned protocol files (`git diff --quiet s56-r1.1 HEAD -- <pinned list>`);
+    - the frozen extracts `mikra-lexicon-050bcb214f` (manifest `c2ed4d24…7d9e`) and `modern-lexicon-809d3c3aef`
+      (manifest `775474ac…8bfdb`), with their roles / classes / reports (`loc verify`);
+    - every frozen silver job;
+    - `data/outbox/ori-g6/` (`G6.json` `3fd6f1e6…15e3`; the 807-item draw `mikra-audit-0d6606657f`).
+  - R0 stays the chosen variant (G5). No variant is re-chosen; R1 / R2 are not developed.
+  - **No validation or test label is read.** The existing refusals stay, and every new D3 command refuses any split
+    other than dev (tested).
+  - **Identification is not changed.**
+    - I-1, I-2 and I-4 failed their pre-registered rules (D-067, D-071); reopening them would be a forking path.
+    - The BHSA identification sensitivity is re-run on r2.1 instead.
+  - The paper's classes are never a tuning target (class = paper agreement: report only).
+  - Dev (already inspected at C2 and D1) is a sanity check, not an optimization set. **Exactly one r2.1 configuration
+    is pre-registered here**; ablations are reported, never selected from.
+  - G7, D4 and EA stay paused.
+  - Commits are local, each with Ori's approval at `end-of-session`. No push and no tag, so Efrat's pin `s56-r1.3` is
+    unaffected.
+- *The r2.1 components.* Each is opt-in, and every r2.0 default stays byte-identical (tested).
+  - **extract-r2.1** (`EXTRACT_VERSION` selectable; a new output id, so new folders):
+    - **Generator.** `morph.analyses(root, template)` → host → {(kind, object suffix)}, from the same generator as
+      `forms()`. `forms()` must stay equal to the union of hosts, so identification bytes are unchanged (tested).
+    - **S1 (morph suffix object).**
+      - When: a lexicon instance has no DO of any kind (noun, pronoun, suffix, passive subject), and every analysis of
+        its host, under every member entry, is a finite kind (perf / impf / imp) with an object suffix.
+      - Then: it gets a `DO` / `suffix` argument. Pronoun features come from the suffix ending.
+      - Infinitives and participles are excluded.
+    - **S2 (morph voice).**
+      - Voice := `passive` (Simple `*_n`, nif'al) or `middle` (Intensive `perf_n`) when every analysis is of that kind.
+      - Pre-registered fallback: if S2's BHSA precision on tokens whose lemma voice was `active` is below the
+        threshold, S2 applies only to `unknown` / `mixed` tokens.
+    - New columns `do_source` (`dicta` | `morph`) and `voice_source`.
+    - `tree.arguments_sql` is unchanged, so its R1 / gold / nouns callers are unaffected.
+  - **The BHSA component check** (`hebloc.loc.bhsa_morph`, `loc ident bhsa-morph`; the `pilot.bhsa` alignment,
+    `bhsa_eval.MIN_ALIGN` = 0.8):
+    - suffix truth = BHSA `prs` not absent and `vt ∈ {perf, impf, wayq, impv}`;
+    - voice truth = BHSA `vs` → `bhsa_ident.STEM_VOICE`;
+    - reported: precision / recall of Dicta's own flag (baseline), of S1, of S2, and of S2 on the `active`-lemma subset.
+  - **score:** an added field `do_recall_corrected` (the passive-subject index rule of `diagnose.do_hit`). Existing
+    fields and ledgers are unchanged.
+  - **noun types v2** (`config/noun_types_v2.yaml`; v1 untouched; a registry {v1, v2}; `resolve --noun-types`; the path
+    recorded in manifests):
+    - **Lists.** `nouns-r3` (jobs `noun-<corpus>-r3`), from the r2.1 extracts: NOUN / PROPN heads of DO, passive
+      subject and PP of lexicon instances (full view) that are **absent** from v1. v1's UNCLEAR rows are never
+      relabelled.
+    - **Cuts.** Mikra: every untyped argument lemma (n ≥ 1, ≤ 2,000). Modern and historical: 95% coverage of untyped
+      argument tokens (≤ 2,000). Sizes are reported before any job runs.
+    - **Ori's jobs.** Ori's Claude Code runs `noun-mikra-r3`, then `noun-{hazal,medieval,haskala}-r3`, with the pinned
+      noun prompt and QC. The historical jobs do not block D3e.
+    - **Modern via Efrat.**
+      1. Ori builds the list.
+      2. A scratch-clone rehearsal at `s56-r1.3` must show that Efrat's code creates `noun-modern-r3` from it with no
+         release.
+      3. If so, the list goes to her by Drive (new message M11). If it needs code, the Modern extension is deferred to
+         G7.
+      4. D3e does not wait: a later Modern job is merged as v2.1 and reported as an addendum.
+    - **Conflict rule v2** (B6):
+      - a type in one corpus vs UNCLEAR / abstained in another → the type (an abstention is not counter-evidence;
+        112 lemmas);
+      - type vs a different type → UNCLEAR (13 lemmas).
+  - **resolver-r2.1** (`config/locative_resolver_r2.1.yaml`; `meta.version` checked against the code). **Instance
+    outcomes are unchanged.**
+    - The reason `complementary` is split into `complementary_two_sided` (both sides typed) and
+      `complementary_one_sided` (one side typed, the other UNCLEAR).
+    - A column `tier`: `strong` = complementary (both kinds) + `bare_np`; `weak` = `do_only_*` + `partitive` (= the
+      D2 view (b) definition).
+  - **classify r2.1 (strong-first).**
+    - At each k the primary class uses the key's strong-tier A / B evidence when it has any; otherwise its weak
+      evidence, with `class_basis = weak_only`.
+    - The r2.0 all-evidence class is kept as `class_all_evidence`.
+    - Identity logic is unchanged (only complementary instances give families). Verdicts are reported at m = 1
+      (primary, the paper's criterion) and m = 2 side by side (`diagnose.identity_views`).
+  - **Folders.** `roles-<v>.r21.ntv2` / `classes-<v>.r21.ntv2`; the legacy `roles-<v>` / `classes-<v>` mean r2.0 + v1.
+    `--roles` selectors in score, diagnose, report, draws.
+- *Sub-stages (one per session; each ends with `end-of-session`).*
+  - **D3a:** this record + the STAGES rows (docs only).
+  - **D3b:** extract-r2.1 + the BHSA component check → ★ Ori reviews AC2.
+  - **D3c:** noun types v2 (lists, jobs, conflict rule, the Modern list to Efrat) → ★ Ori approves the file.
+  - **D3d:** resolver / classify r2.1 (code + tests).
+  - **D3e:** build, ablation and evaluation; `docs/S56_R2.md` §13 → ★ Ori decides on D4 / EA / G7.
+- *Ablation ladder (attribution only; nothing is chosen from it).*
+
+  | Step | Extract | Resolver | Noun types |
+  |---|---|---|---|
+  | L0 (the G6 baseline, existing) | r2.0 | r2.0 | v1 |
+  | L1 | r2.1 | r2.0 | v1 |
+  | L2 | r2.1 | r2.0 | v2 |
+  | **L3 = the D3 candidate** | r2.1 | r2.1 | v2 |
+- *Evaluation (each step).*
+  1. BHSA component metrics.
+  2. Dev silver per stratum (frozen sample, identified-only, supplement):
+     - verb-clustered bootstrap CIs, as D2;
+     - the §12.1 error categories;
+     - every right → wrong item, listed with its cause.
+  3. The 50 dev paper examples: precision by tier.
+  4. Whole extracts, unlabelled:
+     - UNDETERMINED share;
+     - weak share of class-deciding evidence;
+     - `weak_only` vs strong classes;
+     - identity at m = 1 / 2;
+     - class = paper (report only).
+  5. The BHSA identification sensitivity, re-run on r2.1.
+  6. Determinism, repo = package (Mikra in full + two Modern runs), `loc verify`, tests.
+- *Acceptance criteria (D3 "accepted as the D4 candidate").*
+  - **AC1 integrity:**
+    - every artefact above is byte-identical;
+    - r2.0 outputs reproduce exactly (Mikra re-extracted and re-resolved with the defaults = `050bcb214f`).
+  - **AC2 components:**
+    - S1 precision ≥ 0.95 and S2 precision ≥ 0.90 vs BHSA (aligned verses, lexicon instances);
+    - a failing component is switched off for r2.1, never tuned;
+    - recall is reported.
+  - **AC3 dev sanity (not optimization):**
+    - Mikra conditional DO recall (corrected rule) rises;
+    - decided A / B precision on dev falls by at most one item in either corpus;
+    - every right → wrong item has a stated cause.
+  - **AC4 paper examples:**
+    - no unexplained regression;
+    - the strong tier keeps precision ≥ the r2.0 complementary rate (14 / 16).
+  - **AC5 robustness:**
+    - the Mikra UNDETERMINED share falls;
+    - strong-first classes and m = 1 / 2 identity are reported for every key;
+    - the BHSA identification sensitivity is re-run.
+  - **AC6 reproducibility:** determinism, repo = package, `loc verify`, full tests, `hebloc check`.
+  - If AC2 or AC4 fails, the affected component is dropped as pre-registered and reported. Nothing is iterated on dev.
+- *Expected (honest).*
+  - **Mikra DO extraction should improve.** Dicta flags 255 suffix objects vs 411 under BHSA identification; the
+    corrected conditional DO recall is ≈ 0.51.
+  - **Partitive false positives should fall:** a found suffix object removes the lone-מן reading.
+  - **The instance-level gain is modest.** In R0 a new suffix object has no noun type, so it decides a frame only by
+    one-sided inference from a typed PP.
+  - **Noun-type gains are bounded:** most dev UNDETERMINED arguments are ANIMATE or UNCLEAR-typed, not untyped.
+  - **Tiers do not change instance F1.** They make classes and identity rest on reliable evidence.
+  - **Not fixable by D3:**
+    - the supplement / NONPAPER strata;
+    - arguments absent from the sentence (≈ 41% of Mikra tokens);
+    - the AI-only labels;
+    - validation / test used up.
+- *Dependencies on Efrat.*
+  - D3: only the optional `noun-modern-r3` job (M11).
+  - After D3 (separate approvals):
+    1. D4: a new sampler that excludes every drawn item (frozen samples, supplements, screens, the anchor, the paper
+       verses, the G6 audit draw), and her sentence silver;
+    2. then a smaller re-drawn audit (EA′);
+    3. the release reaches her at G7.
+  - EA stays on hold; the delivered `ori-g6` package is unchanged.
+- *D3a checks.*
+  - tests; `hebloc check`;
+  - the hashes above;
+  - pinned protocol files = `s56-r1.1`;
+  - `src/` and `config/` unchanged (docs only).

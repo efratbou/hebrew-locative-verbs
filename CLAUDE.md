@@ -61,8 +61,16 @@ G6 results approved by Ori (2026-11-24); record committed locally, NOT pushed.
 **2026-11-24: D1 + D2 DONE** (D-076; Ori approved D1 + D2 only): the diagnosis of the low G6 agreement (`loc diagnose
 run`, code `a0e6678`, `docs/S56_R2.md` §12). Most COUNTEREXAMPLEs rest on one instance (Mikra 21 / 22 vanish at m = 2);
 the weak DO-only / partitive rules drive the decided errors; the silver is not the main cause (anchor 44 / 46).
-Recommendation: improve first (D3), then a smaller re-drawn audit. **PAUSED: G7, D3, D4, EA** (the M9 package was
-delivered; EA on hold, Ori tells Efrat). All annotation stays AI-based. **Next: Ori decides**; nothing starts without his approval.
+Recommendation: improve first (D3), then a smaller re-drawn audit. **PAUSED: G7, D4, EA** (the M9 package was
+delivered; EA on hold, Ori tells Efrat). All annotation stays AI-based.
+**2026-11-24: D3 APPROVED (D-077)**: a versioned candidate r2.1 next to the frozen r2.0, built in sub-stages D3a … D3e
+(`docs/STAGES.md` §3):
+- Mikra suffixes / voice from lexicon morphology, checked against BHSA;
+- noun types v2 (Modern via Efrat, M11);
+- evidence tiers with strong-first classes.
+
+Frozen artefacts stay byte-identical (hashes in D-077). No validation or test read; no push. **D3a (pre-registration)
+DONE; next: D3b.**
 - **THE ORDERED WORKFLOW IS `docs/STAGES.md`** (both people, through §5 and §6 completion): every session starts with
   `start` (STAGES.md §1: sync, checks, the next eligible stage) and ends with `end-of-session` (STAGES.md §2: update
   the docs, then exactly one of CONTINUE / SEND TO PARTNER / WAIT). One stage per session. Plan files are not durable:

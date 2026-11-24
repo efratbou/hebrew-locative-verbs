@@ -134,9 +134,14 @@ only orders the approved work, names who hands what to whom, and says when the n
       (m = 2: Mikra 19 attested : 5 counterexample; Modern 170 : 19).
     - **Recommendation (D-076 criteria: C1 0.508, C2 0.955): improve first (D3), then a smaller re-drawn audit.**
       Details: `docs/S56_R2.md` §12.
-  - **Paused by D-076: G7, D3, D4 and EA.** M9 (the G6 audit package) was already delivered to Efrat; EA is on hold (Ori tells her not to start it).
-  - Next: **Ori decides** on the D-076 recommendation (D3 or not; EA now or after D3; when G7). Nothing starts without
-    his separate approval.
+  - **Paused by D-076: G7, D4 and EA.** M9 (the G6 audit package) was already delivered to Efrat; EA is on hold (Ori tells her not to start it).
+  - **D3 approved (2026-11-24, D-077): a versioned candidate r2.1 next to the frozen r2.0.**
+    - Ori's choices: evidence tiers + strong-first classes; noun types v2 (Ori's jobs + a conflict rule; the Modern
+      extension to Efrat); Mikra suffixes / voice from lexicon-guided morphology, checked against BHSA.
+    - Five sub-stages, D3a … D3e (§3), one per session. Every frozen artefact stays byte-identical (hashes in D-077).
+    - No validation or test label is read; no push, no tag.
+    - **D3a done (2026-11-24):** the D-077 pre-registration + these rows (docs only).
+  - Next: **D3b** (extract-r2.1 + the BHSA component check; ★ Ori reviews AC2). D4, G7 and EA stay paused.
 - §6: Efrat has done EF, E3, E4, ES (parts 1 and 2), E5 and **E6** (deliveries 4–6 received 2026-11-24). She WAITs for
   `s56-v1` (→ E7) or an audit draw (→ EA, after G6). **The Mikra audit draw was delivered (`data/outbox/ori-g6/`, M9),
   but EA is ON HOLD (D-076) until Ori decides after D2.** Her progress is in her `STATE.md`.
@@ -239,7 +244,12 @@ Claude Code does these steps in order and shows each result.
 | **G6** | G5, test silver of both corpora received | `loc score --final-test` once per corpus; the BHSA identification sensitivity run; the paper replication; determinism; repo = package; then the Mikra class / identity audit ids (`loc draw audit --input <Mikra extract> --variant <chosen>`, D-065) | Ledgers; all checks | Results in `docs/S56_R2.md` (★); the audit draw folder → **SEND TO PARTNER** (§8 M9) | ★ APPROVAL → G7 | **done 2026-11-24 (D-075)**: test once (`FINAL_TEST.json` `2d7897b3…`; clean R0 Mikra 0.156, Modern 0.230); paper replication (Mikra 0.202; 39 / 22 / 39); BHSA sensitivity (per-verb changes, aggregate holds); determinism + repo = package OK after the classify fix (`42bf981`); audit draw `mikra-audit-0d6606657f` (807) → `data/outbox/ori-g6/` (M9); **results approved by Ori 2026-11-24** |
 | **D1** | G6; Ori's approval (D-076) | Read-only diagnosis of the low G6 agreement: `loc diagnose run` (dev silver, dev paper examples, anchor, unlabelled extracts, reported aggregates; never validation / test labels) | `loc verify`; tests; ledgers and `config/` unchanged | `docs/S56_R2.md` §12 | AUTO → D2 | **done 2026-11-24** (`a0e6678`; `data/loc/diagnose/diagnose-d076-a0e6678/`) |
 | **D2** | D1; view definitions + criteria fixed in D-076 | Robustness views: identity at m = 1 / 2 / 3 + dominant family; strong-evidence classes; conditional extraction recall; per-stratum CIs; the audit-draw profile; the C1 / C2 recommendation | m = 1 reproduces the primary verdict | §12 + the recommendation | ★ Ori decides (D3 / D4 / EA / G7, each paused) | **done 2026-11-24**: C1 0.508, C2 0.955 → "improve first (D3), then a smaller re-drawn audit" |
-| **G7** | G6 (**paused by D-076** until Ori decides after D2) | **CHECKPOINT 2.** R2 release notes; EFRAT_SECTION_6 §7 I2 / I3 and §9.3 exact commands; tag **`s56-v1`**, push. Decide the stage-2 split and the historical test silver. Build and test Adi's M5-style workflow, write `docs/ADI_SECTION_5.md` and her `start` | Tag on origin; Adi's workflow tested | **SEND TO PARTNER** (§8 M4 to Efrat, M5 to Adi) | DEP: Adi's stage-2 delivery → O4 | |
+| **D3a** | D2; Ori's approval of the D3 plan (D-077) | Pre-registration: D-077 (the r2.1 components, thresholds, acceptance criteria AC1–AC6, the ablation ladder, the frozen hashes), these rows | Tests; `hebloc check`; frozen hashes = D-077; pinned files = `s56-r1.1`; `src/` and `config/` unchanged | Local docs commit (★) | AUTO → D3b | **done 2026-11-24** |
+| **D3b** | D3a | `extract-r2.1` (opt-in; `morph.analyses`; S1 morph suffix object, S2 morph voice; `do_source` / `voice_source`); `hebloc.loc.bhsa_morph` + `loc ident bhsa-morph` (BHSA `prs` / `vs` on aligned verses; never an input); `score` `do_recall_corrected` | AC2 (S1 precision ≥ 0.95, S2 ≥ 0.90; a failing component is switched off); `forms()` = union of `analyses()`; r2.0 regression (Mikra = `050bcb214f`); tests; frozen hashes | Local code commit (★) | ★ Ori reviews AC2 → D3c | |
+| **D3c** | D3b | Noun types v2: `nouns-r3` lists from the r2.1 extracts (untyped argument lemmas; Mikra n ≥ 1, others 95% coverage, ≤ 2,000); jobs `noun-mikra-r3`, then `noun-{hazal,medieval,haskala}-r3` (Ori); conflict rule v2; registry + `resolve --noun-types`; the Modern list → Efrat after a scratch-clone rehearsal at `s56-r1.3` (M11) | QC per job; v1 unchanged; `loc verify`; tests | `config/noun_types_v2.yaml` (★ Ori approves the file); maybe **SEND TO PARTNER** (M11) | ★ APPROVAL → D3d (does not wait for Efrat) | |
+| **D3d** | D3c | `resolver-r2.1` (outcomes unchanged; `complementary_two_sided` / `_one_sided`; `tier`); classify r2.1 (strong-first, `weak_only`, `class_all_evidence`; identity m = 1 / 2); `config/locative_resolver_r2.1.yaml`; folders `roles-<v>.r21.ntv2`; `--roles` selectors | Rule zero (permutation test); the missing `do_only_*` / `_multi_pp` / `multiple_bare_np` / `same_inherent_type` tests; r2.0 byte-regression; frozen hashes | Local code commit (★) | AUTO → D3e | |
+| **D3e** | D3d | Build Mikra + Modern r2.1; the ablation ladder L0–L3; evaluation (BHSA components; dev per stratum with clustered CIs and right → wrong causes; paper examples by tier; unlabelled extract views; the BHSA identification sensitivity re-run); determinism; repo = package | AC1–AC6 (D-077) | `docs/S56_R2.md` §13 + a recommendation on D4 (★) | ★ Ori decides (D4 / EA / G7) | |
+| **G7** | G6 (**paused by D-076** until Ori decides after D2; D3 first, D-077) | **CHECKPOINT 2.** R2 release notes; EFRAT_SECTION_6 §7 I2 / I3 and §9.3 exact commands; tag **`s56-v1`**, push. Decide the stage-2 split and the historical test silver. Build and test Adi's M5-style workflow, write `docs/ADI_SECTION_5.md` and her `start` | Tag on origin; Adi's workflow tested | **SEND TO PARTNER** (§8 M4 to Efrat, M5 to Adi) | DEP: Adi's stage-2 delivery → O4 | |
 | **O4** | G7 | Ori's stage-2 corpora; `hebloc merge` of Adi's delivery | Merge OK; all five corpora present | Merged §5 outputs | AUTO → O5 | |
 | **O5** | O4 | Central §5 statistics (identity, classes, §8 predictions, per corpus); the class / identity audit ids of every corpus (`loc draw audit`, D-065) → Efrat (§8 M9, stage EA) → R; the audits are reported as error analysis (agreement with SILVER); `loc verify` → `docs/SECTION_5.md` | `loc verify` OK; reconciliation | **§5 COMPLETE** (★ Ori approves) | — | |
 
@@ -463,6 +473,11 @@ Next: start → E<n+1>
   `"accepted_stop": "<decision id>"`. Do not rerun, edit or re-step the job. Then continue `<stage>` as planned."
 - **M4 (Ori → Efrat, R2):** "`s56-v1` is released. Type `start`: it fast-forwards to `s56-v1` and runs E7."
 - **M5 (Ori → Adi, R2):** "Type `start` (`docs/ADI_SECTION_5.md`)."
+- **M11 (Ori → Efrat, the D3 Modern noun list; D-077; only after the scratch-clone rehearsal at `s56-r1.3` passes):**
+  "The Modern noun list `<list id>` (`<n>` lemmas, `nouns_to_label.csv` sha256 `<hash>`) is at `<link>`. Place it at
+  `data/loc/nouns/modern/<list id>/`, check the sha256, then `loc silver create --task noun --corpus modern --list
+  <that folder>/nouns_to_label.csv` → job `noun-modern-r3` → `step` until `finalized` → `deliver` → M2. No `git` step;
+  your pin is unchanged. EA stays on hold."
 - **M6 (Efrat → Ori, a STOP):** "STOP `<rule>` at `<stage>`: `<message>`; `git describe --tags --always`; `<job>`
   `QC_STOP.md` / `DELIVERY.json`." Efrat then WAITs for Ori's project-level decision.
 

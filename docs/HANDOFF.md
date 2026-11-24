@@ -1,9 +1,21 @@
-# Session Handoff: stage 3 — G6 approved; D1 + D2 diagnosis done (D-076); G7 / D3 / D4 / EA paused, Ori decides
+# Session Handoff: stage 3 — D3 approved (D-077); D3a (pre-registration) done; next D3b; G7 / D4 / EA paused
 
 ## ★ CURRENT POSITION (read first; updated by every `end-of-session`)
 
 - **The ordered workflow is [STAGES.md](STAGES.md).** Every session: `start` (STAGES.md §1) → one stage →
   `end-of-session` (STAGES.md §2: CONTINUE / SEND TO PARTNER / WAIT).
+- **D3 APPROVED (2026-11-24, D-077); D3a DONE (docs only). Next: D3b. G7, D4 and EA stay PAUSED.**
+  - D3 builds a versioned candidate **r2.1** next to the frozen r2.0 and touches no frozen artefact (hashes in D-077).
+    - D3b: `extract-r2.1` (Mikra object suffixes and nif'al voice from lexicon-guided morphology, checked against
+      BHSA `prs` / `vs`; AC2: precision ≥ 0.95 / 0.90, else the component is dropped).
+    - D3c: noun types v2 (`nouns-r3` jobs by Ori; conflict rule v2; the Modern list to Efrat by M11 after a rehearsal).
+    - D3d: resolver / classify r2.1 (evidence tiers, strong-first classes; instance outcomes unchanged).
+    - D3e: the ablation ladder L0–L3 and the evaluation on dev, the paper examples, BHSA and unlabelled extracts
+      (AC1–AC6) → `docs/S56_R2.md` §13 → Ori decides on D4 / EA / G7.
+  - Ori's choices: tiers + strong-first; noun types v2 with the Modern extension via Efrat; morphology checked against
+    BHSA (BHSA never an input).
+  - No validation or test label is read; dev is a sanity check only. Gains are claimed only on D4. No push, no tag.
+  - EA stays on hold; the `ori-g6` package is unchanged.
 - **D1 + D2 DONE (2026-11-24, D-076); Ori approved D1 + D2 only. G7, D3, D4 and EA are PAUSED. Next: Ori decides.**
   - Why: Ori asked for a serious investigation of the low G6 agreement (R0 Mikra 0.156, Modern 0.230) before G7.
   - Method: a Plan-Mode diagnosis, then the D-076 pre-registration (view definitions + criteria C1 / C2) and code
