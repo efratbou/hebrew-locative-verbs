@@ -1,9 +1,23 @@
-# Session Handoff: stage 3 — methodology review + P3 (D-078): Option A + reporting-only B; r2.0 primary; next: H1 (historical corpora); D4 / old EA paused; G7 undecided
+# Session Handoff: stage 3 — P4 (D-079): Ori owns all of §5, Adi removed from §5; next: H1 (Hazal, Medieval, Haskala, centrally); D4 / old EA / G7 paused
 
 ## ★ CURRENT POSITION (read first; updated by every `end-of-session`)
 
 - **The ordered workflow is [STAGES.md](STAGES.md).** Every session: `start` (STAGES.md §1) → one stage →
   `end-of-session` (STAGES.md §2: CONTINUE / SEND TO PARTNER / WAIT).
+- **P4 DONE (2026-11-25, D-079; docs only).** Ori's final decision on ownership.
+  - **Ori is solely responsible for all of §5** (Mikra, Hazal, Medieval, Haskala, Modern).
+  - **Adi is removed from §5:** no tasks, cross-checks, computations or deliverables. There is no
+    `ADI_SECTION_5.md` and no §5 workflow for her. Her `start` stays the M5 status check (her M5 share is complete,
+    D-049).
+  - **H1 = Hazal, Medieval and Haskala, all centrally** on Ori's computer, with the frozen r2.0 pipeline. The exact
+    plan (pre-flight, commands, determinism, repo = package, record in S56_R2 §15) is in the STAGES.md H1 row.
+  - **Gates:**
+    - O4 = a coverage check after H1 (no merge).
+    - O5 needs O4 + ★ Ori, no longer G7.
+    - G7 stays paused, with only `s56-v1` for Efrat and the historical test-silver question.
+    - D4 and the old EA stay paused.
+  - Frozen artefacts, ledgers, `src/`, `config/` and `annotation/` are unchanged. Local docs commit; no push, no tag.
+  - **Next: H1** (fresh session, `start`).
 - **Methodology review + P3 DONE (2026-11-25, D-078; Ori accepted).**
   - **The review** (read-only; `project.pdf`, the paper, S56-v1, S56_R2 §1–§13; no label read) is kept in
     [S5_METHODOLOGY_REVIEW.md](S5_METHODOLOGY_REVIEW.md).
@@ -21,7 +35,7 @@
     - The reporting-only additions are built at O5.
   - **Paused:** D4 and the old EA (807-item draw, M9).
   - **G7 is not decided** (a separate ★ stage).
-  - **Adi's responsibilities are unchanged.**
+  - **Adi's responsibilities are unchanged.** (*Superseded by D-079: Adi has no §5 role.*)
   - **Feasibility (D-078).** Ori can run all three historical corpora locally, with no method change and no new
     infrastructure:
     - the code is corpus-agnostic;
@@ -29,6 +43,7 @@
     - 3.09M verb tokens ≈ 16% of Modern, so minutes per corpus (estimated).
 
     Hazal is Ori's under both D-056 options. Medieval and Haskala need Ori's decision (options i–iii in D-078).
+    (*Decided by D-079: all three run centrally.*)
   - Docs-only local commit; no push, no tag; `src/`, `config/`, `annotation/` and every frozen hash unchanged.
   - **Next: H1** (fresh session, `start`, Plan Mode, ★ plan approval including which corpora). It runs the frozen
     pipeline per corpus: `loc extract --mode lexicon` → `resolve R0` → `classify R0` → `stats R0`, all with
@@ -542,6 +557,9 @@
 >   - tell Ori it is ready for Adi.
 >
 > Nothing proceeds past a checkpoint without Ori's explicit approval.
+>
+> *Superseded in part by D-079 (2026-11-25):* there is no Ori/Adi split, no Adi workflow and no `ADI_SECTION_5.md`.
+> CHECKPOINT 2 (G7) keeps only tag `s56-v1` and the historical test-silver question.
 
 ## ★ STAGE 3, S1–S2: AI-only SILVER workflow BUILT and RELEASED 2026-11-21 (tag `s56-r1.1`, G1 done). Phase C NOT started
 
@@ -874,6 +892,9 @@ BHSA phrase functions are not stored locally; fetching them needs Ori's approval
 | **Efrat** | **Responsible for all of §6**, on her computer: in one corpus, classify all verbs by the paper's categories; find verbs that, like locative verbs, appear in both structures; characterise them. She reuses the shared methodology and code; she does not invent her own frame definitions or extractor. | **Handoff ready** (`docs/EFRAT_SECTION_6.md`, corpus = Modern, D-055); preparation now, runs after R2 |
 | — | §7 (classifiers) | **Out of scope** |
 
+*Superseded in part by D-079 (2026-11-25):* the Adi row no longer applies. Ori owns all of §5, including stage 2,
+and Adi has no §5 role.
+
 **Shared methodology → `docs/EFRAT_SECTION_6.md`.** §5 and §6 use **one** consistent research methodology. It is
 written down in a dedicated, self-contained document, `docs/EFRAT_SECTION_6.md` (not created yet). Efrat gives it
 to her Claude Code, which plans and executes §6 consistently with our approach. It must contain:
@@ -891,6 +912,7 @@ to her Claude Code, which plans and executes §6 consistently with our approach.
 - Do **not** continue to implementation until Ori approves the next stage.
 
 **Adi's part of §5 (stage 2) → `docs/ADI_SECTION_5.md` (proposed name; not created yet).** Added by Ori 2026-11-19.
+*Superseded by D-079 (2026-11-25): this document will not be written; Adi has no §5 role.*
 - Adi's workflow is prepared **exactly like the M5 distributed Dicta workflow**:
   - clear slice assignments;
   - the required data and how she gets and verifies it;
@@ -916,6 +938,9 @@ to her Claude Code, which plans and executes §6 consistently with our approach.
 4. **CHECKPOINT 2 — Mikra validated → STOP:** split the remaining corpora between Ori and Adi; build and test Adi's distributed
    workflow; write `docs/ADI_SECTION_5.md`; update CLAUDE.md for her `start`. Tell Ori it is ready for Adi.
 5. **Stage 2 runs** (Ori + Adi) → verified merge → central §5 statistics and comparison with the paper.
+
+*Items 4–5 superseded in part by D-079 (2026-11-25):* Ori runs all of stage 2 centrally (H1), with no split and no
+merge.
 
 **Session management.** Work proceeds in **separate sessions, one stage at a time**, each ending at an explicit
 approval checkpoint. At the end of every stage, update the relevant docs (CLAUDE.md, this HANDOFF, roadmap,

@@ -103,15 +103,23 @@ Mikra DO recall unchanged; Modern decided precision 14/22 = 0.636 < floor 0.667)
   closed**: no D4, no redesign. r2.1 and noun types v2 are sensitivity sources only.
 - **G5 / G6 unchanged.** The strong-evidence and m = 2 / 3 views are **exploratory sensitivity analyses**, never
   confirmatory (S56_R2 §14).
-- **Paused:** D4 and the old EA (807 items). **G7 is a separate ★ stage, not decided.** Adi's responsibilities are
-  unchanged (the D-056 split is Ori's decision).
+- **Paused:** D4 and the old EA (807 items). **G7 is a separate ★ stage, not decided.** (Adi: see D-079 below.)
 - **Priority: complete the assignment.** In order:
   1. §5 on Hazal / Medieval / Haskala;
   2. the cross-period comparison;
   3. §1, §7, §8, §9, §10.
 
-**Next: H1** (fresh session, `start`, Plan Mode, ★ plan approval incl. which corpora): the frozen pipeline on Hazal
-(Ori's under both D-056 options); Medieval and Haskala only on Ori's explicit decision. No code, rule or noun-type
+**2026-11-25: P4 DONE (D-079; docs only). Ori is solely responsible for ALL of §5** (Mikra, Hazal, Medieval, Haskala,
+Modern). **Adi is removed from §5:** no §5 tasks, cross-checks, computations or deliverables. There is no
+`ADI_SECTION_5.md` and no §5 workflow for her. Never assign her §5 work.
+- Gates:
+  - O4 = a coverage check after H1 (no merge).
+  - O5 needs O4 + ★ Ori, not G7.
+  - G7 (paused) keeps only `s56-v1` for Efrat and the historical test-silver question.
+- D4, the old EA and G7 stay paused. Local docs commit; no push, no tag.
+
+**Next: H1** (fresh session, `start`; the plan was approved 2026-11-25 and is in the STAGES.md H1 row): the frozen
+r2.0 pipeline on **Hazal → Medieval → Haskala, all centrally on Ori's computer (D-079)**. No code, rule or noun-type
 change; no silver; no push, no tag.
 - **THE ORDERED WORKFLOW IS `docs/STAGES.md`** (both people, through §5 and §6 completion): every session starts with
   `start` (STAGES.md §1: sync, checks, the next eligible stage) and ends with `end-of-session` (STAGES.md §2: update
@@ -157,7 +165,7 @@ change; no silver; no push, no tag.
   - **Efrat is authorized to do her R1 tasks** (`docs/EFRAT_SECTION_6.md` §9.2), independently of Phase B.
 - **Earlier: CHECKPOINT 1 reached (2026-11-19).**
 - **What was approved.** The shared §5–§6 methodology **`S56-v1`** (D-053–D-056).
-  - It is written in full in **`docs/EFRAT_SECTION_6.md`** §5, which is normative for Ori, Adi and Efrat.
+  - It is written in full in **`docs/EFRAT_SECTION_6.md`** §5, which is normative for Ori and Efrat (Adi has no §5 role, D-079).
   - That document is also Efrat's self-contained §6 handoff.
 - **Next stage (Ori's computer).** Stage 3 = **plan, then implement, §5 on Mikra**: release R1, then the shared code
   and validation, then CHECKPOINT 2 (tag `s56-v1`).
@@ -174,17 +182,12 @@ change; no silver; no push, no tag.
   Work strictly per `S56-v1` (`docs/EFRAT_SECTION_6.md` §5), `project.pdf` and the paper. `project.pdf` is the
   source of truth. **End every session with `end-of-session`** (STAGES.md §2).
 - **Agreed §5–§6 workflow (Ori, 2026-11-19; details in HANDOFF and EFRAT_SECTION_6.md §3):**
-  - **Ori leads §5.**
+  - **Ori is solely responsible for all of §5 (D-079, 2026-11-25).**
     - **Stage 1:** Ori implements and validates Mikra first.
-    - **Stage 2:** Ori and **Adi** divide the remaining corpora **by corpus**, with a reasonably **balanced
-      workload**, and work **in parallel**. **The split is decided at CHECKPOINT 2** (D-056).
-    - **Adi's workflow** is prepared exactly like M5: assignments, data, automated detached execution, validation,
-      outbox packaging, and a verified merge on Ori's computer.
+    - **Stage 2:** Ori runs all the remaining corpora **centrally** on his computer (Modern at C2 / G6; Hazal,
+      Medieval and Haskala in H1). D-079 supersedes the D-056 Ori/Adi split: Adi has no §5 role, and there is no
+      `ADI_SECTION_5.md` or Adi workflow.
     - Central statistics are computed once, on Ori's computer.
-    - Adi uses her EXISTING folder and repo clone (no separate project, no duplicate code). Her data today is
-      Haskala + 9 Modern slices.
-    - Her Claude Code handoff is `docs/ADI_SECTION_5.md`, and CLAUDE.md will be updated so that she types `start`.
-      Both are written only after Mikra is validated (**CHECKPOINT 2**: STOP, tell Ori it is ready for Adi).
   - **Efrat is responsible for §6 on Modern**, on her computer, following `docs/EFRAT_SECTION_6.md`. She reuses the
     shared code and definitions: no frame definitions or extractor of her own.
   - §7 is out of scope.
@@ -203,8 +206,8 @@ change; no silver; no push, no tag.
   - **Releases.**
     - **R1** (early stage 3): lexicon, annotation guideline, gold sampler, noun lists.
     - **R2 = tag `s56-v1`** = CHECKPOINT 2: frozen, Mikra-validated code plus noun types.
-    - Adi and Efrat run only R2.
-  - **Compatibility:** Ori, Adi and Efrat use the same methodology, the same pinned code version and the same
+    - Efrat runs only R2.
+  - **Compatibility:** Ori and Efrat use the same methodology, the same pinned code version and the same
     output schemas and manifests. Cross-checks: repo input = package input, and partners' rows are byte-identical
     to Ori's.
   - **Session management:** separate sessions, one stage at a time, each ending at an explicit approval
@@ -280,13 +283,13 @@ change; no silver; no push, no tag.
   - **Her silver steps (D-061)** are EFRAT_SECTION_6 §9.2 steps 4–9, after `s56-r1.1`.
   - Results go in `data/outbox/efrat-s6/`.
 - **If the person's whole message is "start"** (or "go", "continue", "status") **on ADI's computer** (or on a fresh
-  partner setup): until CHECKPOINT 2 it still means *run or check this computer's share of M5*.
+  partner setup): it means *run or check this computer's share of M5* (permanently: D-079, Adi has no §5 role).
   - Read `PARTNER_START.md` and follow it from §2: identity from `data/team/identity.json`; skip every section whose
     "Skip if" holds.
   - Then §10b (`git pull`, `uv sync`, `work --status`, and `work --detach` if not started/stopped), or §11 if
     complete. Adi's share is complete, so it is a status check.
   - Never run it in the foreground; never run anyone else's slices.
-  - At CHECKPOINT 2 this rule changes to Adi's §5 stage-2 workflow (`docs/ADI_SECTION_5.md`).
+  - Never start §5 work on Adi's computer (D-079).
 - Execution guide for Claude Code: **`PARTNER_START.md`** (single source of the tested commands);
   overview: `docs/PARTNERS.md`; who parses what: `docs/WORK_PLAN.md` (generated).
   Slash commands: `/partner-setup`, `/partner-parse`, `/merge-results` (Ori).
@@ -496,7 +499,8 @@ notebooks/     exploration only — never pipeline logic
       additional statistics (§4 R7) come back as `analyses/` + REPORT.md for Ori's review.
 - [ ] M7 review checkpoint (STOP): Ori + partners review the §4 results and `docs/stats_analysis.md` (wording
       not yet approved). D-052 (2026-11-17): disk cleanup of duplicates only. 2026-11-19: §5–§6 workflow agreed (Ori leads §5,
-      Adi runs part of stage 2 via `docs/ADI_SECTION_5.md`; Efrat: §6 via `docs/EFRAT_SECTION_6.md`; §7 out of scope).
+      Adi runs part of stage 2 via `docs/ADI_SECTION_5.md` (superseded by D-079: Ori owns all of §5); Efrat: §6 via
+      `docs/EFRAT_SECTION_6.md`; §7 out of scope).
       Assignment status per project.pdf section: `docs/roadmap.md` (table at the top).
 - [x] **§5–§6 CHECKPOINT 1 (2026-11-19).**
   - Shared methodology `S56-v1` approved (D-053 local-first methodology; D-054 local role resolver, no paid API;
@@ -521,7 +525,8 @@ notebooks/     exploration only — never pipeline logic
   - §5 on Mikra: R1 (lexicon, guideline, gold sampler, noun lists), then the shared extractor, local resolver,
     classes, identity and statistics, then validation (BHSA identification + agreement with the frozen SILVER
     labels, D-061; never "accuracy");
-  - then **CHECKPOINT 2**: tag `s56-v1`, decide the balanced Ori/Adi split, build and test Adi's M5-style workflow,
-    `docs/ADI_SECTION_5.md`, Adi's `start`.
+  - then H1 (the historical corpora, centrally) → O4 (coverage) → ★ O5;
+  - **CHECKPOINT 2** (G7, paused) = tag `s56-v1` for Efrat + the historical test-silver question only (D-079: no
+    Ori/Adi split, no Adi workflow).
   - Still closed until Ori opens them: §7, the rest of §8, §4 R7 extras (Part B); later §1 summaries, §9 report,
     §10 submission.

@@ -83,6 +83,9 @@ Judge sufficiency by three questions:
 | Modern | **Mostly done** (extract, roles, classes, identity, G6 test) | §11.2 (Modern column); the §8 predictions (preserved alternations; Frame A survives; new manner alternators) are *not yet tabulated* (planned for O5) |
 | **Hazal, Medieval, Haskala** | **MISSING** | No extract exists. O4/O5 wait on G7 and Adi's workflow. Parses and v1 noun types (213 / 199 / 315 historical lemmas) already exist |
 | Cross-period comparison (the diachronic path) | **Missing** | Planned at O5 |
+
+*Note added 2026-11-25 (D-079; the review text above is unchanged):* Ori owns all of §5, and H1 runs the three
+historical corpora centrally. O4 / O5 no longer wait on G7 or on an Adi workflow.
 | Comparison with the paper: lists, examples, template proportions, Table 1 never B | Partly done | Class agreement and the Table-1-as-B count exist for Mikra. Template proportions are not yet reported |
 | Statistics | Done for 2 of 5 corpora | report-R0 |
 | Evaluation | Not required. Ours exists, with stated limits | G5 / G6 ledgers |
@@ -217,6 +220,9 @@ metric and the coverage, and both can be fixed in reporting and execution.
 stage-2 corpora. Compute is minutes: Modern extract + resolve + classify takes about 20 minutes; the historical
 corpora are smaller. Ori could run all corpora centrally on one code path, and Adi could take a non-compute share
 instead, such as the §1 period summaries or §7. This saves building and testing Adi's workflow.
+
+*Note added 2026-11-25:* decided by D-079. Ori runs all corpora centrally, Adi has no §5 role, and her role in other
+sections is not decided there.
 
 ## 9. Final recommendation: **A, with limited B items that change reporting only**
 1. **Close the F1 track.**

@@ -23,7 +23,7 @@ lists the tag.** R2 (`s56-v1`) is not out yet: nothing of §9.3.
 **Who reads this:** Efrat and her Claude Code, on Efrat's computer, in her clone of the public repo.
 
 **What it is:** the complete, self-contained handoff for assignment §6. It also contains **the one research
-methodology that §5 and §6 share** (`S56-v1`). Ori, Adi and Efrat all follow it.
+methodology that §5 and §6 share** (`S56-v1`). Ori and Efrat both follow it.
 
 > **For Claude Code: read this first.**
 > 1. This document is **normative**. Do not invent your own frame definitions, extraction rules, role rules, verb
@@ -175,9 +175,9 @@ two alternants".
 | Who | Task | When |
 |---|---|---|
 | **Ori** | Leads §5. **Stage 1 = Mikra**: builds and validates the shared code. **D-061:** his Claude Code (in isolated silver workspaces) makes the Mikra and historical noun types, the verb-unit links and the 100-link AI audit; it never annotates sentences (it is the developer) | Now → CHECKPOINT 2 |
-| **Ori + Adi** | **§5 stage 2**: the remaining corpora (Hazal, Medieval, Haskala, Modern), divided between them by corpus with a **balanced workload**, run **in parallel**. Adi uses her existing repo clone and an M5-style workflow (detached run, outbox, verified merge). **The split is decided at CHECKPOINT 2.** | After CHECKPOINT 2 |
+| **Ori** | **§5 stage 2**: the remaining corpora (Hazal, Medieval, Haskala, Modern), all run **centrally** on Ori's computer (D-079, 2026-11-25: Ori is solely responsible for §5; this replaces the earlier Ori/Adi split) | Modern done (G6); the historical corpora in stage H1 |
 | **Efrat** | **All of §6, on Modern**: classify all verbs; find and characterize verbs in both structures. Also, for the shared validation, **D-061:** her Claude Code produces the **SILVER labels of both frozen samples** (Modern and Mikra), the paper anchor and the **Modern noun types**; Efrat manages and delivers | Preparation now; runs after R2 |
-| Ori | Merges stage 2, computes the official §5 statistics **once, centrally**, reviews Efrat's §6 delivery, writes the report | After stage 2 |
+| Ori | Computes the official §5 statistics **once, centrally**, reviews Efrat's §6 delivery, writes the report | After stage 2 |
 | — | §7 classifiers | Out of scope for now |
 
 ### Checkpoints and releases
@@ -189,7 +189,7 @@ two alternants".
   - the gold sampler;
   - the frequent-argument-noun lists to be labelled.
 - **R2 = git tag `s56-v1` (CHECKPOINT 2).** The shared code, validated on Mikra and frozen: extractor, role
-  resolver, classification, statistics, and the noun-type file. Adi and Efrat run **only** this version.
+  resolver, classification, statistics, and the noun-type file. Efrat runs **only** this version.
 
 ### Dependency graph
 
@@ -202,7 +202,7 @@ Stage 3 (Ori, Mikra) ── R1 ──► Efrat: Modern gold annotation + Modern 
      ▼                                                                                 │  and the frozen
 CHECKPOINT 2 = R2 = tag s56-v1 (Mikra validated; split of stage 2 decided) ◄──────────────┘  noun types)
      │
-     ├──► Ori ∥ Adi: §5 stage 2 (lexicon mode, their corpora) ──► verified merge ──► central §5 statistics
+     ├──► Ori: §5 stage 2 (lexicon mode, all remaining corpora, centrally; D-079) ──► central §5 statistics
      └──► Efrat: §6 on Modern (all-verbs mode) ──► data/outbox/efrat-s6 ──► Ori's review
 ```
 
@@ -218,7 +218,7 @@ CHECKPOINT 2 = R2 = tag s56-v1 (Mikra validated; split of stage 2 decided) ◄�
 
 | `project.pdf` requires | Our choice | Why |
 |---|---|---|
-| §5: Mikra first, then all other corpora | Stage 1 Mikra (Ori), validated; then stage 2: Ori ∥ Adi, balanced | The agreed workflow |
+| §5: Mikra first, then all other corpora | Stage 1 Mikra (Ori), validated; then stage 2: Ori, centrally (D-079) | The agreed workflow |
 | §5: find **all** locative verbs | A **closed lexicon** = the paper's verbs + the §8 MH supplement. **Every occurrence** in every corpus is found (by lemma or by word form), never sampled | The paper defines the set; discovering new verbs is §6 |
 | §5: classify **automatically by syntactic structure** | Automatic extraction from Dicta's dependency trees; automatic local role rules; classes A / B / A/B, plus explicit non-decisions | The frames differ in which argument is the object. That is a role, decided by local rules and validated |
 | §5: find the preposition in each structure; is it identical? | Per alternating verb: is the same preposition **attested** in both frames? | This is the paper's exact claim ("allow the same preposition") |

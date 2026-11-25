@@ -1028,8 +1028,13 @@ Design: [m6_design.md](m6_design.md).
   - Her inventory is Haskala + 9 Modern slices (knesset, medical, literary, haaretz b02, b03, b14, b16, b17, b19).
     Missing slices reach her as verified bundles.
   - Ori merges and computes the official §5 statistics once, centrally (D-040).
+  - *Superseded in part by D-079 (2026-11-25):* there is no Ori/Adi split. Ori runs all of §5 stage 2 centrally,
+    and Adi has no §5 role. There is no `ADI_SECTION_5.md`, no Adi M5-style §5 workflow and no `data/outbox/adi-s5/`.
+    The repo = package cross-check is Ori's own (H1).
 - *Efrat's CLAUDE.md branch.* §6 is authorized as staged in EFRAT_SECTION_6.md §9, and her `start` points there.
   Adi's `start` is unchanged until CHECKPOINT 2.
+  - *Superseded in part by D-079 (2026-11-25):* Adi's `start` stays the M5 status check permanently. It does not
+    change at CHECKPOINT 2.
 
 ### D-057 · Release R1 (`s56-r1`): implementation clarifications, provisional status (2026-11-20) · accepted (Ori)
 - *Status.* R1 is released as a **provisional infrastructure milestone**: the lexicon, the guideline, the gold sampler
@@ -2463,6 +2468,7 @@ Design: [m6_design.md](m6_design.md).
      the historical test silver. G7 stays a separate ★ stage. No tag and no push without Ori's approval.
   7. **Adi's responsibilities are unchanged.** The D-056 stage-2 split is still to be decided by Ori. See the
      feasibility evaluation below.
+     - *Superseded by D-079 (2026-11-25):* Ori owns all of §5, and Adi has no §5 role.
 - *Remaining mandatory deliverables (`project.pdf`):*
   - **§5:**
     - Hazal, Medieval and Haskala (H1);
@@ -2516,8 +2522,46 @@ Design: [m6_design.md](m6_design.md).
       - (ii) Ori runs all three centrally, and Adi takes another share (for example §1 period backgrounds or §7);
       - (iii) Ori runs all three, and Adi re-runs one historical corpus from the package as the D-056 cross-check
         (repo = package).
+    - *Superseded by D-079 (2026-11-25):* Ori runs all three centrally in H1. Adi takes no share, and the repo =
+      package cross-check is Ori's own: option (ii) without its "other share" clause.
 - *Unchanged by D-078:*
   - code (`src/`), `config/`, `annotation/`, every frozen job, extract, ledger and hash (the 16 D-077 hashes);
   - the pinned protocol files (= `s56-r1.1`).
 
   Docs only. No run, no annotation, no push, no tag.
+
+### D-079 · §5 ownership: Ori owns all of §5; Adi removed from §5; H1 = the three historical corpora, run centrally (2026-11-25) · accepted (Ori)
+- *Why.* D-056 split §5 stage 2 between Ori and Adi, to be decided at CHECKPOINT 2 (G7). D-078 kept Adi's
+  responsibilities unchanged and limited H1 to Hazal, with Medieval and Haskala left to Ori's decision (options
+  i–iii). Ori has now made a final decision on ownership.
+- *Decision (Ori).*
+  1. **Ori is solely responsible for all of §5:** Mikra, Hazal, Medieval, Haskala and Modern.
+  2. **Adi is removed from §5 entirely:** no stage-2 share, no cross-check (D-078 option iii is dropped), no
+     computation and no deliverable. There will be no `docs/ADI_SECTION_5.md`, no M5-style §5 workflow for Adi and no
+     `data/outbox/adi-s5/`.
+     - This settles D-078's options as (ii) without its "other share" clause.
+     - Adi's role in other sections is not decided here.
+  3. **H1 = Hazal, Medieval and Haskala**, all three run centrally on Ori's computer with the frozen r2.0 pipeline
+     (resolver-r2.0, R0, `config/noun_types.yaml` v1, `--ident frozen`), exactly as D-078 describes. No silver, no
+     scoring, and no code, rule, threshold or noun-type change. Corpus quirks are reported, never fixed.
+  4. **Gates** ([STAGES.md](STAGES.md) §3):
+     - **O4** no longer merges anything. It becomes a coverage check after H1: all five corpora have frozen r2.0
+       outputs (Mikra and Modern from G6, the three historical corpora from H1), and `loc verify` passes on each.
+     - **O5** needs O4 + ★ Ori's approval. **It no longer waits for G7.**
+     - **G7 stays paused and undecided** (D-076, D-078). It keeps two items only: tag `s56-v1` for Efrat's E7–E12,
+       and the historical test-silver question. It no longer contains the stage-2 split, Adi's workflow,
+       `ADI_SECTION_5.md` or message M5 (withdrawn).
+  5. **Cross-checks move to Ori.**
+     - D-056's repo = package check is run by Ori in H1 (a package re-extract of each historical corpus).
+     - "Efrat's Modern paper-verb rows are byte-identical to stage 2's" now refers to Ori's G6 Modern extract
+       (`modern-lexicon-809d3c3aef`).
+- *Unchanged:*
+  - Adi's completed M5 share (D-049), her identity in `hebloc.team`, `PARTNER_START.md` for her, and her `start` = an
+    M5 status check (now permanently, not "until CHECKPOINT 2");
+  - Efrat's role (§6 on Modern; the SILVER work, D-061);
+  - S56-v1, `src/`, `config/`, `annotation/`, every frozen job, extract, ledger and hash (the 16 D-077 hashes);
+  - **D4, the old EA and G7 stay paused.**
+
+  Docs only (stage P4). No run, no annotation, no push, no tag.
+- *Supersedes in part:* D-056 ("Stage 2 (§5)", Adi's `start`) and D-078 (item 7, the options for Adi). Each carries a
+  dated note; the original text is kept.
