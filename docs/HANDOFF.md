@@ -1,9 +1,39 @@
-# Session Handoff: stage 3 — P4 (D-079): Ori owns all of §5, Adi removed from §5; next: H1 (Hazal, Medieval, Haskala, centrally); D4 / old EA / G7 paused
+# Session Handoff: stage 3 — H1 done (Hazal, Medieval, Haskala on the frozen r2.0 pipeline, centrally; S56_R2 §15); next: O4 (coverage check), then ★ O5; D4 / old EA / G7 paused
 
 ## ★ CURRENT POSITION (read first; updated by every `end-of-session`)
 
 - **The ordered workflow is [STAGES.md](STAGES.md).** Every session: `start` (STAGES.md §1) → one stage →
   `end-of-session` (STAGES.md §2: CONTINUE / SEND TO PARTNER / WAIT).
+- **H1 DONE (2026-11-25; [S56_R2.md](S56_R2.md) §15).** The frozen r2.0 pipeline ran centrally on Hazal, Medieval and
+  Haskala: clean `70f3729`; R0, noun types v1, `--ident frozen`; one registered run per corpus.
+  - **Folders:**
+    - `data/loc/hazal/hazal-lexicon-5e96e5fef0` (162,221 instances);
+    - `data/loc/medieval/medieval-lexicon-b3831ff285` (80,448);
+    - `data/loc/haskala/haskala-lexicon-449ebadb17` (116,245).
+
+    Each has `roles-R0`, `classes-R0` and `report-R0`.
+  - **Descriptive results (no historical SILVER):**
+    - Strict identity (attested / counterexample / not testable): Hazal 103 / 25 / 74, Medieval 84 / 22 / 53,
+      Haskala 129 / 35 / 49.
+    - Class = paper class: 0.182 / 0.169 / 0.189 (Mikra 0.202).
+    - UNDETERMINED share of the instances: 0.789 / 0.804 / 0.729 (Mikra 0.690).
+  - **Checks:**
+    - `loc verify` OK × 3;
+    - determinism 23 / 23 data files identical per corpus;
+    - repo = package 4 / 4 per corpus;
+    - the frozen Mikra / Modern folders (376 / 376 files), the hashes, the ledgers and the pinned files are unchanged;
+    - tests and `hebloc check` OK.
+
+    Extract wall times were 92 / 113 / 48 s.
+  - **Reported, not fixed:**
+    - Haskala's curated view equals its full view.
+    - The coverage rows `unit_link_*` are 0 in every corpus, Mikra included.
+    - `report.md` keeps its Phase B header.
+  - Local docs commit; no push, no tag.
+  - **Next: O4** (fresh session, `start`): the coverage check, all five corpora (`loc verify` × 5). Then ★ O5.
+    In O4, Ori asked for an explicit read-only check: do the zero `unit_link_*` coverage rows and the PROVISIONAL
+    report headers affect the completeness or interpretation of the §5 deliverables? Fix nothing without a separately
+    approved plan. D4, EA and G7 stay paused.
 - **P4 DONE (2026-11-25, D-079; docs only).** Ori's final decision on ownership.
   - **Ori is solely responsible for all of §5** (Mikra, Hazal, Medieval, Haskala, Modern).
   - **Adi is removed from §5:** no tasks, cross-checks, computations or deliverables. There is no

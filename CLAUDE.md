@@ -118,9 +118,16 @@ Modern). **Adi is removed from §5:** no §5 tasks, cross-checks, computations o
   - G7 (paused) keeps only `s56-v1` for Efrat and the historical test-silver question.
 - D4, the old EA and G7 stay paused. Local docs commit; no push, no tag.
 
-**Next: H1** (fresh session, `start`; the plan was approved 2026-11-25 and is in the STAGES.md H1 row): the frozen
-r2.0 pipeline on **Hazal → Medieval → Haskala, all centrally on Ori's computer (D-079)**. No code, rule or noun-type
-change; no silver; no push, no tag.
+**2026-11-25: H1 DONE** (`docs/S56_R2.md` §15): the frozen r2.0 pipeline ran on Hazal, Medieval and Haskala, centrally
+on the clean `70f3729`.
+- Folders: `hazal-lexicon-5e96e5fef0`, `medieval-lexicon-b3831ff285`, `haskala-lexicon-449ebadb17`.
+- Checks: `loc verify` OK; determinism and repo = package identical; nothing frozen changed.
+- All figures are descriptive (no historical SILVER). Local docs commit; no push, no tag.
+
+**Next: O4** (fresh session, `start`): the coverage check, all five corpora (`loc verify` × 5), then ★ O5 (the
+central §5 statistics, the D-078 reporting-only views, the cross-period table, the audit draws). In O4, also verify
+read-only whether the zero `unit_link_*` coverage rows and the PROVISIONAL report headers affect the completeness or
+interpretation of §5 (Ori, 2026-11-25); fix nothing without a separately approved plan. D4, EA, G7 stay paused.
 - **THE ORDERED WORKFLOW IS `docs/STAGES.md`** (both people, through §5 and §6 completion): every session starts with
   `start` (STAGES.md §1: sync, checks, the next eligible stage) and ends with `end-of-session` (STAGES.md §2: update
   the docs, then exactly one of CONTINUE / SEND TO PARTNER / WAIT). One stage per session. Plan files are not durable:
