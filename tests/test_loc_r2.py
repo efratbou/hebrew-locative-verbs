@@ -2044,3 +2044,178 @@ def test_d3e_weak_share_reading(d3dworld, monkeypatch):
                 exp_w += wk
         assert (p["weak_share_of_class_evidence"]["weak"], p["weak_share_of_class_evidence"]["counted"]) == (exp_w, exp_c)
         assert "weak_only_keys" in p and (("class_differs_from_all_evidence" in p) == r21)
+
+
+# ============================================================================================ O5a (D-080): section5
+from collections import Counter as _Counter  # noqa: E402
+from collections import defaultdict as _defaultdict  # noqa: E402
+
+from hebloc.loc import section5 as S5  # noqa: E402
+
+
+def _s5_world(w) -> tuple[dict, Path]:
+    """A frozen-style Mikra extract (lexicon mode, R0 roles, classes, report) and a copy relabelled as Modern."""
+    from hebloc.loc import report as RP
+
+    m = _extract(w, w["repo"], "lexicon", "s5")
+    folder = _folder(w, "s5", m)
+    R.resolve(folder, "R0", w["lex"], R.load_config(), git=GIT, noun_types_path=w["types"], progress=False)
+    C.classify(folder, "R0", w["lex"], R.load_config(), git=GIT, progress=False)
+    RP.report(folder, "R0", w["lex"], git=GIT)
+    mod = w["tmp"] / "s5" / "modern" / "modern-lexicon-test"
+    shutil.copytree(folder, mod)
+    man = json.loads((mod / "manifest.json").read_text(encoding="utf-8"))
+    man.update({"corpus": "modern", "output_id": "modern-lexicon-test"})
+    (mod / "manifest.json").write_text(json.dumps(man, ensure_ascii=False), encoding="utf-8")
+    return {"mikra": folder, "modern": mod}, w["tmp"] / "documents.parquet"
+
+
+def test_section5_run_reconciles_is_deterministic_and_publishes(r2world):
+    from hebloc.loc import diagnose as DG
+    from hebloc.loc.manifest import write_csv
+
+    w = r2world
+    folders, catalog = _s5_world(w)
+    inputs = S5.check_inputs(list(folders.values()), lex=w["lex"], corpora=("mikra", "modern"), expected_ids=None)
+    assert list(inputs) == ["mikra", "modern"]
+    res = S5.run(inputs, w["lex"], git=GIT, out_root=w["tmp"] / "o5a", catalog=catalog, diagnose_ref=None, check_paper_counts=False)
+    assert res["reconciliation_ok"], res["reconciliation"]
+    for c in ("mikra", "modern"):
+        rec = res["reconciliation"][c]
+        assert rec["m1_reproduces_primary"] and rec["table1_equals_report"] and rec["strata_cover_all_instances"]
+        assert rec["outcomes_sum_to_instances"] and rec["classes_equal_classify_manifest"] and rec["identity_equals_report"]
+    out = w["tmp"] / "o5a" / S5.run_id(GIT)
+    assert verify(out) == []
+    names = {p.name for p in out.glob("*.csv")}
+    assert {"cross_period.csv", "cross_period_wide.csv", "verb_by_period.csv", "identity_m123.csv", "identity_paper_ab.csv",
+            "identity_paper_ab_entries.csv", "base_rate.csv", "base_rate_summary.csv", "templates.csv", "table1.csv",
+            "mh_predictions.csv", "mh_never_b.csv", "strong_classes.csv", "strata.csv"} <= names
+    cp = list(csv.DictReader(open(out / "cross_period.csv", encoding="utf-8-sig")))
+    assert {r["status"] for r in cp} <= set(S5.STATUS_LEGEND)
+    assert {r["status"] for r in cp if r["section"] in ("identity_m", "strong_first")} == {"exploratory"}
+    assert {r["status"] for r in cp if r["view"] == "curated"} == {"sensitivity"}
+    inst = [r for r in cp if r["measure"] == "instances" and r["view"] == "full"]
+    assert [r["corpus"] for r in inst] == ["mikra", "modern"] and inst[0]["n"] == inst[1]["n"]
+    vb = list(csv.DictReader(open(out / "verb_by_period.csv", encoding="utf-8-sig")))
+    assert vb and all(r["mikra_class"] == r["modern_class"] for r in vb)          # the copy has the same classes
+    st = list(csv.DictReader(open(out / "strata.csv", encoding="utf-8-sig")))
+    assert {r["stratum"] for r in st} == {"mikra.torah"} and all(r["subperiod"] == "" for r in st)   # no subperiod column
+    # determinism: a second run writes byte-identical data files
+    S5.run(inputs, w["lex"], git=GIT, out_root=w["tmp"] / "o5b", catalog=catalog, diagnose_ref=None, check_paper_counts=False)
+    for f in sorted(out.iterdir()):
+        if f.name != "manifest.json":
+            assert file_sha256(f) == file_sha256(w["tmp"] / "o5b" / S5.run_id(GIT) / f.name), f.name
+    with pytest.raises(S5.Section5Error, match="already exists"):
+        S5.run(inputs, w["lex"], git=GIT, out_root=w["tmp"] / "o5a", catalog=catalog, diagnose_ref=None, check_paper_counts=False)
+    pub = S5.publish(out, w["tmp"] / "results")
+    assert verify(pub) == [] and (pub / "README.md").exists()
+    with pytest.raises(S5.Section5Error, match="not empty"):
+        S5.publish(out, w["tmp"] / "results")
+    # the D-076 reference comparison is byte-strict, and skipped (None) without a reference file
+    ref = w["tmp"] / "ref"
+    ref.mkdir()
+    ir, _ = DG.identity_views(DG._views(folders["mikra"], "R0"))
+    assert S5._same_bytes_as(ir, ref / "identity_views_mikra.csv") is None
+    write_csv(pa.Table.from_pylist(ir), ref / "identity_views_mikra.csv")
+    assert S5._same_bytes_as(ir, ref / "identity_views_mikra.csv") is True
+    assert S5._same_bytes_as(ir[:-1] or [{"x": 1}], ref / "identity_views_mikra.csv") is False
+
+
+def test_section5_input_guards(r2world):
+    w = r2world
+    folders, _ = _s5_world(w)
+    both = list(folders.values())
+    with pytest.raises(S5.Section5Error, match="missing corpora"):
+        S5.check_inputs([folders["mikra"]], lex=w["lex"], corpora=("mikra", "modern"), expected_ids=None)
+    with pytest.raises(S5.Section5Error, match="given twice"):
+        S5.check_inputs([folders["mikra"], folders["mikra"]], lex=w["lex"], corpora=("mikra", "modern"), expected_ids=None)
+    with pytest.raises(S5.Section5Error, match="not the frozen primary extract"):
+        S5.check_inputs(both, lex=w["lex"], corpora=("mikra", "modern"))
+    other = L.Lexicon(w["lex"].meta, w["lex"].entries, w["lex"].forms, "0" * 64)
+    with pytest.raises(S5.Section5Error, match="lexicon_sha256"):
+        S5.check_inputs(both, lex=other, corpora=("mikra", "modern"), expected_ids=None)
+    vcf = folders["modern"] / "classes-R0" / "verb_classes.csv"
+    vcf.write_bytes(vcf.read_bytes() + b"\n")
+    with pytest.raises(S5.Section5Error, match="does not verify"):
+        S5.check_inputs(both, lex=w["lex"], corpora=("mikra", "modern"), expected_ids=None)
+
+
+def _s5_lex() -> L.Lexicon:
+    def e(i, t, k, st="core", mh=None):
+        return L.Entry(id=i, root=i.split(".")[0], template=t, citation=i, gloss="g", klass=k, status=st,
+                       putting_removal="REMOVAL", raw={"mh": mh} if mh else {})
+    return L.Lexicon({}, [e("X.S", "Simple", "A/B", mh={"prediction": "preserved_alternation"}),
+                          e("Y.I", "Intensive", "A/B", mh={"prediction": "lost_frame_A_survives"}),
+                          e("Z.C", "Causative", "A/B"),
+                          e("Q.S", "Simple", "A", mh={"prediction": "lost_frame_A_survives"}),
+                          e("M.S", "Simple", None, st="mh_supplement", mh={"prediction": "mh_manner_locative"}),
+                          e("N.S", "Simple", None, st="mh_supplement", mh={"prediction": "mh_manner_locative"}),
+                          e("P.C", "Causative", "B")], {}, "x" * 64)
+
+
+def _vrow(cls, pc, na, nb, ver=None):
+    return {"class": cls, "paper_class": pc, "paper_comparable": True, "n_tokens": na + nb, "n_a": na, "n_b": nb,
+            "identity_verdict": ver, "identity_family": None, "identity_verdict_al_as_b": ver, "putting_removal": "REMOVAL"}
+
+
+def test_section5_paper_ab_base_rate_templates_and_mh():
+    lex = _s5_lex()
+    assert S5.members("X.S|~form|~W") == ["X.S"] and S5.members("X.S|Z.C") == ["X.S", "Z.C"]
+    assert S5.is_exact("X.S") and not S5.is_exact("X.S|~form")
+    vc = {"X.S": _vrow("A", "A/B", 3, 0), "Y.I|~form": _vrow("A/B", "A/B", 2, 1, "IDENTITY_ATTESTED"),
+          "Q.S": _vrow("A", "A", 4, 0), "P.C": _vrow("B", "B", 0, 2)}
+    fams = _defaultdict(lambda: {"A": _Counter(), "B": _Counter()})
+    fams["X.S"]["A"].update({"B": 3})
+    fams["Y.I|~form"]["A"].update({"MIN": 2})
+    fams["Y.I|~form"]["B"].update({"MIN": 1})
+    fams["Q.S"]["A"].update({"LE": 3, "B": 1})
+    fams["P.C"]["B"].update({"B": 2})
+    keys, ents, summ = S5.paper_ab_rows("mikra", vc, fams, lex)
+    by = {r["verb_key"]: r for r in keys}
+    assert by["X.S"]["m1"] == "NOT_TESTABLE" and by["X.S"]["class"] == "A"      # paper A/B, ours A: no Frame B
+    assert by["Y.I|~form"]["m1"] == "IDENTITY_ATTESTED" and by["Y.I|~form"]["expl_m2"] == "NOT_TESTABLE"
+    assert summ["m1_equals_primary_on_A/B_keys"] and summ["entries"] == 3 and summ["entries_absent"] == 2
+    eb = {r["entry"]: r for r in ents}
+    assert eb["Y.I"]["class"] == "ABSENT" and eb["Y.I"]["any_key_attested"] and eb["Z.C"]["keys_with_entry"] == 0
+    _, bsum = S5.base_rate_rows("mikra", vc, fams)
+    g = {(r["grouping"], r["group"]): r for r in bsum}
+    assert g[("our_class", "A: Location PP (Frame A)")]["n_pp"] == 7                # X.S 3 B + Q.S 3 LE + 1 B
+    assert g[("our_class", "A: Location PP (Frame A)")]["share_B_or_MIN"] == round(4 / 7, 4)
+    assert g[("paper_class", "A/B: Location PP (Frame A)")]["n_pp"] == 5             # X.S 3 + Y.I 2
+    assert g[("our_class", "B: Locatum PP (Frame B)")]["top_family"] == "B"
+    tr = {(r["scope"], r["class"], r["template"]): r for r in S5.template_rows("mikra", vc, lex.by_id())}
+    assert tr[("all_keys", "A", "S")]["n"] == 2 and tr[("all_keys", "A", "S")]["share_of_single_template_keys"] == 1.0
+    assert tr[("exact_core_keys", "A/B", "I")]["n"] == 0 and tr[("all_keys", "A/B", "I")]["n"] == 1
+    prow, prec = S5.paper_template_rows(lex)
+    assert not prec["lexicon_core_equals_paper_listed"]
+    assert {r["scope"] for r in prow} == {"paper_listed", "paper_stated", "lexicon_core"}
+    modern = {"X.S": _vrow("A/B", "A/B", 5, 5), "Y.I": _vrow("A/B", "A/B", 9, 1), "Q.S": _vrow("A", "A", 3, 0),
+              "M.S": _vrow("A/B", "none", 2, 4), "N.S": _vrow("B", "none", 0, 3), "P.C": _vrow("B", "B", 0, 4)}
+    k2 = {"X.S": _vrow("A/B", "A/B", 5, 5), "Y.I": _vrow("A", "A/B", 9, 1), "M.S": _vrow("A/B", "none", 2, 4)}
+    vcs = {"modern": modern, "modern_k2": k2, "modern_k3": {}, "mikra": {"Q.S": _vrow("A", "A", 1, 0)}}
+    mr, nb, ms = S5.mh_rows(vcs, lex, {"Y.I": "A"})
+    v = {r["entry"]: r for r in mr}
+    assert v["X.S"]["verdict_k1"] == "consistent"                                  # preserved: A/B
+    assert v["Y.I"]["verdict_k1"] == "inconsistent" and v["Y.I"]["verdict_k2"] == "consistent"   # lost: A/B at k1, A at k2
+    assert v["Y.I"]["expl_modern_class_strong"] == "A"
+    assert v["Q.S"]["verdict_k1"] == "consistent" and v["Q.S"]["verdict_k2"] == "insufficient_evidence"
+    assert v["M.S"]["verdict_k1"] == "consistent" and v["M.S"]["verdict_k2"] == "consistent"     # Frame A attested
+    assert v["N.S"]["verdict_k1"] == "inconsistent"                                # only Frame B
+    assert v["M.S"]["verdict_k3"] == "insufficient_evidence"
+    assert ms["predictions"]["lost_frame_A_survives"] == {"consistent": 1, "inconsistent": 1}
+    nbb = {r["entry"]: r for r in nb}
+    assert set(nbb) == {"X.S", "Y.I", "Z.C", "Q.S"}                                 # paper A or A/B only
+    assert not any(r["violates_paper_class"] for r in nb) and nbb["Z.C"]["modern_class_k1"] == "ABSENT"
+    modern["Q.S"] = _vrow("B", "A", 0, 3)
+    _, _, ms2 = S5.mh_rows(vcs, lex)
+    assert ms2["never_B"]["violating_entries_paper"] == ["Q.S"] and ms2["never_B"]["modern_B_vs_mikra"] == 1
+
+
+def test_section5_cli_refusals(capsys):
+    from hebloc import cli
+
+    assert cli.main(["loc", "section5", "run", "--dev"]) == 2                      # --ident frozen is required
+    assert "--ident frozen" in capsys.readouterr().out
+    assert cli.main(["loc", "section5", "run", "--dev", "--ident", "frozen", "--variant", "R1"]) == 2
+    assert cli.main(["loc", "section5", "run", "--dev", "--ident", "frozen"]) == 2   # no inputs: missing corpora
+    assert "missing corpora" in capsys.readouterr().out

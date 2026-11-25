@@ -552,7 +552,8 @@ def _cmd_stats(args: argparse.Namespace) -> int:
     raise SystemExit(f"unknown stats action {args.action!r}")
 
 
-LOC_R2_GROUPS = ("units", "extract", "resolve", "classify", "swap", "stats", "score", "ident", "draw", "diagnose")
+LOC_R2_GROUPS = ("units", "extract", "resolve", "classify", "swap", "stats", "score", "ident", "draw", "diagnose",
+                 "section5")
 
 
 def _loc_r2_options(q: argparse.ArgumentParser) -> None:
@@ -679,6 +680,30 @@ def _cmd_loc_r2(args: argparse.Namespace) -> int:
                 return 2
             _json({k: v for k, v in res["criteria"].items()})
             print(f"-> {LD.OUT_DIR / LD.run_id(st)}")
+            return 0
+        if group == "section5":        # O5a (D-080): the central §5 statistics over the five frozen r2.0 outputs
+            from hebloc.loc import section5 as S5
+
+            st = M.require_clean(args.dev)
+            if args.ident != IDN.FROZEN_NAME or (args.variant or "R0") != "R0" or args.roles is not None:
+                print("REFUSED: loc section5 run needs --ident frozen and the primary variant R0 (D-078); no --roles")
+                return 2
+            lex = IDN.load(IDN.resolve_folder(args.ident))
+            try:
+                inputs = S5.check_inputs([Path(f) for f in args.input or []], lex=lex)
+                res = S5.run(inputs, lex, git=st, out_root=Path(args.out) if args.out else S5.OUT_DIR)
+            except S5.Section5Error as e:
+                print(f"REFUSED: {e}")
+                return 2
+            out = (Path(args.out) if args.out else S5.OUT_DIR) / S5.run_id(st)
+            _json(res["reconciliation"])
+            print(f"reconciliation: {'OK' if res['reconciliation_ok'] else 'FAILED'}")
+            print(f"-> {out}")
+            if not res["reconciliation_ok"]:
+                print("not published to results/ (reconciliation failed)")
+                return 1
+            if args.out is None and not st.get("dev_override"):
+                print(f"-> {S5.publish(out)}")
             return 0
         if group == "diagnose":        # D-076: D1 + D2, read-only on every frozen artefact; dev silver only
             from hebloc.loc import diagnose as DG
@@ -1476,6 +1501,10 @@ def main(argv: list[str] | None = None) -> int:
                                 "extracts, reported aggregates; never validation / test labels); ladder (D3e, D-077): the "
                                 "ablation ladder L0-L3 + the AC table (--input: the 4 pre-registered extracts [+ both BHSA "
                                 "extracts]; --draws: the audit draw)"),
+                               ("section5", ["run"],
+                                "O5a (D-080): the central §5 statistics, the D-078 reporting-only views and the "
+                                "cross-period table over the five frozen r2.0 outputs (--input x5, --ident frozen; "
+                                "-> data/loc/section5/ + results/loc/section5/)"),
                                ("draw", ["screen", "review", "template", "audit"],
                                 "Phase C (D-065): id lists for the new SILVER jobs (screen: G3, with Ori's approval)")):
         q = lsub.add_parser(name, help=hlp)
