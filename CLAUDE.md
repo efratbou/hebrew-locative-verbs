@@ -92,7 +92,13 @@ k):**
 r2.0 is reproduced byte for byte; on Mikra, r2.1 vs r2.0 + v2 differs in 0 of 12,016 instances. Local commit
 `b401d52`, NOT pushed.
 
-**Next: D3e (build + ablation L0–L3 + evaluation AC1–AC6), in a fresh session.**
+**D3e DONE (2026-11-25; Ori approved): r2.1 was NOT accepted as the D4 candidate. AC2 and AC3 failed** (AC3 strict:
+Mikra DO recall unchanged; Modern decided precision 14/22 = 0.636 < floor 0.667); AC1, AC4, AC5 and AC6 were met.
+**r2.0 stays the primary §5 result**; frozen artefacts and the G5 / G6 ledgers are unchanged. Code `3264f11`
+(`loc diagnose ladder`; local, NOT pushed); record `docs/S56_R2.md` §13.4, D-077 addendum D3e.
+
+**Next: Ori's fundamental review of whether the methodology is sufficient for the assignment (`project.pdf`),
+read-only, in a fresh session in Plan Mode. D4, G7 and EA stay PAUSED until Ori decides.**
 - **THE ORDERED WORKFLOW IS `docs/STAGES.md`** (both people, through §5 and §6 completion): every session starts with
   `start` (STAGES.md §1: sync, checks, the next eligible stage) and ends with `end-of-session` (STAGES.md §2: update
   the docs, then exactly one of CONTINUE / SEND TO PARTNER / WAIT). One stage per session. Plan files are not durable:

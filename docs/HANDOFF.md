@@ -1,11 +1,35 @@
-# Session Handoff: stage 3 — D3 (D-077): D3a–D3d done (resolver / classify r2.1 built); next D3e; G7 / D4 / EA paused
+# Session Handoff: stage 3 — D3 (D-077) done: r2.1 NOT accepted (AC2, AC3); r2.0 primary; next: Ori's methodology review; G7 / D4 / EA paused
 
 ## ★ CURRENT POSITION (read first; updated by every `end-of-session`)
 
 - **The ordered workflow is [STAGES.md](STAGES.md).** Every session: `start` (STAGES.md §1) → one stage →
   `end-of-session` (STAGES.md §2: CONTINUE / SEND TO PARTNER / WAIT).
-- **D3d DONE (2026-11-24; Ori approved the plan, the local code commit `b401d52` and the two readings). Next: D3e in a
-  fresh session. G7, D4 and EA stay PAUSED; no push, no tag.**
+- **D3e DONE (2026-11-24 / 25; Ori approved the plan, the strict AC3 reading, the local code commit `3264f11` and the
+  record). r2.1 was NOT accepted as the D4 candidate; r2.0 stays the primary §5 result. G7, D4 and EA stay PAUSED; no
+  push, no tag.**
+  - **Next (Ori):** a fundamental, read-only review of whether the current methodology is sufficient for the assignment
+    (`project.pdf`), in a fresh session in Plan Mode, before any further development decision.
+  - **Criteria:**
+    - Met: AC1 (integrity), AC4 (paper strong tier 18/20 ≥ 14/16), AC5 (Mikra UNDETERMINED 0.690 → 0.636; BHSA
+      re-run), AC6 (determinism, repo = package, verify, 388 tests, `hebloc check`).
+    - **NOT met:**
+      - AC2 (S1 / S2 off since D3b);
+      - AC3 (strict: Mikra DO recall unchanged at 0.5075; Modern decided precision 13/18 → 14/22 = 0.636 < floor
+        0.667).
+  - **Attribution:**
+    - L0 → L1: nothing.
+    - L1 → L2 (noun types v2): every instance change. Modern: 2 gains, 1 right → wrong (MO0005), 3 newly decided
+      wrong.
+    - L2 → L3: no outcome change; strong-first cuts the weak share of class evidence (Mikra 0.47 → 0.06, Modern 0.37 →
+      0.001).
+  - **Outputs (local):**
+    - Mikra / Modern r2.1 extracts: `roles-R0`, `roles-R0.ntv2`, `roles-R0.r21.ntv2` + classes (+ L3 report);
+    - `mikra-lexicon-bhsa-r21-05c786af93` (+ `compare-R0.r21.ntv2`);
+    - ladder record `data/loc/diagnose/ladder-d077-3264f11/`.
+  - **Frozen artefacts and the G5 / G6 ledgers are unchanged** (16 D-077 hashes, `loc verify`). No validation or test
+    label was read.
+  - Records: D-077 addendum D3e; `docs/S56_R2.md` §13.4.
+- **D3d DONE (2026-11-24; Ori approved the plan, the local code commit `b401d52` and the two readings).**
   - **Readings (Ori):**
     1. ANIMATE counts as typed: `complementary_two_sided` = the DO and the chosen PP both non-UNCLEAR; otherwise
        `complementary_one_sided`.
@@ -27,7 +51,7 @@
       weak 1,638. Complementary: two-sided 714, one-sided 1,014.
     - Classify smoke: 30 / 380 lexicon keys change class (k = 1), 66 `weak_only`. Nothing kept or scored.
     - All D-077 hashes unchanged; `hebloc check`, `loc verify` OK.
-  - **D3e (next) builds in `data/loc/` with `--ident frozen`:**
+  - **D3e (done; see above) built in `data/loc/` with `--ident frozen`:**
     - L2 = `roles-R0.ntv2` (exists on the r2.1 extracts for Mikra; Modern to build);
     - L3 = `roles-R0.r21.ntv2` + `classify --roles R0.r21.ntv2`;
     - then the D-077 evaluation (AC1–AC6) → `docs/S56_R2.md` §13 → ★ Ori decides D4 / EA / G7.

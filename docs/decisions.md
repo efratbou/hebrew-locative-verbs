@@ -2048,7 +2048,7 @@ Design: [m6_design.md](m6_design.md).
   unchanged.
 - *Superseded in part by D-077 (2026-11-24):* Ori approved D3 (the plan in D-077). D4, G7 and EA stay paused.
 
-### D-077 · D3: a versioned pipeline candidate r2.1 (Mikra suffixes / voice, noun types v2, evidence tiers), pre-registered before any D3 run (2026-11-24) · plan approved (Ori); D3a = this record
+### D-077 · D3: a versioned pipeline candidate r2.1 (Mikra suffixes / voice, noun types v2, evidence tiers), pre-registered before any D3 run (2026-11-24) · plan approved (Ori); D3a = this record; **D3e: r2.1 NOT accepted as the D4 candidate (AC2, AC3 failed); r2.0 stays primary**
 - *Why.* D2 (D-076) recommended "improve first (D3), then a smaller re-drawn audit". Ori approved planning D3 and then
   the D3 plan below.
   - The goal is a better pipeline, not a higher score.
@@ -2353,3 +2353,59 @@ Design: [m6_design.md](m6_design.md).
     - Every D-077 hash unchanged (16 checked, incl. `noun_types_v2.yaml`); pinned protocol files = `s56-r1.1`;
       `annotation/` unchanged; the only `config/` change is the new file; `hebloc check` OK; `loc verify` OK.
     - No validation or test label was read.
+
+- *Addendum, D3e (2026-11-24 / 25; Ori approved the D3e plan, the AC3 reading, the local code commit `3264f11` and this
+  record). **Outcome: r2.1 is NOT accepted as the D4 candidate. r2.0 stays the primary §5 result.***
+  - **Readings fixed in the approved plan, before anything was computed:**
+    1. **AC3's DO-recall bullet is strict (Ori's choice):** it is met only if the Mikra corrected conditional DO recall
+       rises. It cannot rise, because AC2 switched off S1 / S2 at D3b, so it is reported as NOT MET with that cause.
+       The alternative ("not applicable") was rejected as a reading made after D3b.
+    2. "Decided A / B precision falls by at most one item": precision_L3 ≥ (agree_L0 − 1) / decided_L0, per corpus.
+    3. A right → wrong item's cause is generated from what changed in its instance (extraction / noun types / resolver
+       reason), then checked by hand.
+    4. The weak share of class evidence counts what the class uses (r2.0: all evidence; r2.1: strong-first).
+    5. AC4's strong tier = complementary (both kinds) + `bare_np`; threshold 14 / 16.
+    6. AC5's UNDETERMINED share = over lexicon instances, full view.
+    7. The audit-draw profile under L3 is descriptive only.
+  - **Code:** `hebloc.loc.ladder` + `loc diagnose ladder` (local commit `3264f11`, not pushed; 388 tests). The ladder is
+    fixed in code (refuses any other input); `hebloc.loc.diagnose` is reused unchanged; dev silver only.
+  - **Builds** on the clean HEAD `3264f11` with `--ident frozen`:
+    - Mikra L1 / L2 classes, L3 roles / classes / report;
+    - Modern L1 / L2 / L3 roles and classes, L3 report;
+    - the BHSA extract on r2.1, `mikra-lexicon-bhsa-r21-05c786af93` (rows = `mikra-lexicon-bhsa-42ab7537e7`), L3 →
+      `compare-R0.r21.ntv2`.
+
+    Record: `data/loc/diagnose/ladder-d077-3264f11/` (`summary.json` `54ed5396…ae2c`). Full tables: `docs/S56_R2.md`
+    §13.4.
+  - **Acceptance criteria:**
+    - **AC1 met:**
+      - all 16 hashes above unchanged;
+      - `config/` and `annotation/` unchanged since `ef1414a` apart from the two approved new files;
+      - pinned protocol files = `s56-r1.1`;
+      - the r2.0 Mikra re-extract has the id `050bcb214f`, and its tables and R0 roles are byte-identical;
+      - L1 roles = L0 roles byte for byte;
+      - r2.1 rows = r2.0 rows.
+    - **AC2 NOT met** (D3b): S1 0.805 < 0.95; S2 0.200 < 0.90. Both off, never tuned.
+    - **AC3 NOT met:**
+      - Mikra DO recall 0.5075 → 0.5075 (strict);
+      - **Modern decided precision 13/18 → 14/22 = 0.636 < 0.667**; Mikra 8/16 → 9/19 met;
+      - every right → wrong item has a cause.
+    - **AC4 met:** the strong tier on the dev paper examples 18/20 ≥ 14/16; 0 right → wrong.
+    - **AC5 met:** Mikra UNDETERMINED 0.690 → 0.636; strong-first class and m = 1 / 2 verdicts for every key; BHSA re-run.
+    - **AC6 met:** determinism (Mikra 26/26, Modern 64/64); repo = package (Mikra 26/26, two Modern runs 22/22 + 8/8
+      parts); `loc verify`; tests; `hebloc check`.
+  - **Attribution:**
+    - L0 → L1: no change (S1 / S2 off).
+    - L1 → L2 (noun types v2): every instance-level change. The Modern failure comes from 1 right → wrong item (MO0005,
+      `same_inherent_type` after a v2 typing) and 3 newly decided wrong items (one weak do-only, two one-sided
+      complementary), against 2 gains.
+    - L2 → L3: no outcome changes. Strong-first reduces the weak share of class evidence (Mikra 0.47 → 0.06, Modern
+      0.37 → 0.001).
+  - **Decision (Ori, 2026-11-25):**
+    - r2.1 is recorded as NOT accepted as the D4 candidate. The pre-registered criteria are not overridden.
+    - r2.0 stays the primary §5 result. The G5 / G6 ledgers and every frozen artefact are unchanged.
+    - The r2.1 outputs stay as a documented candidate. Strong-first classes and m = 2 identity may be reported as
+      sensitivity views.
+    - **D4, EA and G7 stay paused.** Before any further development, Ori reviews whether the current methodology is
+      sufficient for the assignment (`project.pdf`).
+    - No push, no tag.
