@@ -97,8 +97,22 @@ Mikra DO recall unchanged; Modern decided precision 14/22 = 0.636 < floor 0.667)
 **r2.0 stays the primary §5 result**; frozen artefacts and the G5 / G6 ledgers are unchanged. Code `3264f11`
 (`loc diagnose ladder`; local, NOT pushed); record `docs/S56_R2.md` §13.4, D-077 addendum D3e.
 
-**Next: Ori's fundamental review of whether the methodology is sufficient for the assignment (`project.pdf`),
-read-only, in a fresh session in Plan Mode. D4, G7 and EA stay PAUSED until Ori decides.**
+**2026-11-25: METHODOLOGY REVIEW + P3 DONE (D-078; Ori chose Option A + the reporting-only items of B).** Review:
+`docs/S5_METHODOLOGY_REVIEW.md`.
+- **r2.0** (R0, noun types v1, `--ident frozen`) **is the primary §5 pipeline for all five corpora. The F1 track is
+  closed**: no D4, no redesign. r2.1 and noun types v2 are sensitivity sources only.
+- **G5 / G6 unchanged.** The strong-evidence and m = 2 / 3 views are **exploratory sensitivity analyses**, never
+  confirmatory (S56_R2 §14).
+- **Paused:** D4 and the old EA (807 items). **G7 is a separate ★ stage, not decided.** Adi's responsibilities are
+  unchanged (the D-056 split is Ori's decision).
+- **Priority: complete the assignment.** In order:
+  1. §5 on Hazal / Medieval / Haskala;
+  2. the cross-period comparison;
+  3. §1, §7, §8, §9, §10.
+
+**Next: H1** (fresh session, `start`, Plan Mode, ★ plan approval incl. which corpora): the frozen pipeline on Hazal
+(Ori's under both D-056 options); Medieval and Haskala only on Ori's explicit decision. No code, rule or noun-type
+change; no silver; no push, no tag.
 - **THE ORDERED WORKFLOW IS `docs/STAGES.md`** (both people, through §5 and §6 completion): every session starts with
   `start` (STAGES.md §1: sync, checks, the next eligible stage) and ends with `end-of-session` (STAGES.md §2: update
   the docs, then exactly one of CONTINUE / SEND TO PARTNER / WAIT). One stage per session. Plan files are not durable:

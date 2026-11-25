@@ -2409,3 +2409,115 @@ Design: [m6_design.md](m6_design.md).
     - **D4, EA and G7 stay paused.** Before any further development, Ori reviews whether the current methodology is
       sufficient for the assignment (`project.pdf`).
     - No push, no tag.
+
+### D-078 · §5 methodology review: Option A + the reporting-only items of B; the F1 track closed; the historical corpora next (H1) (2026-11-25) · accepted (Ori)
+- *Why.*
+  - **The review.** After D3e (D-077), Ori asked for a fundamental, read-only review of whether the §5 methodology is
+    sufficient for the assignment. It is recorded in full in [S5_METHODOLOGY_REVIEW.md](S5_METHODOLOGY_REVIEW.md).
+  - **Findings:**
+    - `project.pdf` sets **no performance threshold**. P/R/F/Accuracy are required only for the §7 classifiers;
+      our §5 evaluation is our own design.
+    - The low instance-level macro-F1 (G6 clean R0: Mikra 0.156, Modern 0.230; agreement with SILVER) comes mostly
+      from abstention (UNDETERMINED) and from strata the frozen identification cannot find by design.
+    - Strong-tier decisions (complementary + bare NP) agree with the silver and with the paper about 85–90% of the
+      time, on small samples.
+    - Further F1 gains cannot be demonstrated: validation and test are used, the dev samples are tiny, and an LLM
+      resolver scored against Claude-made silver would be partly circular.
+    - **The real gap is coverage.** §5 requires "all the other corpora", and Hazal, Medieval and Haskala have no §5
+      output. §1, §7, §8, §9 and §10 have not started.
+    - `project.pdf` has no conflict with AI-only (SILVER) annotation: §5 asks for automatic classification and sets
+      no annotation requirement, and §8 invites AI tools. The course's own AI policy is not in `project.pdf`; asking
+      the lecturer is recommended (open item, Ori's call).
+- *Decision (Ori).*
+  1. **Option A + the reporting-only items of Option B.** r2.0 (resolver-r2.0, R0, `config/noun_types.yaml` v1, the
+     frozen identification `--ident frozen`) stays the **primary** §5 pipeline for **all five corpora**.
+     - **No further F1 optimization and no architectural redesign.**
+     - **No D4.**
+     - r2.1 (L1–L3), noun types v2 and their outputs stay as documented candidates and sensitivity sources, **never
+       results**.
+  2. **G5 / G6 unchanged.** `VALIDATION_CHOICE.json`, `FINAL_TEST.json`, the frozen extracts, roles, classes and
+     reports, the silver jobs, `FROZEN_SILVER.json` and every config are kept byte-identical. The G6 figures stay the
+     primary reported evaluation.
+  3. **Exploratory status.** The following views were defined (D-076, D-077) **after** the G6 aggregates were known:
+     - strong-evidence (strong-first) classes;
+     - identity at m = 2 / 3 and the dominant-family view;
+     - strong-tier versus weak-tier precision.
+
+     In the report they are **exploratory sensitivity analyses, not confirmatory proof**. They are always shown next
+     to the primary R0 result, never in its place, and every table and sentence that uses them says so.
+  4. **Reporting-only additions** (built at O5 as report code; they change no rule, label, threshold or frozen
+     output, and need no new annotation). Each is labelled primary or exploratory when it is built:
+     - identity on the **paper's own** A/B verbs, beside identity on our A/B classes;
+     - a **base-rate contrast**: preposition families by frame for A/B verbs, against the Location PP of A verbs and
+       the Locatum PP of B verbs (fn 15);
+     - template proportions per class against the paper (§4.1, §6.1);
+     - Table 1 verbs never classed B (§3.2.1);
+     - the §8 Modern Hebrew predictions;
+     - per-corpus identity at m = 1 / 2 / 3;
+     - **the cross-period table over all five corpora.**
+  5. **Paused:**
+     - **D4.**
+     - **The old EA audit.** The 807-item draw `mikra-audit-0d6606657f` was delivered to Efrat as M9 and stays on
+       hold and unchanged. Any other audit needs a separate decision.
+  6. **G7 (CHECKPOINT 2) is not decided here.** That covers tag `s56-v1` for Efrat's E7–E12, the stage-2 split and
+     the historical test silver. G7 stays a separate ★ stage. No tag and no push without Ori's approval.
+  7. **Adi's responsibilities are unchanged.** The D-056 stage-2 split is still to be decided by Ori. See the
+     feasibility evaluation below.
+- *Remaining mandatory deliverables (`project.pdf`):*
+  - **§5:**
+    - Hazal, Medieval and Haskala (H1);
+    - the cross-period comparison;
+    - the comparison with the paper (lists, examples, template proportions, Table 1, the §8 predictions);
+    - the §5 statistics for all five corpora (O5);
+    - the §5 write-up.
+  - **§6:** Modern, all verbs (Efrat, E7–E12). It needs `s56-v1` (G7).
+  - **§1:**
+    - the paper summary (ch. 1–3);
+    - the morphology / syntax background of each period, with exact sources;
+    - the reading on classifiers and on Acc/P/R/F.
+  - **§7:** a verb → category dataset; feature vectors (lexical, morphological, syntactic, word2vec); several
+    classifiers; 10-fold cross-validation with Acc/P/R/F; analysis.
+  - **§8:** integrating Dicta's LLMs or another AI tool. The existing SILVER work is an §8 asset; a local DictaLM on a
+    small subset is optional.
+  - **§9 report** and **§10 submission** (report, relevant data, relevant code).
+  - Still open from M7: the wording of `docs/stats_analysis.md` (§4) awaits Ori's approval.
+- *Next stage: H1* ([STAGES.md](STAGES.md) §3). The frozen pipeline runs on the historical corpora, with no method
+  change:
+  - `loc extract --corpus C --mode lexicon --ident frozen` → `loc resolve --variant R0 --ident frozen` →
+    `loc classify --variant R0 --ident frozen` → `loc stats --variant R0 --ident frozen`;
+  - then `loc verify`, a determinism rebuild and repo = package.
+
+  The historical results are descriptive: no SILVER exists for these corpora, and parser accuracy was measured only on
+  Mikra.
+- *Feasibility evaluation: can Ori run all three corpora locally? Yes, technically, with no methodology change and no
+  new infrastructure.* Read-only checks, 2026-11-25:
+  - `loc extract` accepts any of the five corpora.
+  - `Source.runs` reads the canonical runs, and all five are registered (`config/annotations.yaml`, D-049).
+  - The tense inventory exists for every corpus (`data/loc/inventory_t/{hazal,medieval,haskala}{,_aux}.parquet`).
+    `loc stats` reads the `_aux` table.
+  - The frozen identification (lexicon + forms) is corpus-independent.
+  - The unit map was built over all five corpora.
+  - `noun_types.yaml` v1 includes the frozen historical noun jobs `noun-{hazal,medieval,haskala}-r2`.
+  - The only Mikra-specific code paths (extract-r2.1 morphology, the BHSA override) are not used by r2.0.
+  - **Size.** Verb tokens: Hazal 1,421,987; Medieval 709,747; Haskala 960,188. Together that is 3.09M, about 16% of
+    Modern's 19,612,455. All of Modern took about 20 minutes (extract + resolve + classify), so the three corpora
+    should take minutes each (an estimate, not yet measured).
+  - **Not yet known.** No r2 extract has ever been made for these corpora, so corpus quirks are untested. Examples:
+    Rambam is pre-tokenized; `prefix=X token=Y` artefacts; Aramaic and abbreviations in Hazal. They affect quality,
+    not whether the commands run.
+  - **What it would change for Adi** (Ori decides; nothing is changed here):
+    - D-056 gives Hazal to Ori under both recorded split options. **H1 can therefore start with Hazal without
+      touching Adi's share.**
+    - Medieval and Haskala are Adi's under one option each. Running them centrally needs Ori's decision.
+    - D-056's options also gave Modern to Adi, but Modern's §5 run was made centrally at C2 / G6. The options are
+      already partly overtaken; this is a fact for the G7 decision, not a change.
+    - **Options for Ori:**
+      - (i) keep D-056: Adi runs her corpora with `s56-v1` (needs G7 and her M5-style workflow);
+      - (ii) Ori runs all three centrally, and Adi takes another share (for example §1 period backgrounds or §7);
+      - (iii) Ori runs all three, and Adi re-runs one historical corpus from the package as the D-056 cross-check
+        (repo = package).
+- *Unchanged by D-078:*
+  - code (`src/`), `config/`, `annotation/`, every frozen job, extract, ledger and hash (the 16 D-077 hashes);
+  - the pinned protocol files (= `s56-r1.1`).
+
+  Docs only. No run, no annotation, no push, no tag.

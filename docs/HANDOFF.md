@@ -1,9 +1,38 @@
-# Session Handoff: stage 3 — D3 (D-077) done: r2.1 NOT accepted (AC2, AC3); r2.0 primary; next: Ori's methodology review; G7 / D4 / EA paused
+# Session Handoff: stage 3 — methodology review + P3 (D-078): Option A + reporting-only B; r2.0 primary; next: H1 (historical corpora); D4 / old EA paused; G7 undecided
 
 ## ★ CURRENT POSITION (read first; updated by every `end-of-session`)
 
 - **The ordered workflow is [STAGES.md](STAGES.md).** Every session: `start` (STAGES.md §1) → one stage →
   `end-of-session` (STAGES.md §2: CONTINUE / SEND TO PARTNER / WAIT).
+- **Methodology review + P3 DONE (2026-11-25, D-078; Ori accepted).**
+  - **The review** (read-only; `project.pdf`, the paper, S56-v1, S56_R2 §1–§13; no label read) is kept in
+    [S5_METHODOLOGY_REVIEW.md](S5_METHODOLOGY_REVIEW.md).
+  - **Findings:**
+    - `project.pdf` sets no performance threshold; P/R/F/Acc are required only in §7.
+    - The low G6 agreement limits per-verb class claims and single-instance counterexamples, but not the
+      assignment.
+    - **The real gap is coverage:** Hazal, Medieval and Haskala have no §5 output, and §1, §7, §8, §9 and §10 have
+      not started.
+  - **Decision: Option A + the reporting-only items of B.**
+    - r2.0 (R0, noun types v1, `--ident frozen`) is primary for all five corpora.
+    - The F1 track is closed: no D4, no redesign.
+    - G5 / G6 are unchanged.
+    - The strong-evidence and m = 2 / 3 views are **exploratory** (S56_R2 §14).
+    - The reporting-only additions are built at O5.
+  - **Paused:** D4 and the old EA (807-item draw, M9).
+  - **G7 is not decided** (a separate ★ stage).
+  - **Adi's responsibilities are unchanged.**
+  - **Feasibility (D-078).** Ori can run all three historical corpora locally, with no method change and no new
+    infrastructure:
+    - the code is corpus-agnostic;
+    - all runs are registered, and the inventories and noun types v1 exist;
+    - 3.09M verb tokens ≈ 16% of Modern, so minutes per corpus (estimated).
+
+    Hazal is Ori's under both D-056 options. Medieval and Haskala need Ori's decision (options i–iii in D-078).
+  - Docs-only local commit; no push, no tag; `src/`, `config/`, `annotation/` and every frozen hash unchanged.
+  - **Next: H1** (fresh session, `start`, Plan Mode, ★ plan approval including which corpora). It runs the frozen
+    pipeline per corpus: `loc extract --mode lexicon` → `resolve R0` → `classify R0` → `stats R0`, all with
+    `--ident frozen`. Then `loc verify`, determinism and repo = package. No silver, no scoring, no code change.
 - **D3e DONE (2026-11-24 / 25; Ori approved the plan, the strict AC3 reading, the local code commit `3264f11` and the
   record). r2.1 was NOT accepted as the D4 candidate; r2.0 stays the primary §5 result. G7, D4 and EA stay PAUSED; no
   push, no tag.**
