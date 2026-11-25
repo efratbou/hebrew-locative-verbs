@@ -124,10 +124,14 @@ on the clean `70f3729`.
 - Checks: `loc verify` OK; determinism and repo = package identical; nothing frozen changed.
 - All figures are descriptive (no historical SILVER). Local docs commit; no push, no tag.
 
-**Next: O4** (fresh session, `start`): the coverage check, all five corpora (`loc verify` × 5), then ★ O5 (the
-central §5 statistics, the D-078 reporting-only views, the cross-period table, the audit draws). In O4, also verify
-read-only whether the zero `unit_link_*` coverage rows and the PROVISIONAL report headers affect the completeness or
-interpretation of §5 (Ori, 2026-11-25); fix nothing without a separately approved plan. D4, EA, G7 stay paused.
+**2026-11-25: O4 DONE** (`docs/S56_R2.md` §16; read-only): all five corpora have complete, frozen r2.0 outputs;
+`loc verify` 20 / 20 OK; provenance, run lists and reconciliation OK (0 problems). Ori's caveat question:
+`unit_link_*` = 0 by construction (lexicon mode; unit links matter only for §6), and the PROVISIONAL `report.md`
+header is a label only (no code change; `SECTION_5.md` cites the CSVs and states the status). Neither affects §5
+completeness. Local docs commit; no push, no tag.
+
+**Next: ★ O5** (needs Ori's approval; then a fresh session, `start`, Plan Mode): the central §5 statistics, the D-078
+reporting-only views, the cross-period table, the audit draws. D4, EA, G7 stay paused.
 - **THE ORDERED WORKFLOW IS `docs/STAGES.md`** (both people, through §5 and §6 completion): every session starts with
   `start` (STAGES.md §1: sync, checks, the next eligible stage) and ends with `end-of-session` (STAGES.md §2: update
   the docs, then exactly one of CONTINUE / SEND TO PARTNER / WAIT). One stage per session. Plan files are not durable:

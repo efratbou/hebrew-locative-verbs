@@ -1,9 +1,28 @@
-# Session Handoff: stage 3 — H1 done (Hazal, Medieval, Haskala on the frozen r2.0 pipeline, centrally; S56_R2 §15); next: O4 (coverage check), then ★ O5; D4 / old EA / G7 paused
+# Session Handoff: stage 3 — O4 done (coverage check, all five corpora complete and verified; S56_R2 §16); next: ★ O5 (needs Ori's approval); D4 / old EA / G7 paused
 
 ## ★ CURRENT POSITION (read first; updated by every `end-of-session`)
 
 - **The ordered workflow is [STAGES.md](STAGES.md).** Every session: `start` (STAGES.md §1) → one stage →
   `end-of-session` (STAGES.md §2: CONTINUE / SEND TO PARTNER / WAIT).
+- **O4 DONE (2026-11-25; [S56_R2.md](S56_R2.md) §16; read-only on the clean `762eb82`).**
+  - **Coverage:** all five corpora (Mikra, Modern, Hazal, Medieval, Haskala) have complete, frozen r2.0 outputs.
+    `loc verify` gave 20 / 20 OK (extract, `roles-R0`, `classes-R0`, `report-R0` per corpus).
+  - **Checks:**
+    - settings, the provenance chain and the run lists (= `config/annotations.yaml`) are as recorded;
+    - reconciliation found 0 problems: instances = roles rows = the sum of the R0 outcomes, and every figure equals
+      §11.2 / §15.2;
+    - the 10 `report-R0` files are the same in every corpus;
+    - for Mikra and Modern, the primary `classes-R0` / `report-R0` are the `42bf981` builds, and the `.pre-fix`,
+      `roles-R1` and `roles-R2` folders are side folders.
+  - **Ori's caveat question (answered; neither affects §5 completeness):**
+    - `unit_link_*` = 0 is expected by construction. Lexicon mode sets `link_status = 'lexicon'` and `unit_id` = the
+      lexicon key, and the D-059 unit links matter only for §6 (E8).
+    - The PROVISIONAL `report.md` header is a fixed label. No code change, because changing it would alter the
+      frozen bytes. At O5, `docs/SECTION_5.md` cites the CSVs, states each figure's status, and says in one sentence
+      that the §5 keys are lexicon entries.
+  - Nothing changed (`src/`, `config/`, `annotation/`, `data/loc/`). Local docs commit; no push, no tag.
+  - **Next: ★ O5** (needs Ori's approval; then a fresh session, `start`, Plan Mode): the central §5 statistics, the
+    D-078 reporting-only views, the cross-period table and the audit draws. D4, EA and G7 stay paused.
 - **H1 DONE (2026-11-25; [S56_R2.md](S56_R2.md) §15).** The frozen r2.0 pipeline ran centrally on Hazal, Medieval and
   Haskala: clean `70f3729`; R0, noun types v1, `--ident frozen`; one registered run per corpus.
   - **Folders:**
@@ -30,10 +49,7 @@
     - The coverage rows `unit_link_*` are 0 in every corpus, Mikra included.
     - `report.md` keeps its Phase B header.
   - Local docs commit; no push, no tag.
-  - **Next: O4** (fresh session, `start`): the coverage check, all five corpora (`loc verify` × 5). Then ★ O5.
-    In O4, Ori asked for an explicit read-only check: do the zero `unit_link_*` coverage rows and the PROVISIONAL
-    report headers affect the completeness or interpretation of the §5 deliverables? Fix nothing without a separately
-    approved plan. D4, EA and G7 stay paused.
+  - **Next: O4** (done 2026-11-25, above).
 - **P4 DONE (2026-11-25, D-079; docs only).** Ori's final decision on ownership.
   - **Ori is solely responsible for all of §5** (Mikra, Hazal, Medieval, Haskala, Modern).
   - **Adi is removed from §5:** no tasks, cross-checks, computations or deliverables. There is no
