@@ -8,3 +8,5 @@ src/hebloc/parse/dicta_code/Bert*.py -text
 config/locative_verbs.yaml -text
 # The frozen identification (G4, D-072) is hashed byte for byte (registry hebloc.loc.ident.FROZEN_IDENTIFICATION)
 config/ident/** -text
+# The §5 figures and evidence copies are hashed byte for byte (manifest.json, evidence_sources/COPIES.json; D-081)
+results/loc/section5_figures/** -text

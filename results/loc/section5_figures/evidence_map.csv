@@ -1,0 +1,1051 @@
+﻿id,what,value,source,selector,field,status
+cov.instances.mikra.n,lexicon-verb instances (mikra): count,12016,results/loc/section5/cross_period_wide.csv,"section=coverage, measure=instances",mikra_n,primary
+cov.instances.hazal.n,lexicon-verb instances (hazal): count,162221,results/loc/section5/cross_period_wide.csv,"section=coverage, measure=instances",hazal_n,primary
+cov.instances.medieval.n,lexicon-verb instances (medieval): count,80448,results/loc/section5/cross_period_wide.csv,"section=coverage, measure=instances",medieval_n,primary
+cov.instances.haskala.n,lexicon-verb instances (haskala): count,116245,results/loc/section5/cross_period_wide.csv,"section=coverage, measure=instances",haskala_n,primary
+cov.instances.modern.n,lexicon-verb instances (modern): count,2073863,results/loc/section5/cross_period_wide.csv,"section=coverage, measure=instances",modern_n,primary
+out.A.mikra.n,instance outcome A (mikra): count,1877,results/loc/section5/cross_period_wide.csv,"section=outcome, measure=A",mikra_n,primary
+out.A.mikra.share,instance outcome A (mikra): share,0.1562,results/loc/section5/cross_period_wide.csv,"section=outcome, measure=A",mikra_value,primary
+out.A.hazal.n,instance outcome A (hazal): count,18427,results/loc/section5/cross_period_wide.csv,"section=outcome, measure=A",hazal_n,primary
+out.A.hazal.share,instance outcome A (hazal): share,0.1136,results/loc/section5/cross_period_wide.csv,"section=outcome, measure=A",hazal_value,primary
+out.A.medieval.n,instance outcome A (medieval): count,8060,results/loc/section5/cross_period_wide.csv,"section=outcome, measure=A",medieval_n,primary
+out.A.medieval.share,instance outcome A (medieval): share,0.1002,results/loc/section5/cross_period_wide.csv,"section=outcome, measure=A",medieval_value,primary
+out.A.haskala.n,instance outcome A (haskala): count,14777,results/loc/section5/cross_period_wide.csv,"section=outcome, measure=A",haskala_n,primary
+out.A.haskala.share,instance outcome A (haskala): share,0.1271,results/loc/section5/cross_period_wide.csv,"section=outcome, measure=A",haskala_value,primary
+out.A.modern.n,instance outcome A (modern): count,339076,results/loc/section5/cross_period_wide.csv,"section=outcome, measure=A",modern_n,primary
+out.A.modern.share,instance outcome A (modern): share,0.1635,results/loc/section5/cross_period_wide.csv,"section=outcome, measure=A",modern_value,primary
+out.B.mikra.n,instance outcome B (mikra): count,1072,results/loc/section5/cross_period_wide.csv,"section=outcome, measure=B",mikra_n,primary
+out.B.mikra.share,instance outcome B (mikra): share,0.0892,results/loc/section5/cross_period_wide.csv,"section=outcome, measure=B",mikra_value,primary
+out.B.hazal.n,instance outcome B (hazal): count,9476,results/loc/section5/cross_period_wide.csv,"section=outcome, measure=B",hazal_n,primary
+out.B.hazal.share,instance outcome B (hazal): share,0.0584,results/loc/section5/cross_period_wide.csv,"section=outcome, measure=B",hazal_value,primary
+out.B.medieval.n,instance outcome B (medieval): count,4088,results/loc/section5/cross_period_wide.csv,"section=outcome, measure=B",medieval_n,primary
+out.B.medieval.share,instance outcome B (medieval): share,0.0508,results/loc/section5/cross_period_wide.csv,"section=outcome, measure=B",medieval_value,primary
+out.B.haskala.n,instance outcome B (haskala): count,9610,results/loc/section5/cross_period_wide.csv,"section=outcome, measure=B",haskala_n,primary
+out.B.haskala.share,instance outcome B (haskala): share,0.0827,results/loc/section5/cross_period_wide.csv,"section=outcome, measure=B",haskala_value,primary
+out.B.modern.n,instance outcome B (modern): count,124984,results/loc/section5/cross_period_wide.csv,"section=outcome, measure=B",modern_n,primary
+out.B.modern.share,instance outcome B (modern): share,0.0603,results/loc/section5/cross_period_wide.csv,"section=outcome, measure=B",modern_value,primary
+out.AMBIGUOUS.mikra.n,instance outcome AMBIGUOUS (mikra): count,313,results/loc/section5/cross_period_wide.csv,"section=outcome, measure=AMBIGUOUS",mikra_n,primary
+out.AMBIGUOUS.mikra.share,instance outcome AMBIGUOUS (mikra): share,0.026,results/loc/section5/cross_period_wide.csv,"section=outcome, measure=AMBIGUOUS",mikra_value,primary
+out.AMBIGUOUS.hazal.n,instance outcome AMBIGUOUS (hazal): count,2777,results/loc/section5/cross_period_wide.csv,"section=outcome, measure=AMBIGUOUS",hazal_n,primary
+out.AMBIGUOUS.hazal.share,instance outcome AMBIGUOUS (hazal): share,0.0171,results/loc/section5/cross_period_wide.csv,"section=outcome, measure=AMBIGUOUS",hazal_value,primary
+out.AMBIGUOUS.medieval.n,instance outcome AMBIGUOUS (medieval): count,1607,results/loc/section5/cross_period_wide.csv,"section=outcome, measure=AMBIGUOUS",medieval_n,primary
+out.AMBIGUOUS.medieval.share,instance outcome AMBIGUOUS (medieval): share,0.02,results/loc/section5/cross_period_wide.csv,"section=outcome, measure=AMBIGUOUS",medieval_value,primary
+out.AMBIGUOUS.haskala.n,instance outcome AMBIGUOUS (haskala): count,3086,results/loc/section5/cross_period_wide.csv,"section=outcome, measure=AMBIGUOUS",haskala_n,primary
+out.AMBIGUOUS.haskala.share,instance outcome AMBIGUOUS (haskala): share,0.0265,results/loc/section5/cross_period_wide.csv,"section=outcome, measure=AMBIGUOUS",haskala_value,primary
+out.AMBIGUOUS.modern.n,instance outcome AMBIGUOUS (modern): count,32838,results/loc/section5/cross_period_wide.csv,"section=outcome, measure=AMBIGUOUS",modern_n,primary
+out.AMBIGUOUS.modern.share,instance outcome AMBIGUOUS (modern): share,0.0158,results/loc/section5/cross_period_wide.csv,"section=outcome, measure=AMBIGUOUS",modern_value,primary
+out.NON_LOCATIVE.mikra.n,instance outcome NON_LOCATIVE (mikra): count,463,results/loc/section5/cross_period_wide.csv,"section=outcome, measure=NON_LOCATIVE",mikra_n,primary
+out.NON_LOCATIVE.mikra.share,instance outcome NON_LOCATIVE (mikra): share,0.0385,results/loc/section5/cross_period_wide.csv,"section=outcome, measure=NON_LOCATIVE",mikra_value,primary
+out.NON_LOCATIVE.hazal.n,instance outcome NON_LOCATIVE (hazal): count,3531,results/loc/section5/cross_period_wide.csv,"section=outcome, measure=NON_LOCATIVE",hazal_n,primary
+out.NON_LOCATIVE.hazal.share,instance outcome NON_LOCATIVE (hazal): share,0.0218,results/loc/section5/cross_period_wide.csv,"section=outcome, measure=NON_LOCATIVE",hazal_value,primary
+out.NON_LOCATIVE.medieval.n,instance outcome NON_LOCATIVE (medieval): count,2020,results/loc/section5/cross_period_wide.csv,"section=outcome, measure=NON_LOCATIVE",medieval_n,primary
+out.NON_LOCATIVE.medieval.share,instance outcome NON_LOCATIVE (medieval): share,0.0251,results/loc/section5/cross_period_wide.csv,"section=outcome, measure=NON_LOCATIVE",medieval_value,primary
+out.NON_LOCATIVE.haskala.n,instance outcome NON_LOCATIVE (haskala): count,4037,results/loc/section5/cross_period_wide.csv,"section=outcome, measure=NON_LOCATIVE",haskala_n,primary
+out.NON_LOCATIVE.haskala.share,instance outcome NON_LOCATIVE (haskala): share,0.0347,results/loc/section5/cross_period_wide.csv,"section=outcome, measure=NON_LOCATIVE",haskala_value,primary
+out.NON_LOCATIVE.modern.n,instance outcome NON_LOCATIVE (modern): count,138412,results/loc/section5/cross_period_wide.csv,"section=outcome, measure=NON_LOCATIVE",modern_n,primary
+out.NON_LOCATIVE.modern.share,instance outcome NON_LOCATIVE (modern): share,0.0667,results/loc/section5/cross_period_wide.csv,"section=outcome, measure=NON_LOCATIVE",modern_value,primary
+out.UNDETERMINED.mikra.n,instance outcome UNDETERMINED (mikra): count,8291,results/loc/section5/cross_period_wide.csv,"section=outcome, measure=UNDETERMINED",mikra_n,primary
+out.UNDETERMINED.mikra.share,instance outcome UNDETERMINED (mikra): share,0.69,results/loc/section5/cross_period_wide.csv,"section=outcome, measure=UNDETERMINED",mikra_value,primary
+out.UNDETERMINED.hazal.n,instance outcome UNDETERMINED (hazal): count,128010,results/loc/section5/cross_period_wide.csv,"section=outcome, measure=UNDETERMINED",hazal_n,primary
+out.UNDETERMINED.hazal.share,instance outcome UNDETERMINED (hazal): share,0.7891,results/loc/section5/cross_period_wide.csv,"section=outcome, measure=UNDETERMINED",hazal_value,primary
+out.UNDETERMINED.medieval.n,instance outcome UNDETERMINED (medieval): count,64673,results/loc/section5/cross_period_wide.csv,"section=outcome, measure=UNDETERMINED",medieval_n,primary
+out.UNDETERMINED.medieval.share,instance outcome UNDETERMINED (medieval): share,0.8039,results/loc/section5/cross_period_wide.csv,"section=outcome, measure=UNDETERMINED",medieval_value,primary
+out.UNDETERMINED.haskala.n,instance outcome UNDETERMINED (haskala): count,84735,results/loc/section5/cross_period_wide.csv,"section=outcome, measure=UNDETERMINED",haskala_n,primary
+out.UNDETERMINED.haskala.share,instance outcome UNDETERMINED (haskala): share,0.7289,results/loc/section5/cross_period_wide.csv,"section=outcome, measure=UNDETERMINED",haskala_value,primary
+out.UNDETERMINED.modern.n,instance outcome UNDETERMINED (modern): count,1438553,results/loc/section5/cross_period_wide.csv,"section=outcome, measure=UNDETERMINED",modern_n,primary
+out.UNDETERMINED.modern.share,instance outcome UNDETERMINED (modern): share,0.6937,results/loc/section5/cross_period_wide.csv,"section=outcome, measure=UNDETERMINED",modern_value,primary
+out.decided_A_or_B.mikra.n,instance outcome decided_A_or_B (mikra): count,2949,results/loc/section5/cross_period_wide.csv,"section=outcome, measure=decided_A_or_B",mikra_n,primary
+out.decided_A_or_B.mikra.share,instance outcome decided_A_or_B (mikra): share,0.2454,results/loc/section5/cross_period_wide.csv,"section=outcome, measure=decided_A_or_B",mikra_value,primary
+out.decided_A_or_B.hazal.n,instance outcome decided_A_or_B (hazal): count,27903,results/loc/section5/cross_period_wide.csv,"section=outcome, measure=decided_A_or_B",hazal_n,primary
+out.decided_A_or_B.hazal.share,instance outcome decided_A_or_B (hazal): share,0.172,results/loc/section5/cross_period_wide.csv,"section=outcome, measure=decided_A_or_B",hazal_value,primary
+out.decided_A_or_B.medieval.n,instance outcome decided_A_or_B (medieval): count,12148,results/loc/section5/cross_period_wide.csv,"section=outcome, measure=decided_A_or_B",medieval_n,primary
+out.decided_A_or_B.medieval.share,instance outcome decided_A_or_B (medieval): share,0.151,results/loc/section5/cross_period_wide.csv,"section=outcome, measure=decided_A_or_B",medieval_value,primary
+out.decided_A_or_B.haskala.n,instance outcome decided_A_or_B (haskala): count,24387,results/loc/section5/cross_period_wide.csv,"section=outcome, measure=decided_A_or_B",haskala_n,primary
+out.decided_A_or_B.haskala.share,instance outcome decided_A_or_B (haskala): share,0.2098,results/loc/section5/cross_period_wide.csv,"section=outcome, measure=decided_A_or_B",haskala_value,primary
+out.decided_A_or_B.modern.n,instance outcome decided_A_or_B (modern): count,464060,results/loc/section5/cross_period_wide.csv,"section=outcome, measure=decided_A_or_B",modern_n,primary
+out.decided_A_or_B.modern.share,instance outcome decided_A_or_B (modern): share,0.2238,results/loc/section5/cross_period_wide.csv,"section=outcome, measure=decided_A_or_B",modern_value,primary
+cls.keys.mikra.n,key class keys (mikra): count,380,results/loc/section5/cross_period_wide.csv,"section=class, measure=keys",mikra_n,primary
+cls.keys.hazal.n,key class keys (hazal): count,750,results/loc/section5/cross_period_wide.csv,"section=class, measure=keys",hazal_n,primary
+cls.keys.medieval.n,key class keys (medieval): count,623,results/loc/section5/cross_period_wide.csv,"section=class, measure=keys",medieval_n,primary
+cls.keys.haskala.n,key class keys (haskala): count,812,results/loc/section5/cross_period_wide.csv,"section=class, measure=keys",haskala_n,primary
+cls.keys.modern.n,key class keys (modern): count,1320,results/loc/section5/cross_period_wide.csv,"section=class, measure=keys",modern_n,primary
+cls.A.mikra.n,key class A (mikra): count,62,results/loc/section5/cross_period_wide.csv,"section=class, measure=A",mikra_n,primary
+cls.A.mikra.share,key class A (mikra): share,0.1632,results/loc/section5/cross_period_wide.csv,"section=class, measure=A",mikra_value,primary
+cls.A.hazal.n,key class A (hazal): count,101,results/loc/section5/cross_period_wide.csv,"section=class, measure=A",hazal_n,primary
+cls.A.hazal.share,key class A (hazal): share,0.1347,results/loc/section5/cross_period_wide.csv,"section=class, measure=A",hazal_value,primary
+cls.A.medieval.n,key class A (medieval): count,93,results/loc/section5/cross_period_wide.csv,"section=class, measure=A",medieval_n,primary
+cls.A.medieval.share,key class A (medieval): share,0.1493,results/loc/section5/cross_period_wide.csv,"section=class, measure=A",medieval_value,primary
+cls.A.haskala.n,key class A (haskala): count,131,results/loc/section5/cross_period_wide.csv,"section=class, measure=A",haskala_n,primary
+cls.A.haskala.share,key class A (haskala): share,0.1613,results/loc/section5/cross_period_wide.csv,"section=class, measure=A",haskala_value,primary
+cls.A.modern.n,key class A (modern): count,294,results/loc/section5/cross_period_wide.csv,"section=class, measure=A",modern_n,primary
+cls.A.modern.share,key class A (modern): share,0.2227,results/loc/section5/cross_period_wide.csv,"section=class, measure=A",modern_value,primary
+cls.A/B.mikra.n,key class A/B (mikra): count,100,results/loc/section5/cross_period_wide.csv,"section=class, measure=A/B",mikra_n,primary
+cls.A/B.mikra.share,key class A/B (mikra): share,0.2632,results/loc/section5/cross_period_wide.csv,"section=class, measure=A/B",mikra_value,primary
+cls.A/B.hazal.n,key class A/B (hazal): count,202,results/loc/section5/cross_period_wide.csv,"section=class, measure=A/B",hazal_n,primary
+cls.A/B.hazal.share,key class A/B (hazal): share,0.2693,results/loc/section5/cross_period_wide.csv,"section=class, measure=A/B",hazal_value,primary
+cls.A/B.medieval.n,key class A/B (medieval): count,159,results/loc/section5/cross_period_wide.csv,"section=class, measure=A/B",medieval_n,primary
+cls.A/B.medieval.share,key class A/B (medieval): share,0.2552,results/loc/section5/cross_period_wide.csv,"section=class, measure=A/B",medieval_value,primary
+cls.A/B.haskala.n,key class A/B (haskala): count,213,results/loc/section5/cross_period_wide.csv,"section=class, measure=A/B",haskala_n,primary
+cls.A/B.haskala.share,key class A/B (haskala): share,0.2623,results/loc/section5/cross_period_wide.csv,"section=class, measure=A/B",haskala_value,primary
+cls.A/B.modern.n,key class A/B (modern): count,330,results/loc/section5/cross_period_wide.csv,"section=class, measure=A/B",modern_n,primary
+cls.A/B.modern.share,key class A/B (modern): share,0.25,results/loc/section5/cross_period_wide.csv,"section=class, measure=A/B",modern_value,primary
+cls.B.mikra.n,key class B (mikra): count,38,results/loc/section5/cross_period_wide.csv,"section=class, measure=B",mikra_n,primary
+cls.B.mikra.share,key class B (mikra): share,0.1,results/loc/section5/cross_period_wide.csv,"section=class, measure=B",mikra_value,primary
+cls.B.hazal.n,key class B (hazal): count,59,results/loc/section5/cross_period_wide.csv,"section=class, measure=B",hazal_n,primary
+cls.B.hazal.share,key class B (hazal): share,0.0787,results/loc/section5/cross_period_wide.csv,"section=class, measure=B",hazal_value,primary
+cls.B.medieval.n,key class B (medieval): count,36,results/loc/section5/cross_period_wide.csv,"section=class, measure=B",medieval_n,primary
+cls.B.medieval.share,key class B (medieval): share,0.0578,results/loc/section5/cross_period_wide.csv,"section=class, measure=B",medieval_value,primary
+cls.B.haskala.n,key class B (haskala): count,55,results/loc/section5/cross_period_wide.csv,"section=class, measure=B",haskala_n,primary
+cls.B.haskala.share,key class B (haskala): share,0.0677,results/loc/section5/cross_period_wide.csv,"section=class, measure=B",haskala_value,primary
+cls.B.modern.n,key class B (modern): count,87,results/loc/section5/cross_period_wide.csv,"section=class, measure=B",modern_n,primary
+cls.B.modern.share,key class B (modern): share,0.0659,results/loc/section5/cross_period_wide.csv,"section=class, measure=B",modern_value,primary
+cls.AMBIGUOUS.mikra.n,key class AMBIGUOUS (mikra): count,5,results/loc/section5/cross_period_wide.csv,"section=class, measure=AMBIGUOUS",mikra_n,primary
+cls.AMBIGUOUS.mikra.share,key class AMBIGUOUS (mikra): share,0.0132,results/loc/section5/cross_period_wide.csv,"section=class, measure=AMBIGUOUS",mikra_value,primary
+cls.AMBIGUOUS.hazal.n,key class AMBIGUOUS (hazal): count,10,results/loc/section5/cross_period_wide.csv,"section=class, measure=AMBIGUOUS",hazal_n,primary
+cls.AMBIGUOUS.hazal.share,key class AMBIGUOUS (hazal): share,0.0133,results/loc/section5/cross_period_wide.csv,"section=class, measure=AMBIGUOUS",hazal_value,primary
+cls.AMBIGUOUS.medieval.n,key class AMBIGUOUS (medieval): count,8,results/loc/section5/cross_period_wide.csv,"section=class, measure=AMBIGUOUS",medieval_n,primary
+cls.AMBIGUOUS.medieval.share,key class AMBIGUOUS (medieval): share,0.0128,results/loc/section5/cross_period_wide.csv,"section=class, measure=AMBIGUOUS",medieval_value,primary
+cls.AMBIGUOUS.haskala.n,key class AMBIGUOUS (haskala): count,9,results/loc/section5/cross_period_wide.csv,"section=class, measure=AMBIGUOUS",haskala_n,primary
+cls.AMBIGUOUS.haskala.share,key class AMBIGUOUS (haskala): share,0.0111,results/loc/section5/cross_period_wide.csv,"section=class, measure=AMBIGUOUS",haskala_value,primary
+cls.AMBIGUOUS.modern.n,key class AMBIGUOUS (modern): count,13,results/loc/section5/cross_period_wide.csv,"section=class, measure=AMBIGUOUS",modern_n,primary
+cls.AMBIGUOUS.modern.share,key class AMBIGUOUS (modern): share,0.0098,results/loc/section5/cross_period_wide.csv,"section=class, measure=AMBIGUOUS",modern_value,primary
+cls.NON_LOCATIVE.mikra.n,key class NON_LOCATIVE (mikra): count,7,results/loc/section5/cross_period_wide.csv,"section=class, measure=NON_LOCATIVE",mikra_n,primary
+cls.NON_LOCATIVE.mikra.share,key class NON_LOCATIVE (mikra): share,0.0184,results/loc/section5/cross_period_wide.csv,"section=class, measure=NON_LOCATIVE",mikra_value,primary
+cls.NON_LOCATIVE.hazal.n,key class NON_LOCATIVE (hazal): count,22,results/loc/section5/cross_period_wide.csv,"section=class, measure=NON_LOCATIVE",hazal_n,primary
+cls.NON_LOCATIVE.hazal.share,key class NON_LOCATIVE (hazal): share,0.0293,results/loc/section5/cross_period_wide.csv,"section=class, measure=NON_LOCATIVE",hazal_value,primary
+cls.NON_LOCATIVE.medieval.n,key class NON_LOCATIVE (medieval): count,14,results/loc/section5/cross_period_wide.csv,"section=class, measure=NON_LOCATIVE",medieval_n,primary
+cls.NON_LOCATIVE.medieval.share,key class NON_LOCATIVE (medieval): share,0.0225,results/loc/section5/cross_period_wide.csv,"section=class, measure=NON_LOCATIVE",medieval_value,primary
+cls.NON_LOCATIVE.haskala.n,key class NON_LOCATIVE (haskala): count,19,results/loc/section5/cross_period_wide.csv,"section=class, measure=NON_LOCATIVE",haskala_n,primary
+cls.NON_LOCATIVE.haskala.share,key class NON_LOCATIVE (haskala): share,0.0234,results/loc/section5/cross_period_wide.csv,"section=class, measure=NON_LOCATIVE",haskala_value,primary
+cls.NON_LOCATIVE.modern.n,key class NON_LOCATIVE (modern): count,29,results/loc/section5/cross_period_wide.csv,"section=class, measure=NON_LOCATIVE",modern_n,primary
+cls.NON_LOCATIVE.modern.share,key class NON_LOCATIVE (modern): share,0.022,results/loc/section5/cross_period_wide.csv,"section=class, measure=NON_LOCATIVE",modern_value,primary
+cls.INSUFFICIENT_EVIDENCE.mikra.n,key class INSUFFICIENT_EVIDENCE (mikra): count,168,results/loc/section5/cross_period_wide.csv,"section=class, measure=INSUFFICIENT_EVIDENCE",mikra_n,primary
+cls.INSUFFICIENT_EVIDENCE.mikra.share,key class INSUFFICIENT_EVIDENCE (mikra): share,0.4421,results/loc/section5/cross_period_wide.csv,"section=class, measure=INSUFFICIENT_EVIDENCE",mikra_value,primary
+cls.INSUFFICIENT_EVIDENCE.hazal.n,key class INSUFFICIENT_EVIDENCE (hazal): count,356,results/loc/section5/cross_period_wide.csv,"section=class, measure=INSUFFICIENT_EVIDENCE",hazal_n,primary
+cls.INSUFFICIENT_EVIDENCE.hazal.share,key class INSUFFICIENT_EVIDENCE (hazal): share,0.4747,results/loc/section5/cross_period_wide.csv,"section=class, measure=INSUFFICIENT_EVIDENCE",hazal_value,primary
+cls.INSUFFICIENT_EVIDENCE.medieval.n,key class INSUFFICIENT_EVIDENCE (medieval): count,313,results/loc/section5/cross_period_wide.csv,"section=class, measure=INSUFFICIENT_EVIDENCE",medieval_n,primary
+cls.INSUFFICIENT_EVIDENCE.medieval.share,key class INSUFFICIENT_EVIDENCE (medieval): share,0.5024,results/loc/section5/cross_period_wide.csv,"section=class, measure=INSUFFICIENT_EVIDENCE",medieval_value,primary
+cls.INSUFFICIENT_EVIDENCE.haskala.n,key class INSUFFICIENT_EVIDENCE (haskala): count,385,results/loc/section5/cross_period_wide.csv,"section=class, measure=INSUFFICIENT_EVIDENCE",haskala_n,primary
+cls.INSUFFICIENT_EVIDENCE.haskala.share,key class INSUFFICIENT_EVIDENCE (haskala): share,0.4741,results/loc/section5/cross_period_wide.csv,"section=class, measure=INSUFFICIENT_EVIDENCE",haskala_value,primary
+cls.INSUFFICIENT_EVIDENCE.modern.n,key class INSUFFICIENT_EVIDENCE (modern): count,567,results/loc/section5/cross_period_wide.csv,"section=class, measure=INSUFFICIENT_EVIDENCE",modern_n,primary
+cls.INSUFFICIENT_EVIDENCE.modern.share,key class INSUFFICIENT_EVIDENCE (modern): share,0.4295,results/loc/section5/cross_period_wide.csv,"section=class, measure=INSUFFICIENT_EVIDENCE",modern_value,primary
+cvp.class_equals_paper.mikra.n,class vs paper class_equals_paper (mikra): count,70,results/loc/section5/cross_period_wide.csv,"section=class_vs_paper, measure=class_equals_paper",mikra_n,primary
+cvp.class_equals_paper.mikra.share,class vs paper class_equals_paper (mikra): share,0.2023,results/loc/section5/cross_period_wide.csv,"section=class_vs_paper, measure=class_equals_paper",mikra_value,primary
+cvp.class_equals_paper.hazal.n,class vs paper class_equals_paper (hazal): count,113,results/loc/section5/cross_period_wide.csv,"section=class_vs_paper, measure=class_equals_paper",hazal_n,primary
+cvp.class_equals_paper.hazal.share,class vs paper class_equals_paper (hazal): share,0.1817,results/loc/section5/cross_period_wide.csv,"section=class_vs_paper, measure=class_equals_paper",hazal_value,primary
+cvp.class_equals_paper.medieval.n,class vs paper class_equals_paper (medieval): count,88,results/loc/section5/cross_period_wide.csv,"section=class_vs_paper, measure=class_equals_paper",medieval_n,primary
+cvp.class_equals_paper.medieval.share,class vs paper class_equals_paper (medieval): share,0.1686,results/loc/section5/cross_period_wide.csv,"section=class_vs_paper, measure=class_equals_paper",medieval_value,primary
+cvp.class_equals_paper.haskala.n,class vs paper class_equals_paper (haskala): count,124,results/loc/section5/cross_period_wide.csv,"section=class_vs_paper, measure=class_equals_paper",haskala_n,primary
+cvp.class_equals_paper.haskala.share,class vs paper class_equals_paper (haskala): share,0.189,results/loc/section5/cross_period_wide.csv,"section=class_vs_paper, measure=class_equals_paper",haskala_value,primary
+cvp.class_equals_paper.modern.n,class vs paper class_equals_paper (modern): count,226,results/loc/section5/cross_period_wide.csv,"section=class_vs_paper, measure=class_equals_paper",modern_n,primary
+cvp.class_equals_paper.modern.share,class vs paper class_equals_paper (modern): share,0.2349,results/loc/section5/cross_period_wide.csv,"section=class_vs_paper, measure=class_equals_paper",modern_value,primary
+cvp.f1_A.mikra.n,class vs paper f1_A (mikra): count,37,results/loc/section5/cross_period_wide.csv,"section=class_vs_paper, measure=f1_A",mikra_n,primary
+cvp.f1_A.mikra.share,class vs paper f1_A (mikra): share,0.2782,results/loc/section5/cross_period_wide.csv,"section=class_vs_paper, measure=f1_A",mikra_value,primary
+cvp.f1_A.hazal.n,class vs paper f1_A (hazal): count,53,results/loc/section5/cross_period_wide.csv,"section=class_vs_paper, measure=f1_A",hazal_n,primary
+cvp.f1_A.hazal.share,class vs paper f1_A (hazal): share,0.2335,results/loc/section5/cross_period_wide.csv,"section=class_vs_paper, measure=f1_A",hazal_value,primary
+cvp.f1_A.medieval.n,class vs paper f1_A (medieval): count,46,results/loc/section5/cross_period_wide.csv,"section=class_vs_paper, measure=f1_A",medieval_n,primary
+cvp.f1_A.medieval.share,class vs paper f1_A (medieval): share,0.2408,results/loc/section5/cross_period_wide.csv,"section=class_vs_paper, measure=f1_A",medieval_value,primary
+cvp.f1_A.haskala.n,class vs paper f1_A (haskala): count,66,results/loc/section5/cross_period_wide.csv,"section=class_vs_paper, measure=f1_A",haskala_n,primary
+cvp.f1_A.haskala.share,class vs paper f1_A (haskala): share,0.2583,results/loc/section5/cross_period_wide.csv,"section=class_vs_paper, measure=f1_A",haskala_value,primary
+cvp.f1_A.modern.n,class vs paper f1_A (modern): count,157,results/loc/section5/cross_period_wide.csv,"section=class_vs_paper, measure=f1_A",modern_n,primary
+cvp.f1_A.modern.share,class vs paper f1_A (modern): share,0.3584,results/loc/section5/cross_period_wide.csv,"section=class_vs_paper, measure=f1_A",modern_value,primary
+cvp.f1_A/B.mikra.n,class vs paper f1_A/B (mikra): count,21,results/loc/section5/cross_period_wide.csv,"section=class_vs_paper, measure=f1_A/B",mikra_n,primary
+cvp.f1_A/B.mikra.share,class vs paper f1_A/B (mikra): share,0.271,results/loc/section5/cross_period_wide.csv,"section=class_vs_paper, measure=f1_A/B",mikra_value,primary
+cvp.f1_A/B.hazal.n,class vs paper f1_A/B (hazal): count,40,results/loc/section5/cross_period_wide.csv,"section=class_vs_paper, measure=f1_A/B",hazal_n,primary
+cvp.f1_A/B.hazal.share,class vs paper f1_A/B (hazal): share,0.2847,results/loc/section5/cross_period_wide.csv,"section=class_vs_paper, measure=f1_A/B",hazal_value,primary
+cvp.f1_A/B.medieval.n,class vs paper f1_A/B (medieval): count,33,results/loc/section5/cross_period_wide.csv,"section=class_vs_paper, measure=f1_A/B",medieval_n,primary
+cvp.f1_A/B.medieval.share,class vs paper f1_A/B (medieval): share,0.275,results/loc/section5/cross_period_wide.csv,"section=class_vs_paper, measure=f1_A/B",medieval_value,primary
+cvp.f1_A/B.haskala.n,class vs paper f1_A/B (haskala): count,39,results/loc/section5/cross_period_wide.csv,"section=class_vs_paper, measure=f1_A/B",haskala_n,primary
+cvp.f1_A/B.haskala.share,class vs paper f1_A/B (haskala): share,0.2583,results/loc/section5/cross_period_wide.csv,"section=class_vs_paper, measure=f1_A/B",haskala_value,primary
+cvp.f1_A/B.modern.n,class vs paper f1_A/B (modern): count,56,results/loc/section5/cross_period_wide.csv,"section=class_vs_paper, measure=f1_A/B",modern_n,primary
+cvp.f1_A/B.modern.share,class vs paper f1_A/B (modern): share,0.2745,results/loc/section5/cross_period_wide.csv,"section=class_vs_paper, measure=f1_A/B",modern_value,primary
+cvp.f1_B.mikra.n,class vs paper f1_B (mikra): count,12,results/loc/section5/cross_period_wide.csv,"section=class_vs_paper, measure=f1_B",mikra_n,primary
+cvp.f1_B.mikra.share,class vs paper f1_B (mikra): share,0.2162,results/loc/section5/cross_period_wide.csv,"section=class_vs_paper, measure=f1_B",mikra_value,primary
+cvp.f1_B.hazal.n,class vs paper f1_B (hazal): count,20,results/loc/section5/cross_period_wide.csv,"section=class_vs_paper, measure=f1_B",hazal_n,primary
+cvp.f1_B.hazal.share,class vs paper f1_B (hazal): share,0.1961,results/loc/section5/cross_period_wide.csv,"section=class_vs_paper, measure=f1_B",hazal_value,primary
+cvp.f1_B.medieval.n,class vs paper f1_B (medieval): count,9,results/loc/section5/cross_period_wide.csv,"section=class_vs_paper, measure=f1_B",medieval_n,primary
+cvp.f1_B.medieval.share,class vs paper f1_B (medieval): share,0.1139,results/loc/section5/cross_period_wide.csv,"section=class_vs_paper, measure=f1_B",medieval_value,primary
+cvp.f1_B.haskala.n,class vs paper f1_B (haskala): count,19,results/loc/section5/cross_period_wide.csv,"section=class_vs_paper, measure=f1_B",haskala_n,primary
+cvp.f1_B.haskala.share,class vs paper f1_B (haskala): share,0.199,results/loc/section5/cross_period_wide.csv,"section=class_vs_paper, measure=f1_B",haskala_value,primary
+cvp.f1_B.modern.n,class vs paper f1_B (modern): count,13,results/loc/section5/cross_period_wide.csv,"section=class_vs_paper, measure=f1_B",modern_n,primary
+cvp.f1_B.modern.share,class vs paper f1_B (modern): share,0.1204,results/loc/section5/cross_period_wide.csv,"section=class_vs_paper, measure=f1_B",modern_value,primary
+sens.keys_class_changes_at_k2.mikra.n,sensitivity keys_class_changes_at_k2 (mikra): count,100,results/loc/section5/cross_period_wide.csv,"section=class, measure=keys_class_changes_at_k2",mikra_n,sensitivity
+sens.keys_class_changes_at_k2.mikra.share,sensitivity keys_class_changes_at_k2 (mikra): share,0.2632,results/loc/section5/cross_period_wide.csv,"section=class, measure=keys_class_changes_at_k2",mikra_value,sensitivity
+sens.keys_class_changes_at_k2.hazal.n,sensitivity keys_class_changes_at_k2 (hazal): count,142,results/loc/section5/cross_period_wide.csv,"section=class, measure=keys_class_changes_at_k2",hazal_n,sensitivity
+sens.keys_class_changes_at_k2.hazal.share,sensitivity keys_class_changes_at_k2 (hazal): share,0.1893,results/loc/section5/cross_period_wide.csv,"section=class, measure=keys_class_changes_at_k2",hazal_value,sensitivity
+sens.keys_class_changes_at_k2.medieval.n,sensitivity keys_class_changes_at_k2 (medieval): count,135,results/loc/section5/cross_period_wide.csv,"section=class, measure=keys_class_changes_at_k2",medieval_n,sensitivity
+sens.keys_class_changes_at_k2.medieval.share,sensitivity keys_class_changes_at_k2 (medieval): share,0.2167,results/loc/section5/cross_period_wide.csv,"section=class, measure=keys_class_changes_at_k2",medieval_value,sensitivity
+sens.keys_class_changes_at_k2.haskala.n,sensitivity keys_class_changes_at_k2 (haskala): count,165,results/loc/section5/cross_period_wide.csv,"section=class, measure=keys_class_changes_at_k2",haskala_n,sensitivity
+sens.keys_class_changes_at_k2.haskala.share,sensitivity keys_class_changes_at_k2 (haskala): share,0.2032,results/loc/section5/cross_period_wide.csv,"section=class, measure=keys_class_changes_at_k2",haskala_value,sensitivity
+sens.keys_class_changes_at_k2.modern.n,sensitivity keys_class_changes_at_k2 (modern): count,269,results/loc/section5/cross_period_wide.csv,"section=class, measure=keys_class_changes_at_k2",modern_n,sensitivity
+sens.keys_class_changes_at_k2.modern.share,sensitivity keys_class_changes_at_k2 (modern): share,0.2038,results/loc/section5/cross_period_wide.csv,"section=class, measure=keys_class_changes_at_k2",modern_value,sensitivity
+sens.keys_class_changes_at_k3.mikra.n,sensitivity keys_class_changes_at_k3 (mikra): count,138,results/loc/section5/cross_period_wide.csv,"section=class, measure=keys_class_changes_at_k3",mikra_n,sensitivity
+sens.keys_class_changes_at_k3.mikra.share,sensitivity keys_class_changes_at_k3 (mikra): share,0.3632,results/loc/section5/cross_period_wide.csv,"section=class, measure=keys_class_changes_at_k3",mikra_value,sensitivity
+sens.keys_class_changes_at_k3.hazal.n,sensitivity keys_class_changes_at_k3 (hazal): count,193,results/loc/section5/cross_period_wide.csv,"section=class, measure=keys_class_changes_at_k3",hazal_n,sensitivity
+sens.keys_class_changes_at_k3.hazal.share,sensitivity keys_class_changes_at_k3 (hazal): share,0.2573,results/loc/section5/cross_period_wide.csv,"section=class, measure=keys_class_changes_at_k3",hazal_value,sensitivity
+sens.keys_class_changes_at_k3.medieval.n,sensitivity keys_class_changes_at_k3 (medieval): count,170,results/loc/section5/cross_period_wide.csv,"section=class, measure=keys_class_changes_at_k3",medieval_n,sensitivity
+sens.keys_class_changes_at_k3.medieval.share,sensitivity keys_class_changes_at_k3 (medieval): share,0.2729,results/loc/section5/cross_period_wide.csv,"section=class, measure=keys_class_changes_at_k3",medieval_value,sensitivity
+sens.keys_class_changes_at_k3.haskala.n,sensitivity keys_class_changes_at_k3 (haskala): count,218,results/loc/section5/cross_period_wide.csv,"section=class, measure=keys_class_changes_at_k3",haskala_n,sensitivity
+sens.keys_class_changes_at_k3.haskala.share,sensitivity keys_class_changes_at_k3 (haskala): share,0.2685,results/loc/section5/cross_period_wide.csv,"section=class, measure=keys_class_changes_at_k3",haskala_value,sensitivity
+sens.keys_class_changes_at_k3.modern.n,sensitivity keys_class_changes_at_k3 (modern): count,375,results/loc/section5/cross_period_wide.csv,"section=class, measure=keys_class_changes_at_k3",modern_n,sensitivity
+sens.keys_class_changes_at_k3.modern.share,sensitivity keys_class_changes_at_k3 (modern): share,0.2841,results/loc/section5/cross_period_wide.csv,"section=class, measure=keys_class_changes_at_k3",modern_value,sensitivity
+id.keys_A/B.mikra.n,identity keys_A/B (mikra): count,100,results/loc/section5/cross_period_wide.csv,"section=identity, measure=keys_A/B",mikra_n,primary
+id.keys_A/B.hazal.n,identity keys_A/B (hazal): count,202,results/loc/section5/cross_period_wide.csv,"section=identity, measure=keys_A/B",hazal_n,primary
+id.keys_A/B.medieval.n,identity keys_A/B (medieval): count,159,results/loc/section5/cross_period_wide.csv,"section=identity, measure=keys_A/B",medieval_n,primary
+id.keys_A/B.haskala.n,identity keys_A/B (haskala): count,213,results/loc/section5/cross_period_wide.csv,"section=identity, measure=keys_A/B",haskala_n,primary
+id.keys_A/B.modern.n,identity keys_A/B (modern): count,330,results/loc/section5/cross_period_wide.csv,"section=identity, measure=keys_A/B",modern_n,primary
+id.IDENTITY_ATTESTED.mikra.n,identity IDENTITY_ATTESTED (mikra): count,39,results/loc/section5/cross_period_wide.csv,"section=identity, measure=IDENTITY_ATTESTED",mikra_n,primary
+id.IDENTITY_ATTESTED.mikra.share,identity IDENTITY_ATTESTED (mikra): share,0.39,results/loc/section5/cross_period_wide.csv,"section=identity, measure=IDENTITY_ATTESTED",mikra_value,primary
+id.IDENTITY_ATTESTED.hazal.n,identity IDENTITY_ATTESTED (hazal): count,103,results/loc/section5/cross_period_wide.csv,"section=identity, measure=IDENTITY_ATTESTED",hazal_n,primary
+id.IDENTITY_ATTESTED.hazal.share,identity IDENTITY_ATTESTED (hazal): share,0.5099,results/loc/section5/cross_period_wide.csv,"section=identity, measure=IDENTITY_ATTESTED",hazal_value,primary
+id.IDENTITY_ATTESTED.medieval.n,identity IDENTITY_ATTESTED (medieval): count,84,results/loc/section5/cross_period_wide.csv,"section=identity, measure=IDENTITY_ATTESTED",medieval_n,primary
+id.IDENTITY_ATTESTED.medieval.share,identity IDENTITY_ATTESTED (medieval): share,0.5283,results/loc/section5/cross_period_wide.csv,"section=identity, measure=IDENTITY_ATTESTED",medieval_value,primary
+id.IDENTITY_ATTESTED.haskala.n,identity IDENTITY_ATTESTED (haskala): count,129,results/loc/section5/cross_period_wide.csv,"section=identity, measure=IDENTITY_ATTESTED",haskala_n,primary
+id.IDENTITY_ATTESTED.haskala.share,identity IDENTITY_ATTESTED (haskala): share,0.6056,results/loc/section5/cross_period_wide.csv,"section=identity, measure=IDENTITY_ATTESTED",haskala_value,primary
+id.IDENTITY_ATTESTED.modern.n,identity IDENTITY_ATTESTED (modern): count,220,results/loc/section5/cross_period_wide.csv,"section=identity, measure=IDENTITY_ATTESTED",modern_n,primary
+id.IDENTITY_ATTESTED.modern.share,identity IDENTITY_ATTESTED (modern): share,0.6667,results/loc/section5/cross_period_wide.csv,"section=identity, measure=IDENTITY_ATTESTED",modern_value,primary
+id.COUNTEREXAMPLE.mikra.n,identity COUNTEREXAMPLE (mikra): count,22,results/loc/section5/cross_period_wide.csv,"section=identity, measure=COUNTEREXAMPLE",mikra_n,primary
+id.COUNTEREXAMPLE.mikra.share,identity COUNTEREXAMPLE (mikra): share,0.22,results/loc/section5/cross_period_wide.csv,"section=identity, measure=COUNTEREXAMPLE",mikra_value,primary
+id.COUNTEREXAMPLE.hazal.n,identity COUNTEREXAMPLE (hazal): count,25,results/loc/section5/cross_period_wide.csv,"section=identity, measure=COUNTEREXAMPLE",hazal_n,primary
+id.COUNTEREXAMPLE.hazal.share,identity COUNTEREXAMPLE (hazal): share,0.1238,results/loc/section5/cross_period_wide.csv,"section=identity, measure=COUNTEREXAMPLE",hazal_value,primary
+id.COUNTEREXAMPLE.medieval.n,identity COUNTEREXAMPLE (medieval): count,22,results/loc/section5/cross_period_wide.csv,"section=identity, measure=COUNTEREXAMPLE",medieval_n,primary
+id.COUNTEREXAMPLE.medieval.share,identity COUNTEREXAMPLE (medieval): share,0.1384,results/loc/section5/cross_period_wide.csv,"section=identity, measure=COUNTEREXAMPLE",medieval_value,primary
+id.COUNTEREXAMPLE.haskala.n,identity COUNTEREXAMPLE (haskala): count,35,results/loc/section5/cross_period_wide.csv,"section=identity, measure=COUNTEREXAMPLE",haskala_n,primary
+id.COUNTEREXAMPLE.haskala.share,identity COUNTEREXAMPLE (haskala): share,0.1643,results/loc/section5/cross_period_wide.csv,"section=identity, measure=COUNTEREXAMPLE",haskala_value,primary
+id.COUNTEREXAMPLE.modern.n,identity COUNTEREXAMPLE (modern): count,40,results/loc/section5/cross_period_wide.csv,"section=identity, measure=COUNTEREXAMPLE",modern_n,primary
+id.COUNTEREXAMPLE.modern.share,identity COUNTEREXAMPLE (modern): share,0.1212,results/loc/section5/cross_period_wide.csv,"section=identity, measure=COUNTEREXAMPLE",modern_value,primary
+id.NOT_TESTABLE.mikra.n,identity NOT_TESTABLE (mikra): count,39,results/loc/section5/cross_period_wide.csv,"section=identity, measure=NOT_TESTABLE",mikra_n,primary
+id.NOT_TESTABLE.mikra.share,identity NOT_TESTABLE (mikra): share,0.39,results/loc/section5/cross_period_wide.csv,"section=identity, measure=NOT_TESTABLE",mikra_value,primary
+id.NOT_TESTABLE.hazal.n,identity NOT_TESTABLE (hazal): count,74,results/loc/section5/cross_period_wide.csv,"section=identity, measure=NOT_TESTABLE",hazal_n,primary
+id.NOT_TESTABLE.hazal.share,identity NOT_TESTABLE (hazal): share,0.3663,results/loc/section5/cross_period_wide.csv,"section=identity, measure=NOT_TESTABLE",hazal_value,primary
+id.NOT_TESTABLE.medieval.n,identity NOT_TESTABLE (medieval): count,53,results/loc/section5/cross_period_wide.csv,"section=identity, measure=NOT_TESTABLE",medieval_n,primary
+id.NOT_TESTABLE.medieval.share,identity NOT_TESTABLE (medieval): share,0.3333,results/loc/section5/cross_period_wide.csv,"section=identity, measure=NOT_TESTABLE",medieval_value,primary
+id.NOT_TESTABLE.haskala.n,identity NOT_TESTABLE (haskala): count,49,results/loc/section5/cross_period_wide.csv,"section=identity, measure=NOT_TESTABLE",haskala_n,primary
+id.NOT_TESTABLE.haskala.share,identity NOT_TESTABLE (haskala): share,0.23,results/loc/section5/cross_period_wide.csv,"section=identity, measure=NOT_TESTABLE",haskala_value,primary
+id.NOT_TESTABLE.modern.n,identity NOT_TESTABLE (modern): count,70,results/loc/section5/cross_period_wide.csv,"section=identity, measure=NOT_TESTABLE",modern_n,primary
+id.NOT_TESTABLE.modern.share,identity NOT_TESTABLE (modern): share,0.2121,results/loc/section5/cross_period_wide.csv,"section=identity, measure=NOT_TESTABLE",modern_value,primary
+id.al_as_b_IDENTITY_ATTESTED.mikra.n,identity al_as_b_IDENTITY_ATTESTED (mikra): count,41,results/loc/section5/cross_period_wide.csv,"section=identity, measure=al_as_b_IDENTITY_ATTESTED",mikra_n,primary
+id.al_as_b_IDENTITY_ATTESTED.mikra.share,identity al_as_b_IDENTITY_ATTESTED (mikra): share,0.41,results/loc/section5/cross_period_wide.csv,"section=identity, measure=al_as_b_IDENTITY_ATTESTED",mikra_value,primary
+id.al_as_b_IDENTITY_ATTESTED.hazal.n,identity al_as_b_IDENTITY_ATTESTED (hazal): count,105,results/loc/section5/cross_period_wide.csv,"section=identity, measure=al_as_b_IDENTITY_ATTESTED",hazal_n,primary
+id.al_as_b_IDENTITY_ATTESTED.hazal.share,identity al_as_b_IDENTITY_ATTESTED (hazal): share,0.5198,results/loc/section5/cross_period_wide.csv,"section=identity, measure=al_as_b_IDENTITY_ATTESTED",hazal_value,primary
+id.al_as_b_IDENTITY_ATTESTED.medieval.n,identity al_as_b_IDENTITY_ATTESTED (medieval): count,86,results/loc/section5/cross_period_wide.csv,"section=identity, measure=al_as_b_IDENTITY_ATTESTED",medieval_n,primary
+id.al_as_b_IDENTITY_ATTESTED.medieval.share,identity al_as_b_IDENTITY_ATTESTED (medieval): share,0.5409,results/loc/section5/cross_period_wide.csv,"section=identity, measure=al_as_b_IDENTITY_ATTESTED",medieval_value,primary
+id.al_as_b_IDENTITY_ATTESTED.haskala.n,identity al_as_b_IDENTITY_ATTESTED (haskala): count,134,results/loc/section5/cross_period_wide.csv,"section=identity, measure=al_as_b_IDENTITY_ATTESTED",haskala_n,primary
+id.al_as_b_IDENTITY_ATTESTED.haskala.share,identity al_as_b_IDENTITY_ATTESTED (haskala): share,0.6291,results/loc/section5/cross_period_wide.csv,"section=identity, measure=al_as_b_IDENTITY_ATTESTED",haskala_value,primary
+id.al_as_b_IDENTITY_ATTESTED.modern.n,identity al_as_b_IDENTITY_ATTESTED (modern): count,221,results/loc/section5/cross_period_wide.csv,"section=identity, measure=al_as_b_IDENTITY_ATTESTED",modern_n,primary
+id.al_as_b_IDENTITY_ATTESTED.modern.share,identity al_as_b_IDENTITY_ATTESTED (modern): share,0.6697,results/loc/section5/cross_period_wide.csv,"section=identity, measure=al_as_b_IDENTITY_ATTESTED",modern_value,primary
+id.al_as_b_COUNTEREXAMPLE.mikra.n,identity al_as_b_COUNTEREXAMPLE (mikra): count,20,results/loc/section5/cross_period_wide.csv,"section=identity, measure=al_as_b_COUNTEREXAMPLE",mikra_n,primary
+id.al_as_b_COUNTEREXAMPLE.mikra.share,identity al_as_b_COUNTEREXAMPLE (mikra): share,0.2,results/loc/section5/cross_period_wide.csv,"section=identity, measure=al_as_b_COUNTEREXAMPLE",mikra_value,primary
+id.al_as_b_COUNTEREXAMPLE.hazal.n,identity al_as_b_COUNTEREXAMPLE (hazal): count,23,results/loc/section5/cross_period_wide.csv,"section=identity, measure=al_as_b_COUNTEREXAMPLE",hazal_n,primary
+id.al_as_b_COUNTEREXAMPLE.hazal.share,identity al_as_b_COUNTEREXAMPLE (hazal): share,0.1139,results/loc/section5/cross_period_wide.csv,"section=identity, measure=al_as_b_COUNTEREXAMPLE",hazal_value,primary
+id.al_as_b_COUNTEREXAMPLE.medieval.n,identity al_as_b_COUNTEREXAMPLE (medieval): count,20,results/loc/section5/cross_period_wide.csv,"section=identity, measure=al_as_b_COUNTEREXAMPLE",medieval_n,primary
+id.al_as_b_COUNTEREXAMPLE.medieval.share,identity al_as_b_COUNTEREXAMPLE (medieval): share,0.1258,results/loc/section5/cross_period_wide.csv,"section=identity, measure=al_as_b_COUNTEREXAMPLE",medieval_value,primary
+id.al_as_b_COUNTEREXAMPLE.haskala.n,identity al_as_b_COUNTEREXAMPLE (haskala): count,30,results/loc/section5/cross_period_wide.csv,"section=identity, measure=al_as_b_COUNTEREXAMPLE",haskala_n,primary
+id.al_as_b_COUNTEREXAMPLE.haskala.share,identity al_as_b_COUNTEREXAMPLE (haskala): share,0.1408,results/loc/section5/cross_period_wide.csv,"section=identity, measure=al_as_b_COUNTEREXAMPLE",haskala_value,primary
+id.al_as_b_COUNTEREXAMPLE.modern.n,identity al_as_b_COUNTEREXAMPLE (modern): count,39,results/loc/section5/cross_period_wide.csv,"section=identity, measure=al_as_b_COUNTEREXAMPLE",modern_n,primary
+id.al_as_b_COUNTEREXAMPLE.modern.share,identity al_as_b_COUNTEREXAMPLE (modern): share,0.1182,results/loc/section5/cross_period_wide.csv,"section=identity, measure=al_as_b_COUNTEREXAMPLE",modern_value,primary
+id.al_as_b_NOT_TESTABLE.mikra.n,identity al_as_b_NOT_TESTABLE (mikra): count,39,results/loc/section5/cross_period_wide.csv,"section=identity, measure=al_as_b_NOT_TESTABLE",mikra_n,primary
+id.al_as_b_NOT_TESTABLE.mikra.share,identity al_as_b_NOT_TESTABLE (mikra): share,0.39,results/loc/section5/cross_period_wide.csv,"section=identity, measure=al_as_b_NOT_TESTABLE",mikra_value,primary
+id.al_as_b_NOT_TESTABLE.hazal.n,identity al_as_b_NOT_TESTABLE (hazal): count,74,results/loc/section5/cross_period_wide.csv,"section=identity, measure=al_as_b_NOT_TESTABLE",hazal_n,primary
+id.al_as_b_NOT_TESTABLE.hazal.share,identity al_as_b_NOT_TESTABLE (hazal): share,0.3663,results/loc/section5/cross_period_wide.csv,"section=identity, measure=al_as_b_NOT_TESTABLE",hazal_value,primary
+id.al_as_b_NOT_TESTABLE.medieval.n,identity al_as_b_NOT_TESTABLE (medieval): count,53,results/loc/section5/cross_period_wide.csv,"section=identity, measure=al_as_b_NOT_TESTABLE",medieval_n,primary
+id.al_as_b_NOT_TESTABLE.medieval.share,identity al_as_b_NOT_TESTABLE (medieval): share,0.3333,results/loc/section5/cross_period_wide.csv,"section=identity, measure=al_as_b_NOT_TESTABLE",medieval_value,primary
+id.al_as_b_NOT_TESTABLE.haskala.n,identity al_as_b_NOT_TESTABLE (haskala): count,49,results/loc/section5/cross_period_wide.csv,"section=identity, measure=al_as_b_NOT_TESTABLE",haskala_n,primary
+id.al_as_b_NOT_TESTABLE.haskala.share,identity al_as_b_NOT_TESTABLE (haskala): share,0.23,results/loc/section5/cross_period_wide.csv,"section=identity, measure=al_as_b_NOT_TESTABLE",haskala_value,primary
+id.al_as_b_NOT_TESTABLE.modern.n,identity al_as_b_NOT_TESTABLE (modern): count,70,results/loc/section5/cross_period_wide.csv,"section=identity, measure=al_as_b_NOT_TESTABLE",modern_n,primary
+id.al_as_b_NOT_TESTABLE.modern.share,identity al_as_b_NOT_TESTABLE (modern): share,0.2121,results/loc/section5/cross_period_wide.csv,"section=identity, measure=al_as_b_NOT_TESTABLE",modern_value,primary
+id.attested_shares_B.mikra.n,identity attested_shares_B (mikra): count,22,results/loc/section5/cross_period_wide.csv,"section=identity, measure=attested_shares_B",mikra_n,primary
+id.attested_shares_B.mikra.share,identity attested_shares_B (mikra): share,0.5641,results/loc/section5/cross_period_wide.csv,"section=identity, measure=attested_shares_B",mikra_value,primary
+id.attested_shares_B.hazal.n,identity attested_shares_B (hazal): count,86,results/loc/section5/cross_period_wide.csv,"section=identity, measure=attested_shares_B",hazal_n,primary
+id.attested_shares_B.hazal.share,identity attested_shares_B (hazal): share,0.835,results/loc/section5/cross_period_wide.csv,"section=identity, measure=attested_shares_B",hazal_value,primary
+id.attested_shares_B.medieval.n,identity attested_shares_B (medieval): count,75,results/loc/section5/cross_period_wide.csv,"section=identity, measure=attested_shares_B",medieval_n,primary
+id.attested_shares_B.medieval.share,identity attested_shares_B (medieval): share,0.8929,results/loc/section5/cross_period_wide.csv,"section=identity, measure=attested_shares_B",medieval_value,primary
+id.attested_shares_B.haskala.n,identity attested_shares_B (haskala): count,106,results/loc/section5/cross_period_wide.csv,"section=identity, measure=attested_shares_B",haskala_n,primary
+id.attested_shares_B.haskala.share,identity attested_shares_B (haskala): share,0.8217,results/loc/section5/cross_period_wide.csv,"section=identity, measure=attested_shares_B",haskala_value,primary
+id.attested_shares_B.modern.n,identity attested_shares_B (modern): count,182,results/loc/section5/cross_period_wide.csv,"section=identity, measure=attested_shares_B",modern_n,primary
+id.attested_shares_B.modern.share,identity attested_shares_B (modern): share,0.8273,results/loc/section5/cross_period_wide.csv,"section=identity, measure=attested_shares_B",modern_value,primary
+id.attested_shares_MIN.mikra.n,identity attested_shares_MIN (mikra): count,19,results/loc/section5/cross_period_wide.csv,"section=identity, measure=attested_shares_MIN",mikra_n,primary
+id.attested_shares_MIN.mikra.share,identity attested_shares_MIN (mikra): share,0.4872,results/loc/section5/cross_period_wide.csv,"section=identity, measure=attested_shares_MIN",mikra_value,primary
+id.attested_shares_MIN.hazal.n,identity attested_shares_MIN (hazal): count,54,results/loc/section5/cross_period_wide.csv,"section=identity, measure=attested_shares_MIN",hazal_n,primary
+id.attested_shares_MIN.hazal.share,identity attested_shares_MIN (hazal): share,0.5243,results/loc/section5/cross_period_wide.csv,"section=identity, measure=attested_shares_MIN",hazal_value,primary
+id.attested_shares_MIN.medieval.n,identity attested_shares_MIN (medieval): count,44,results/loc/section5/cross_period_wide.csv,"section=identity, measure=attested_shares_MIN",medieval_n,primary
+id.attested_shares_MIN.medieval.share,identity attested_shares_MIN (medieval): share,0.5238,results/loc/section5/cross_period_wide.csv,"section=identity, measure=attested_shares_MIN",medieval_value,primary
+id.attested_shares_MIN.haskala.n,identity attested_shares_MIN (haskala): count,66,results/loc/section5/cross_period_wide.csv,"section=identity, measure=attested_shares_MIN",haskala_n,primary
+id.attested_shares_MIN.haskala.share,identity attested_shares_MIN (haskala): share,0.5116,results/loc/section5/cross_period_wide.csv,"section=identity, measure=attested_shares_MIN",haskala_value,primary
+id.attested_shares_MIN.modern.n,identity attested_shares_MIN (modern): count,141,results/loc/section5/cross_period_wide.csv,"section=identity, measure=attested_shares_MIN",modern_n,primary
+id.attested_shares_MIN.modern.share,identity attested_shares_MIN (modern): share,0.6409,results/loc/section5/cross_period_wide.csv,"section=identity, measure=attested_shares_MIN",modern_value,primary
+id.attested_shares_B_or_MIN.mikra.n,identity attested_shares_B_or_MIN (mikra): count,33,results/loc/section5/cross_period_wide.csv,"section=identity, measure=attested_shares_B_or_MIN",mikra_n,primary
+id.attested_shares_B_or_MIN.mikra.share,identity attested_shares_B_or_MIN (mikra): share,0.8462,results/loc/section5/cross_period_wide.csv,"section=identity, measure=attested_shares_B_or_MIN",mikra_value,primary
+id.attested_shares_B_or_MIN.hazal.n,identity attested_shares_B_or_MIN (hazal): count,95,results/loc/section5/cross_period_wide.csv,"section=identity, measure=attested_shares_B_or_MIN",hazal_n,primary
+id.attested_shares_B_or_MIN.hazal.share,identity attested_shares_B_or_MIN (hazal): share,0.9223,results/loc/section5/cross_period_wide.csv,"section=identity, measure=attested_shares_B_or_MIN",hazal_value,primary
+id.attested_shares_B_or_MIN.medieval.n,identity attested_shares_B_or_MIN (medieval): count,81,results/loc/section5/cross_period_wide.csv,"section=identity, measure=attested_shares_B_or_MIN",medieval_n,primary
+id.attested_shares_B_or_MIN.medieval.share,identity attested_shares_B_or_MIN (medieval): share,0.9643,results/loc/section5/cross_period_wide.csv,"section=identity, measure=attested_shares_B_or_MIN",medieval_value,primary
+id.attested_shares_B_or_MIN.haskala.n,identity attested_shares_B_or_MIN (haskala): count,115,results/loc/section5/cross_period_wide.csv,"section=identity, measure=attested_shares_B_or_MIN",haskala_n,primary
+id.attested_shares_B_or_MIN.haskala.share,identity attested_shares_B_or_MIN (haskala): share,0.8915,results/loc/section5/cross_period_wide.csv,"section=identity, measure=attested_shares_B_or_MIN",haskala_value,primary
+id.attested_shares_B_or_MIN.modern.n,identity attested_shares_B_or_MIN (modern): count,205,results/loc/section5/cross_period_wide.csv,"section=identity, measure=attested_shares_B_or_MIN",modern_n,primary
+id.attested_shares_B_or_MIN.modern.share,identity attested_shares_B_or_MIN (modern): share,0.9318,results/loc/section5/cross_period_wide.csv,"section=identity, measure=attested_shares_B_or_MIN",modern_value,primary
+id.attested_other_family_only.mikra.n,identity attested_other_family_only (mikra): count,6,results/loc/section5/cross_period_wide.csv,"section=identity, measure=attested_other_family_only",mikra_n,primary
+id.attested_other_family_only.mikra.share,identity attested_other_family_only (mikra): share,0.1538,results/loc/section5/cross_period_wide.csv,"section=identity, measure=attested_other_family_only",mikra_value,primary
+id.attested_other_family_only.hazal.n,identity attested_other_family_only (hazal): count,8,results/loc/section5/cross_period_wide.csv,"section=identity, measure=attested_other_family_only",hazal_n,primary
+id.attested_other_family_only.hazal.share,identity attested_other_family_only (hazal): share,0.0777,results/loc/section5/cross_period_wide.csv,"section=identity, measure=attested_other_family_only",hazal_value,primary
+id.attested_other_family_only.medieval.n,identity attested_other_family_only (medieval): count,3,results/loc/section5/cross_period_wide.csv,"section=identity, measure=attested_other_family_only",medieval_n,primary
+id.attested_other_family_only.medieval.share,identity attested_other_family_only (medieval): share,0.0357,results/loc/section5/cross_period_wide.csv,"section=identity, measure=attested_other_family_only",medieval_value,primary
+id.attested_other_family_only.haskala.n,identity attested_other_family_only (haskala): count,14,results/loc/section5/cross_period_wide.csv,"section=identity, measure=attested_other_family_only",haskala_n,primary
+id.attested_other_family_only.haskala.share,identity attested_other_family_only (haskala): share,0.1085,results/loc/section5/cross_period_wide.csv,"section=identity, measure=attested_other_family_only",haskala_value,primary
+id.attested_other_family_only.modern.n,identity attested_other_family_only (modern): count,15,results/loc/section5/cross_period_wide.csv,"section=identity, measure=attested_other_family_only",modern_n,primary
+id.attested_other_family_only.modern.share,identity attested_other_family_only (modern): share,0.0682,results/loc/section5/cross_period_wide.csv,"section=identity, measure=attested_other_family_only",modern_value,primary
+expl.m2_IDENTITY_ATTESTED.mikra.n,exploratory identity m2_IDENTITY_ATTESTED (mikra): count,19,results/loc/section5/cross_period_wide.csv,"section=identity_m, measure=m2_IDENTITY_ATTESTED",mikra_n,exploratory
+expl.m2_IDENTITY_ATTESTED.mikra.share,exploratory identity m2_IDENTITY_ATTESTED (mikra): share,0.19,results/loc/section5/cross_period_wide.csv,"section=identity_m, measure=m2_IDENTITY_ATTESTED",mikra_value,exploratory
+expl.m2_IDENTITY_ATTESTED.hazal.n,exploratory identity m2_IDENTITY_ATTESTED (hazal): count,72,results/loc/section5/cross_period_wide.csv,"section=identity_m, measure=m2_IDENTITY_ATTESTED",hazal_n,exploratory
+expl.m2_IDENTITY_ATTESTED.hazal.share,exploratory identity m2_IDENTITY_ATTESTED (hazal): share,0.3564,results/loc/section5/cross_period_wide.csv,"section=identity_m, measure=m2_IDENTITY_ATTESTED",hazal_value,exploratory
+expl.m2_IDENTITY_ATTESTED.medieval.n,exploratory identity m2_IDENTITY_ATTESTED (medieval): count,63,results/loc/section5/cross_period_wide.csv,"section=identity_m, measure=m2_IDENTITY_ATTESTED",medieval_n,exploratory
+expl.m2_IDENTITY_ATTESTED.medieval.share,exploratory identity m2_IDENTITY_ATTESTED (medieval): share,0.3962,results/loc/section5/cross_period_wide.csv,"section=identity_m, measure=m2_IDENTITY_ATTESTED",medieval_value,exploratory
+expl.m2_IDENTITY_ATTESTED.haskala.n,exploratory identity m2_IDENTITY_ATTESTED (haskala): count,85,results/loc/section5/cross_period_wide.csv,"section=identity_m, measure=m2_IDENTITY_ATTESTED",haskala_n,exploratory
+expl.m2_IDENTITY_ATTESTED.haskala.share,exploratory identity m2_IDENTITY_ATTESTED (haskala): share,0.3991,results/loc/section5/cross_period_wide.csv,"section=identity_m, measure=m2_IDENTITY_ATTESTED",haskala_value,exploratory
+expl.m2_IDENTITY_ATTESTED.modern.n,exploratory identity m2_IDENTITY_ATTESTED (modern): count,170,results/loc/section5/cross_period_wide.csv,"section=identity_m, measure=m2_IDENTITY_ATTESTED",modern_n,exploratory
+expl.m2_IDENTITY_ATTESTED.modern.share,exploratory identity m2_IDENTITY_ATTESTED (modern): share,0.5152,results/loc/section5/cross_period_wide.csv,"section=identity_m, measure=m2_IDENTITY_ATTESTED",modern_value,exploratory
+expl.m2_COUNTEREXAMPLE.mikra.n,exploratory identity m2_COUNTEREXAMPLE (mikra): count,5,results/loc/section5/cross_period_wide.csv,"section=identity_m, measure=m2_COUNTEREXAMPLE",mikra_n,exploratory
+expl.m2_COUNTEREXAMPLE.mikra.share,exploratory identity m2_COUNTEREXAMPLE (mikra): share,0.05,results/loc/section5/cross_period_wide.csv,"section=identity_m, measure=m2_COUNTEREXAMPLE",mikra_value,exploratory
+expl.m2_COUNTEREXAMPLE.hazal.n,exploratory identity m2_COUNTEREXAMPLE (hazal): count,11,results/loc/section5/cross_period_wide.csv,"section=identity_m, measure=m2_COUNTEREXAMPLE",hazal_n,exploratory
+expl.m2_COUNTEREXAMPLE.hazal.share,exploratory identity m2_COUNTEREXAMPLE (hazal): share,0.0545,results/loc/section5/cross_period_wide.csv,"section=identity_m, measure=m2_COUNTEREXAMPLE",hazal_value,exploratory
+expl.m2_COUNTEREXAMPLE.medieval.n,exploratory identity m2_COUNTEREXAMPLE (medieval): count,9,results/loc/section5/cross_period_wide.csv,"section=identity_m, measure=m2_COUNTEREXAMPLE",medieval_n,exploratory
+expl.m2_COUNTEREXAMPLE.medieval.share,exploratory identity m2_COUNTEREXAMPLE (medieval): share,0.0566,results/loc/section5/cross_period_wide.csv,"section=identity_m, measure=m2_COUNTEREXAMPLE",medieval_value,exploratory
+expl.m2_COUNTEREXAMPLE.haskala.n,exploratory identity m2_COUNTEREXAMPLE (haskala): count,10,results/loc/section5/cross_period_wide.csv,"section=identity_m, measure=m2_COUNTEREXAMPLE",haskala_n,exploratory
+expl.m2_COUNTEREXAMPLE.haskala.share,exploratory identity m2_COUNTEREXAMPLE (haskala): share,0.0469,results/loc/section5/cross_period_wide.csv,"section=identity_m, measure=m2_COUNTEREXAMPLE",haskala_value,exploratory
+expl.m2_COUNTEREXAMPLE.modern.n,exploratory identity m2_COUNTEREXAMPLE (modern): count,19,results/loc/section5/cross_period_wide.csv,"section=identity_m, measure=m2_COUNTEREXAMPLE",modern_n,exploratory
+expl.m2_COUNTEREXAMPLE.modern.share,exploratory identity m2_COUNTEREXAMPLE (modern): share,0.0576,results/loc/section5/cross_period_wide.csv,"section=identity_m, measure=m2_COUNTEREXAMPLE",modern_value,exploratory
+expl.m2_NOT_TESTABLE.mikra.n,exploratory identity m2_NOT_TESTABLE (mikra): count,76,results/loc/section5/cross_period_wide.csv,"section=identity_m, measure=m2_NOT_TESTABLE",mikra_n,exploratory
+expl.m2_NOT_TESTABLE.mikra.share,exploratory identity m2_NOT_TESTABLE (mikra): share,0.76,results/loc/section5/cross_period_wide.csv,"section=identity_m, measure=m2_NOT_TESTABLE",mikra_value,exploratory
+expl.m2_NOT_TESTABLE.hazal.n,exploratory identity m2_NOT_TESTABLE (hazal): count,119,results/loc/section5/cross_period_wide.csv,"section=identity_m, measure=m2_NOT_TESTABLE",hazal_n,exploratory
+expl.m2_NOT_TESTABLE.hazal.share,exploratory identity m2_NOT_TESTABLE (hazal): share,0.5891,results/loc/section5/cross_period_wide.csv,"section=identity_m, measure=m2_NOT_TESTABLE",hazal_value,exploratory
+expl.m2_NOT_TESTABLE.medieval.n,exploratory identity m2_NOT_TESTABLE (medieval): count,87,results/loc/section5/cross_period_wide.csv,"section=identity_m, measure=m2_NOT_TESTABLE",medieval_n,exploratory
+expl.m2_NOT_TESTABLE.medieval.share,exploratory identity m2_NOT_TESTABLE (medieval): share,0.5472,results/loc/section5/cross_period_wide.csv,"section=identity_m, measure=m2_NOT_TESTABLE",medieval_value,exploratory
+expl.m2_NOT_TESTABLE.haskala.n,exploratory identity m2_NOT_TESTABLE (haskala): count,118,results/loc/section5/cross_period_wide.csv,"section=identity_m, measure=m2_NOT_TESTABLE",haskala_n,exploratory
+expl.m2_NOT_TESTABLE.haskala.share,exploratory identity m2_NOT_TESTABLE (haskala): share,0.554,results/loc/section5/cross_period_wide.csv,"section=identity_m, measure=m2_NOT_TESTABLE",haskala_value,exploratory
+expl.m2_NOT_TESTABLE.modern.n,exploratory identity m2_NOT_TESTABLE (modern): count,141,results/loc/section5/cross_period_wide.csv,"section=identity_m, measure=m2_NOT_TESTABLE",modern_n,exploratory
+expl.m2_NOT_TESTABLE.modern.share,exploratory identity m2_NOT_TESTABLE (modern): share,0.4273,results/loc/section5/cross_period_wide.csv,"section=identity_m, measure=m2_NOT_TESTABLE",modern_value,exploratory
+expl.m3_IDENTITY_ATTESTED.mikra.n,exploratory identity m3_IDENTITY_ATTESTED (mikra): count,12,results/loc/section5/cross_period_wide.csv,"section=identity_m, measure=m3_IDENTITY_ATTESTED",mikra_n,exploratory
+expl.m3_IDENTITY_ATTESTED.mikra.share,exploratory identity m3_IDENTITY_ATTESTED (mikra): share,0.12,results/loc/section5/cross_period_wide.csv,"section=identity_m, measure=m3_IDENTITY_ATTESTED",mikra_value,exploratory
+expl.m3_IDENTITY_ATTESTED.hazal.n,exploratory identity m3_IDENTITY_ATTESTED (hazal): count,57,results/loc/section5/cross_period_wide.csv,"section=identity_m, measure=m3_IDENTITY_ATTESTED",hazal_n,exploratory
+expl.m3_IDENTITY_ATTESTED.hazal.share,exploratory identity m3_IDENTITY_ATTESTED (hazal): share,0.2822,results/loc/section5/cross_period_wide.csv,"section=identity_m, measure=m3_IDENTITY_ATTESTED",hazal_value,exploratory
+expl.m3_IDENTITY_ATTESTED.medieval.n,exploratory identity m3_IDENTITY_ATTESTED (medieval): count,46,results/loc/section5/cross_period_wide.csv,"section=identity_m, measure=m3_IDENTITY_ATTESTED",medieval_n,exploratory
+expl.m3_IDENTITY_ATTESTED.medieval.share,exploratory identity m3_IDENTITY_ATTESTED (medieval): share,0.2893,results/loc/section5/cross_period_wide.csv,"section=identity_m, measure=m3_IDENTITY_ATTESTED",medieval_value,exploratory
+expl.m3_IDENTITY_ATTESTED.haskala.n,exploratory identity m3_IDENTITY_ATTESTED (haskala): count,73,results/loc/section5/cross_period_wide.csv,"section=identity_m, measure=m3_IDENTITY_ATTESTED",haskala_n,exploratory
+expl.m3_IDENTITY_ATTESTED.haskala.share,exploratory identity m3_IDENTITY_ATTESTED (haskala): share,0.3427,results/loc/section5/cross_period_wide.csv,"section=identity_m, measure=m3_IDENTITY_ATTESTED",haskala_value,exploratory
+expl.m3_IDENTITY_ATTESTED.modern.n,exploratory identity m3_IDENTITY_ATTESTED (modern): count,149,results/loc/section5/cross_period_wide.csv,"section=identity_m, measure=m3_IDENTITY_ATTESTED",modern_n,exploratory
+expl.m3_IDENTITY_ATTESTED.modern.share,exploratory identity m3_IDENTITY_ATTESTED (modern): share,0.4515,results/loc/section5/cross_period_wide.csv,"section=identity_m, measure=m3_IDENTITY_ATTESTED",modern_value,exploratory
+expl.m3_COUNTEREXAMPLE.mikra.n,exploratory identity m3_COUNTEREXAMPLE (mikra): count,1,results/loc/section5/cross_period_wide.csv,"section=identity_m, measure=m3_COUNTEREXAMPLE",mikra_n,exploratory
+expl.m3_COUNTEREXAMPLE.mikra.share,exploratory identity m3_COUNTEREXAMPLE (mikra): share,0.01,results/loc/section5/cross_period_wide.csv,"section=identity_m, measure=m3_COUNTEREXAMPLE",mikra_value,exploratory
+expl.m3_COUNTEREXAMPLE.hazal.n,exploratory identity m3_COUNTEREXAMPLE (hazal): count,8,results/loc/section5/cross_period_wide.csv,"section=identity_m, measure=m3_COUNTEREXAMPLE",hazal_n,exploratory
+expl.m3_COUNTEREXAMPLE.hazal.share,exploratory identity m3_COUNTEREXAMPLE (hazal): share,0.0396,results/loc/section5/cross_period_wide.csv,"section=identity_m, measure=m3_COUNTEREXAMPLE",hazal_value,exploratory
+expl.m3_COUNTEREXAMPLE.medieval.n,exploratory identity m3_COUNTEREXAMPLE (medieval): count,7,results/loc/section5/cross_period_wide.csv,"section=identity_m, measure=m3_COUNTEREXAMPLE",medieval_n,exploratory
+expl.m3_COUNTEREXAMPLE.medieval.share,exploratory identity m3_COUNTEREXAMPLE (medieval): share,0.044,results/loc/section5/cross_period_wide.csv,"section=identity_m, measure=m3_COUNTEREXAMPLE",medieval_value,exploratory
+expl.m3_COUNTEREXAMPLE.haskala.n,exploratory identity m3_COUNTEREXAMPLE (haskala): count,1,results/loc/section5/cross_period_wide.csv,"section=identity_m, measure=m3_COUNTEREXAMPLE",haskala_n,exploratory
+expl.m3_COUNTEREXAMPLE.haskala.share,exploratory identity m3_COUNTEREXAMPLE (haskala): share,0.0047,results/loc/section5/cross_period_wide.csv,"section=identity_m, measure=m3_COUNTEREXAMPLE",haskala_value,exploratory
+expl.m3_COUNTEREXAMPLE.modern.n,exploratory identity m3_COUNTEREXAMPLE (modern): count,5,results/loc/section5/cross_period_wide.csv,"section=identity_m, measure=m3_COUNTEREXAMPLE",modern_n,exploratory
+expl.m3_COUNTEREXAMPLE.modern.share,exploratory identity m3_COUNTEREXAMPLE (modern): share,0.0152,results/loc/section5/cross_period_wide.csv,"section=identity_m, measure=m3_COUNTEREXAMPLE",modern_value,exploratory
+expl.m3_NOT_TESTABLE.mikra.n,exploratory identity m3_NOT_TESTABLE (mikra): count,87,results/loc/section5/cross_period_wide.csv,"section=identity_m, measure=m3_NOT_TESTABLE",mikra_n,exploratory
+expl.m3_NOT_TESTABLE.mikra.share,exploratory identity m3_NOT_TESTABLE (mikra): share,0.87,results/loc/section5/cross_period_wide.csv,"section=identity_m, measure=m3_NOT_TESTABLE",mikra_value,exploratory
+expl.m3_NOT_TESTABLE.hazal.n,exploratory identity m3_NOT_TESTABLE (hazal): count,137,results/loc/section5/cross_period_wide.csv,"section=identity_m, measure=m3_NOT_TESTABLE",hazal_n,exploratory
+expl.m3_NOT_TESTABLE.hazal.share,exploratory identity m3_NOT_TESTABLE (hazal): share,0.6782,results/loc/section5/cross_period_wide.csv,"section=identity_m, measure=m3_NOT_TESTABLE",hazal_value,exploratory
+expl.m3_NOT_TESTABLE.medieval.n,exploratory identity m3_NOT_TESTABLE (medieval): count,106,results/loc/section5/cross_period_wide.csv,"section=identity_m, measure=m3_NOT_TESTABLE",medieval_n,exploratory
+expl.m3_NOT_TESTABLE.medieval.share,exploratory identity m3_NOT_TESTABLE (medieval): share,0.6667,results/loc/section5/cross_period_wide.csv,"section=identity_m, measure=m3_NOT_TESTABLE",medieval_value,exploratory
+expl.m3_NOT_TESTABLE.haskala.n,exploratory identity m3_NOT_TESTABLE (haskala): count,139,results/loc/section5/cross_period_wide.csv,"section=identity_m, measure=m3_NOT_TESTABLE",haskala_n,exploratory
+expl.m3_NOT_TESTABLE.haskala.share,exploratory identity m3_NOT_TESTABLE (haskala): share,0.6526,results/loc/section5/cross_period_wide.csv,"section=identity_m, measure=m3_NOT_TESTABLE",haskala_value,exploratory
+expl.m3_NOT_TESTABLE.modern.n,exploratory identity m3_NOT_TESTABLE (modern): count,176,results/loc/section5/cross_period_wide.csv,"section=identity_m, measure=m3_NOT_TESTABLE",modern_n,exploratory
+expl.m3_NOT_TESTABLE.modern.share,exploratory identity m3_NOT_TESTABLE (modern): share,0.5333,results/loc/section5/cross_period_wide.csv,"section=identity_m, measure=m3_NOT_TESTABLE",modern_value,exploratory
+expl.dominant_SAME.mikra.n,exploratory identity dominant_SAME (mikra): count,27,results/loc/section5/cross_period_wide.csv,"section=identity_m, measure=dominant_SAME",mikra_n,exploratory
+expl.dominant_SAME.mikra.share,exploratory identity dominant_SAME (mikra): share,0.27,results/loc/section5/cross_period_wide.csv,"section=identity_m, measure=dominant_SAME",mikra_value,exploratory
+expl.dominant_SAME.hazal.n,exploratory identity dominant_SAME (hazal): count,53,results/loc/section5/cross_period_wide.csv,"section=identity_m, measure=dominant_SAME",hazal_n,exploratory
+expl.dominant_SAME.hazal.share,exploratory identity dominant_SAME (hazal): share,0.2624,results/loc/section5/cross_period_wide.csv,"section=identity_m, measure=dominant_SAME",hazal_value,exploratory
+expl.dominant_SAME.medieval.n,exploratory identity dominant_SAME (medieval): count,53,results/loc/section5/cross_period_wide.csv,"section=identity_m, measure=dominant_SAME",medieval_n,exploratory
+expl.dominant_SAME.medieval.share,exploratory identity dominant_SAME (medieval): share,0.3333,results/loc/section5/cross_period_wide.csv,"section=identity_m, measure=dominant_SAME",medieval_value,exploratory
+expl.dominant_SAME.haskala.n,exploratory identity dominant_SAME (haskala): count,80,results/loc/section5/cross_period_wide.csv,"section=identity_m, measure=dominant_SAME",haskala_n,exploratory
+expl.dominant_SAME.haskala.share,exploratory identity dominant_SAME (haskala): share,0.3756,results/loc/section5/cross_period_wide.csv,"section=identity_m, measure=dominant_SAME",haskala_value,exploratory
+expl.dominant_SAME.modern.n,exploratory identity dominant_SAME (modern): count,157,results/loc/section5/cross_period_wide.csv,"section=identity_m, measure=dominant_SAME",modern_n,exploratory
+expl.dominant_SAME.modern.share,exploratory identity dominant_SAME (modern): share,0.4758,results/loc/section5/cross_period_wide.csv,"section=identity_m, measure=dominant_SAME",modern_value,exploratory
+expl.dominant_DIFFERENT.mikra.n,exploratory identity dominant_DIFFERENT (mikra): count,34,results/loc/section5/cross_period_wide.csv,"section=identity_m, measure=dominant_DIFFERENT",mikra_n,exploratory
+expl.dominant_DIFFERENT.mikra.share,exploratory identity dominant_DIFFERENT (mikra): share,0.34,results/loc/section5/cross_period_wide.csv,"section=identity_m, measure=dominant_DIFFERENT",mikra_value,exploratory
+expl.dominant_DIFFERENT.hazal.n,exploratory identity dominant_DIFFERENT (hazal): count,75,results/loc/section5/cross_period_wide.csv,"section=identity_m, measure=dominant_DIFFERENT",hazal_n,exploratory
+expl.dominant_DIFFERENT.hazal.share,exploratory identity dominant_DIFFERENT (hazal): share,0.3713,results/loc/section5/cross_period_wide.csv,"section=identity_m, measure=dominant_DIFFERENT",hazal_value,exploratory
+expl.dominant_DIFFERENT.medieval.n,exploratory identity dominant_DIFFERENT (medieval): count,53,results/loc/section5/cross_period_wide.csv,"section=identity_m, measure=dominant_DIFFERENT",medieval_n,exploratory
+expl.dominant_DIFFERENT.medieval.share,exploratory identity dominant_DIFFERENT (medieval): share,0.3333,results/loc/section5/cross_period_wide.csv,"section=identity_m, measure=dominant_DIFFERENT",medieval_value,exploratory
+expl.dominant_DIFFERENT.haskala.n,exploratory identity dominant_DIFFERENT (haskala): count,84,results/loc/section5/cross_period_wide.csv,"section=identity_m, measure=dominant_DIFFERENT",haskala_n,exploratory
+expl.dominant_DIFFERENT.haskala.share,exploratory identity dominant_DIFFERENT (haskala): share,0.3944,results/loc/section5/cross_period_wide.csv,"section=identity_m, measure=dominant_DIFFERENT",haskala_value,exploratory
+expl.dominant_DIFFERENT.modern.n,exploratory identity dominant_DIFFERENT (modern): count,103,results/loc/section5/cross_period_wide.csv,"section=identity_m, measure=dominant_DIFFERENT",modern_n,exploratory
+expl.dominant_DIFFERENT.modern.share,exploratory identity dominant_DIFFERENT (modern): share,0.3121,results/loc/section5/cross_period_wide.csv,"section=identity_m, measure=dominant_DIFFERENT",modern_value,exploratory
+expl.counterexamples_not_ce_at_m2.mikra.n,exploratory identity counterexamples_not_ce_at_m2 (mikra): count,21,results/loc/section5/cross_period_wide.csv,"section=identity_m, measure=counterexamples_not_ce_at_m2",mikra_n,exploratory
+expl.counterexamples_not_ce_at_m2.hazal.n,exploratory identity counterexamples_not_ce_at_m2 (hazal): count,22,results/loc/section5/cross_period_wide.csv,"section=identity_m, measure=counterexamples_not_ce_at_m2",hazal_n,exploratory
+expl.counterexamples_not_ce_at_m2.medieval.n,exploratory identity counterexamples_not_ce_at_m2 (medieval): count,22,results/loc/section5/cross_period_wide.csv,"section=identity_m, measure=counterexamples_not_ce_at_m2",medieval_n,exploratory
+expl.counterexamples_not_ce_at_m2.haskala.n,exploratory identity counterexamples_not_ce_at_m2 (haskala): count,33,results/loc/section5/cross_period_wide.csv,"section=identity_m, measure=counterexamples_not_ce_at_m2",haskala_n,exploratory
+expl.counterexamples_not_ce_at_m2.modern.n,exploratory identity counterexamples_not_ce_at_m2 (modern): count,34,results/loc/section5/cross_period_wide.csv,"section=identity_m, measure=counterexamples_not_ce_at_m2",modern_n,exploratory
+expl.counterexamples_single_instance_frame.mikra.n,exploratory identity counterexamples_single_instance_frame (mikra): count,18,results/loc/section5/cross_period_wide.csv,"section=identity_m, measure=counterexamples_single_instance_frame",mikra_n,exploratory
+expl.counterexamples_single_instance_frame.hazal.n,exploratory identity counterexamples_single_instance_frame (hazal): count,15,results/loc/section5/cross_period_wide.csv,"section=identity_m, measure=counterexamples_single_instance_frame",hazal_n,exploratory
+expl.counterexamples_single_instance_frame.medieval.n,exploratory identity counterexamples_single_instance_frame (medieval): count,18,results/loc/section5/cross_period_wide.csv,"section=identity_m, measure=counterexamples_single_instance_frame",medieval_n,exploratory
+expl.counterexamples_single_instance_frame.haskala.n,exploratory identity counterexamples_single_instance_frame (haskala): count,32,results/loc/section5/cross_period_wide.csv,"section=identity_m, measure=counterexamples_single_instance_frame",haskala_n,exploratory
+expl.counterexamples_single_instance_frame.modern.n,exploratory identity counterexamples_single_instance_frame (modern): count,34,results/loc/section5/cross_period_wide.csv,"section=identity_m, measure=counterexamples_single_instance_frame",modern_n,exploratory
+expl.strong_decided_keys.mikra.n,exploratory strong-first strong_decided_keys (mikra): count,131,results/loc/section5/cross_period_wide.csv,"section=strong_first, measure=strong_decided_keys",mikra_n,exploratory
+expl.strong_decided_keys.hazal.n,exploratory strong-first strong_decided_keys (hazal): count,249,results/loc/section5/cross_period_wide.csv,"section=strong_first, measure=strong_decided_keys",hazal_n,exploratory
+expl.strong_decided_keys.medieval.n,exploratory strong-first strong_decided_keys (medieval): count,194,results/loc/section5/cross_period_wide.csv,"section=strong_first, measure=strong_decided_keys",medieval_n,exploratory
+expl.strong_decided_keys.haskala.n,exploratory strong-first strong_decided_keys (haskala): count,270,results/loc/section5/cross_period_wide.csv,"section=strong_first, measure=strong_decided_keys",haskala_n,exploratory
+expl.strong_decided_keys.modern.n,exploratory strong-first strong_decided_keys (modern): count,416,results/loc/section5/cross_period_wide.csv,"section=strong_first, measure=strong_decided_keys",modern_n,exploratory
+expl.contrary_to_paper_keys.mikra.n,exploratory strong-first contrary_to_paper_keys (mikra): count,98,results/loc/section5/cross_period_wide.csv,"section=strong_first, measure=contrary_to_paper_keys",mikra_n,exploratory
+expl.contrary_to_paper_keys.hazal.n,exploratory strong-first contrary_to_paper_keys (hazal): count,185,results/loc/section5/cross_period_wide.csv,"section=strong_first, measure=contrary_to_paper_keys",hazal_n,exploratory
+expl.contrary_to_paper_keys.medieval.n,exploratory strong-first contrary_to_paper_keys (medieval): count,150,results/loc/section5/cross_period_wide.csv,"section=strong_first, measure=contrary_to_paper_keys",medieval_n,exploratory
+expl.contrary_to_paper_keys.haskala.n,exploratory strong-first contrary_to_paper_keys (haskala): count,201,results/loc/section5/cross_period_wide.csv,"section=strong_first, measure=contrary_to_paper_keys",haskala_n,exploratory
+expl.contrary_to_paper_keys.modern.n,exploratory strong-first contrary_to_paper_keys (modern): count,281,results/loc/section5/cross_period_wide.csv,"section=strong_first, measure=contrary_to_paper_keys",modern_n,exploratory
+expl.contrary_weak_only.mikra.n,exploratory strong-first contrary_weak_only (mikra): count,33,results/loc/section5/cross_period_wide.csv,"section=strong_first, measure=contrary_weak_only",mikra_n,exploratory
+expl.contrary_weak_only.hazal.n,exploratory strong-first contrary_weak_only (hazal): count,39,results/loc/section5/cross_period_wide.csv,"section=strong_first, measure=contrary_weak_only",hazal_n,exploratory
+expl.contrary_weak_only.medieval.n,exploratory strong-first contrary_weak_only (medieval): count,29,results/loc/section5/cross_period_wide.csv,"section=strong_first, measure=contrary_weak_only",medieval_n,exploratory
+expl.contrary_weak_only.haskala.n,exploratory strong-first contrary_weak_only (haskala): count,39,results/loc/section5/cross_period_wide.csv,"section=strong_first, measure=contrary_weak_only",haskala_n,exploratory
+expl.contrary_weak_only.modern.n,exploratory strong-first contrary_weak_only (modern): count,53,results/loc/section5/cross_period_wide.csv,"section=strong_first, measure=contrary_weak_only",modern_n,exploratory
+expl.contrary_single_instance.mikra.n,exploratory strong-first contrary_single_instance (mikra): count,39,results/loc/section5/cross_period_wide.csv,"section=strong_first, measure=contrary_single_instance",mikra_n,exploratory
+expl.contrary_single_instance.hazal.n,exploratory strong-first contrary_single_instance (hazal): count,47,results/loc/section5/cross_period_wide.csv,"section=strong_first, measure=contrary_single_instance",hazal_n,exploratory
+expl.contrary_single_instance.medieval.n,exploratory strong-first contrary_single_instance (medieval): count,48,results/loc/section5/cross_period_wide.csv,"section=strong_first, measure=contrary_single_instance",medieval_n,exploratory
+expl.contrary_single_instance.haskala.n,exploratory strong-first contrary_single_instance (haskala): count,59,results/loc/section5/cross_period_wide.csv,"section=strong_first, measure=contrary_single_instance",haskala_n,exploratory
+expl.contrary_single_instance.modern.n,exploratory strong-first contrary_single_instance (modern): count,65,results/loc/section5/cross_period_wide.csv,"section=strong_first, measure=contrary_single_instance",modern_n,exploratory
+expl.agree_strong_on_strong_decided.mikra.share,exploratory strong-first agree_strong_on_strong_decided (mikra): share,0.3817,results/loc/section5/cross_period_wide.csv,"section=strong_first, measure=agree_strong_on_strong_decided",mikra_value,exploratory
+expl.agree_strong_on_strong_decided.hazal.share,exploratory strong-first agree_strong_on_strong_decided (hazal): share,0.3213,results/loc/section5/cross_period_wide.csv,"section=strong_first, measure=agree_strong_on_strong_decided",hazal_value,exploratory
+expl.agree_strong_on_strong_decided.medieval.share,exploratory strong-first agree_strong_on_strong_decided (medieval): share,0.2887,results/loc/section5/cross_period_wide.csv,"section=strong_first, measure=agree_strong_on_strong_decided",medieval_value,exploratory
+expl.agree_strong_on_strong_decided.haskala.share,exploratory strong-first agree_strong_on_strong_decided (haskala): share,0.3444,results/loc/section5/cross_period_wide.csv,"section=strong_first, measure=agree_strong_on_strong_decided",haskala_value,exploratory
+expl.agree_strong_on_strong_decided.modern.share,exploratory strong-first agree_strong_on_strong_decided (modern): share,0.4087,results/loc/section5/cross_period_wide.csv,"section=strong_first, measure=agree_strong_on_strong_decided",modern_value,exploratory
+expl.agree_all_rules_on_strong_decided.mikra.share,exploratory strong-first agree_all_rules_on_strong_decided (mikra): share,0.313,results/loc/section5/cross_period_wide.csv,"section=strong_first, measure=agree_all_rules_on_strong_decided",mikra_value,exploratory
+expl.agree_all_rules_on_strong_decided.hazal.share,exploratory strong-first agree_all_rules_on_strong_decided (hazal): share,0.3012,results/loc/section5/cross_period_wide.csv,"section=strong_first, measure=agree_all_rules_on_strong_decided",hazal_value,exploratory
+expl.agree_all_rules_on_strong_decided.medieval.share,exploratory strong-first agree_all_rules_on_strong_decided (medieval): share,0.2887,results/loc/section5/cross_period_wide.csv,"section=strong_first, measure=agree_all_rules_on_strong_decided",medieval_value,exploratory
+expl.agree_all_rules_on_strong_decided.haskala.share,exploratory strong-first agree_all_rules_on_strong_decided (haskala): share,0.2963,results/loc/section5/cross_period_wide.csv,"section=strong_first, measure=agree_all_rules_on_strong_decided",haskala_value,exploratory
+expl.agree_all_rules_on_strong_decided.modern.share,exploratory strong-first agree_all_rules_on_strong_decided (modern): share,0.3702,results/loc/section5/cross_period_wide.csv,"section=strong_first, measure=agree_all_rules_on_strong_decided",modern_value,exploratory
+out.UNDETERMINED.mikra.ci95,instance outcome UNDETERMINED (mikra): Wilson 95% CI,"[0.6817, 0.6982]",results/loc/section5/cross_period.csv,"corpus=mikra, view=full, section=outcome, measure=UNDETERMINED","ci95_low, ci95_high",primary
+out.decided_A_or_B.mikra.ci95,instance outcome decided_A_or_B (mikra): Wilson 95% CI,"[0.2378, 0.2532]",results/loc/section5/cross_period.csv,"corpus=mikra, view=full, section=outcome, measure=decided_A_or_B","ci95_low, ci95_high",primary
+out.UNDETERMINED.hazal.ci95,instance outcome UNDETERMINED (hazal): Wilson 95% CI,"[0.7871, 0.7911]",results/loc/section5/cross_period.csv,"corpus=hazal, view=full, section=outcome, measure=UNDETERMINED","ci95_low, ci95_high",primary
+out.decided_A_or_B.hazal.ci95,instance outcome decided_A_or_B (hazal): Wilson 95% CI,"[0.1702, 0.1739]",results/loc/section5/cross_period.csv,"corpus=hazal, view=full, section=outcome, measure=decided_A_or_B","ci95_low, ci95_high",primary
+out.UNDETERMINED.medieval.ci95,instance outcome UNDETERMINED (medieval): Wilson 95% CI,"[0.8012, 0.8066]",results/loc/section5/cross_period.csv,"corpus=medieval, view=full, section=outcome, measure=UNDETERMINED","ci95_low, ci95_high",primary
+out.decided_A_or_B.medieval.ci95,instance outcome decided_A_or_B (medieval): Wilson 95% CI,"[0.1485, 0.1535]",results/loc/section5/cross_period.csv,"corpus=medieval, view=full, section=outcome, measure=decided_A_or_B","ci95_low, ci95_high",primary
+out.UNDETERMINED.haskala.ci95,instance outcome UNDETERMINED (haskala): Wilson 95% CI,"[0.7264, 0.7315]",results/loc/section5/cross_period.csv,"corpus=haskala, view=full, section=outcome, measure=UNDETERMINED","ci95_low, ci95_high",primary
+out.decided_A_or_B.haskala.ci95,instance outcome decided_A_or_B (haskala): Wilson 95% CI,"[0.2075, 0.2121]",results/loc/section5/cross_period.csv,"corpus=haskala, view=full, section=outcome, measure=decided_A_or_B","ci95_low, ci95_high",primary
+out.UNDETERMINED.modern.ci95,instance outcome UNDETERMINED (modern): Wilson 95% CI,"[0.693, 0.6943]",results/loc/section5/cross_period.csv,"corpus=modern, view=full, section=outcome, measure=UNDETERMINED","ci95_low, ci95_high",primary
+out.decided_A_or_B.modern.ci95,instance outcome decided_A_or_B (modern): Wilson 95% CI,"[0.2232, 0.2243]",results/loc/section5/cross_period.csv,"corpus=modern, view=full, section=outcome, measure=decided_A_or_B","ci95_low, ci95_high",primary
+conf.mikra.comparable,paper-comparable keys (mikra),346,results/loc/section5/strong_classes.csv,"corpus=mikra, paper_comparable=true",count,primary
+conf.mikra.A->A,keys with paper class A and our class A (mikra),37,results/loc/section5/strong_classes.csv,"corpus=mikra, paper_comparable=true, paper_class=A, class=A",count (class = the primary all-rule class),primary
+conf.mikra.A->A/B,keys with paper class A and our class A/B (mikra),60,results/loc/section5/strong_classes.csv,"corpus=mikra, paper_comparable=true, paper_class=A, class=A/B",count (class = the primary all-rule class),primary
+conf.mikra.A->AMBIGUOUS,keys with paper class A and our class AMBIGUOUS (mikra),2,results/loc/section5/strong_classes.csv,"corpus=mikra, paper_comparable=true, paper_class=A, class=AMBIGUOUS",count (class = the primary all-rule class),primary
+conf.mikra.A->B,keys with paper class A and our class B (mikra),17,results/loc/section5/strong_classes.csv,"corpus=mikra, paper_comparable=true, paper_class=A, class=B",count (class = the primary all-rule class),primary
+conf.mikra.A->INSUFFICIENT_EVIDENCE,keys with paper class A and our class INSUFFICIENT_EVIDENCE (mikra),89,results/loc/section5/strong_classes.csv,"corpus=mikra, paper_comparable=true, paper_class=A, class=INSUFFICIENT_EVIDENCE",count (class = the primary all-rule class),primary
+conf.mikra.A->NON_LOCATIVE,keys with paper class A and our class NON_LOCATIVE (mikra),3,results/loc/section5/strong_classes.csv,"corpus=mikra, paper_comparable=true, paper_class=A, class=NON_LOCATIVE",count (class = the primary all-rule class),primary
+conf.mikra.A/B->A,keys with paper class A/B and our class A (mikra),12,results/loc/section5/strong_classes.csv,"corpus=mikra, paper_comparable=true, paper_class=A/B, class=A",count (class = the primary all-rule class),primary
+conf.mikra.A/B->A/B,keys with paper class A/B and our class A/B (mikra),21,results/loc/section5/strong_classes.csv,"corpus=mikra, paper_comparable=true, paper_class=A/B, class=A/B",count (class = the primary all-rule class),primary
+conf.mikra.A/B->AMBIGUOUS,keys with paper class A/B and our class AMBIGUOUS (mikra),2,results/loc/section5/strong_classes.csv,"corpus=mikra, paper_comparable=true, paper_class=A/B, class=AMBIGUOUS",count (class = the primary all-rule class),primary
+conf.mikra.A/B->B,keys with paper class A/B and our class B (mikra),6,results/loc/section5/strong_classes.csv,"corpus=mikra, paper_comparable=true, paper_class=A/B, class=B",count (class = the primary all-rule class),primary
+conf.mikra.A/B->INSUFFICIENT_EVIDENCE,keys with paper class A/B and our class INSUFFICIENT_EVIDENCE (mikra),20,results/loc/section5/strong_classes.csv,"corpus=mikra, paper_comparable=true, paper_class=A/B, class=INSUFFICIENT_EVIDENCE",count (class = the primary all-rule class),primary
+conf.mikra.A/B->NON_LOCATIVE,keys with paper class A/B and our class NON_LOCATIVE (mikra),1,results/loc/section5/strong_classes.csv,"corpus=mikra, paper_comparable=true, paper_class=A/B, class=NON_LOCATIVE",count (class = the primary all-rule class),primary
+conf.mikra.B->A,keys with paper class B and our class A (mikra),9,results/loc/section5/strong_classes.csv,"corpus=mikra, paper_comparable=true, paper_class=B, class=A",count (class = the primary all-rule class),primary
+conf.mikra.B->A/B,keys with paper class B and our class A/B (mikra),12,results/loc/section5/strong_classes.csv,"corpus=mikra, paper_comparable=true, paper_class=B, class=A/B",count (class = the primary all-rule class),primary
+conf.mikra.B->AMBIGUOUS,keys with paper class B and our class AMBIGUOUS (mikra),1,results/loc/section5/strong_classes.csv,"corpus=mikra, paper_comparable=true, paper_class=B, class=AMBIGUOUS",count (class = the primary all-rule class),primary
+conf.mikra.B->B,keys with paper class B and our class B (mikra),12,results/loc/section5/strong_classes.csv,"corpus=mikra, paper_comparable=true, paper_class=B, class=B",count (class = the primary all-rule class),primary
+conf.mikra.B->INSUFFICIENT_EVIDENCE,keys with paper class B and our class INSUFFICIENT_EVIDENCE (mikra),41,results/loc/section5/strong_classes.csv,"corpus=mikra, paper_comparable=true, paper_class=B, class=INSUFFICIENT_EVIDENCE",count (class = the primary all-rule class),primary
+conf.mikra.B->NON_LOCATIVE,keys with paper class B and our class NON_LOCATIVE (mikra),1,results/loc/section5/strong_classes.csv,"corpus=mikra, paper_comparable=true, paper_class=B, class=NON_LOCATIVE",count (class = the primary all-rule class),primary
+conf.hazal.comparable,paper-comparable keys (hazal),622,results/loc/section5/strong_classes.csv,"corpus=hazal, paper_comparable=true",count,primary
+conf.hazal.A->A,keys with paper class A and our class A (hazal),53,results/loc/section5/strong_classes.csv,"corpus=hazal, paper_comparable=true, paper_class=A, class=A",count (class = the primary all-rule class),primary
+conf.hazal.A->A/B,keys with paper class A and our class A/B (hazal),108,results/loc/section5/strong_classes.csv,"corpus=hazal, paper_comparable=true, paper_class=A, class=A/B",count (class = the primary all-rule class),primary
+conf.hazal.A->AMBIGUOUS,keys with paper class A and our class AMBIGUOUS (hazal),6,results/loc/section5/strong_classes.csv,"corpus=hazal, paper_comparable=true, paper_class=A, class=AMBIGUOUS",count (class = the primary all-rule class),primary
+conf.hazal.A->B,keys with paper class A and our class B (hazal),20,results/loc/section5/strong_classes.csv,"corpus=hazal, paper_comparable=true, paper_class=A, class=B",count (class = the primary all-rule class),primary
+conf.hazal.A->INSUFFICIENT_EVIDENCE,keys with paper class A and our class INSUFFICIENT_EVIDENCE (hazal),173,results/loc/section5/strong_classes.csv,"corpus=hazal, paper_comparable=true, paper_class=A, class=INSUFFICIENT_EVIDENCE",count (class = the primary all-rule class),primary
+conf.hazal.A->NON_LOCATIVE,keys with paper class A and our class NON_LOCATIVE (hazal),12,results/loc/section5/strong_classes.csv,"corpus=hazal, paper_comparable=true, paper_class=A, class=NON_LOCATIVE",count (class = the primary all-rule class),primary
+conf.hazal.A/B->A,keys with paper class A/B and our class A (hazal),11,results/loc/section5/strong_classes.csv,"corpus=hazal, paper_comparable=true, paper_class=A/B, class=A",count (class = the primary all-rule class),primary
+conf.hazal.A/B->A/B,keys with paper class A/B and our class A/B (hazal),40,results/loc/section5/strong_classes.csv,"corpus=hazal, paper_comparable=true, paper_class=A/B, class=A/B",count (class = the primary all-rule class),primary
+conf.hazal.A/B->B,keys with paper class A/B and our class B (hazal),8,results/loc/section5/strong_classes.csv,"corpus=hazal, paper_comparable=true, paper_class=A/B, class=B",count (class = the primary all-rule class),primary
+conf.hazal.A/B->INSUFFICIENT_EVIDENCE,keys with paper class A/B and our class INSUFFICIENT_EVIDENCE (hazal),32,results/loc/section5/strong_classes.csv,"corpus=hazal, paper_comparable=true, paper_class=A/B, class=INSUFFICIENT_EVIDENCE",count (class = the primary all-rule class),primary
+conf.hazal.A/B->NON_LOCATIVE,keys with paper class A/B and our class NON_LOCATIVE (hazal),3,results/loc/section5/strong_classes.csv,"corpus=hazal, paper_comparable=true, paper_class=A/B, class=NON_LOCATIVE",count (class = the primary all-rule class),primary
+conf.hazal.B->A,keys with paper class B and our class A (hazal),18,results/loc/section5/strong_classes.csv,"corpus=hazal, paper_comparable=true, paper_class=B, class=A",count (class = the primary all-rule class),primary
+conf.hazal.B->A/B,keys with paper class B and our class A/B (hazal),39,results/loc/section5/strong_classes.csv,"corpus=hazal, paper_comparable=true, paper_class=B, class=A/B",count (class = the primary all-rule class),primary
+conf.hazal.B->AMBIGUOUS,keys with paper class B and our class AMBIGUOUS (hazal),1,results/loc/section5/strong_classes.csv,"corpus=hazal, paper_comparable=true, paper_class=B, class=AMBIGUOUS",count (class = the primary all-rule class),primary
+conf.hazal.B->B,keys with paper class B and our class B (hazal),20,results/loc/section5/strong_classes.csv,"corpus=hazal, paper_comparable=true, paper_class=B, class=B",count (class = the primary all-rule class),primary
+conf.hazal.B->INSUFFICIENT_EVIDENCE,keys with paper class B and our class INSUFFICIENT_EVIDENCE (hazal),72,results/loc/section5/strong_classes.csv,"corpus=hazal, paper_comparable=true, paper_class=B, class=INSUFFICIENT_EVIDENCE",count (class = the primary all-rule class),primary
+conf.hazal.B->NON_LOCATIVE,keys with paper class B and our class NON_LOCATIVE (hazal),6,results/loc/section5/strong_classes.csv,"corpus=hazal, paper_comparable=true, paper_class=B, class=NON_LOCATIVE",count (class = the primary all-rule class),primary
+conf.medieval.comparable,paper-comparable keys (medieval),522,results/loc/section5/strong_classes.csv,"corpus=medieval, paper_comparable=true",count,primary
+conf.medieval.A->A,keys with paper class A and our class A (medieval),46,results/loc/section5/strong_classes.csv,"corpus=medieval, paper_comparable=true, paper_class=A, class=A",count (class = the primary all-rule class),primary
+conf.medieval.A->A/B,keys with paper class A and our class A/B (medieval),84,results/loc/section5/strong_classes.csv,"corpus=medieval, paper_comparable=true, paper_class=A, class=A/B",count (class = the primary all-rule class),primary
+conf.medieval.A->AMBIGUOUS,keys with paper class A and our class AMBIGUOUS (medieval),4,results/loc/section5/strong_classes.csv,"corpus=medieval, paper_comparable=true, paper_class=A, class=AMBIGUOUS",count (class = the primary all-rule class),primary
+conf.medieval.A->B,keys with paper class A and our class B (medieval),16,results/loc/section5/strong_classes.csv,"corpus=medieval, paper_comparable=true, paper_class=A, class=B",count (class = the primary all-rule class),primary
+conf.medieval.A->INSUFFICIENT_EVIDENCE,keys with paper class A and our class INSUFFICIENT_EVIDENCE (medieval),141,results/loc/section5/strong_classes.csv,"corpus=medieval, paper_comparable=true, paper_class=A, class=INSUFFICIENT_EVIDENCE",count (class = the primary all-rule class),primary
+conf.medieval.A->NON_LOCATIVE,keys with paper class A and our class NON_LOCATIVE (medieval),7,results/loc/section5/strong_classes.csv,"corpus=medieval, paper_comparable=true, paper_class=A, class=NON_LOCATIVE",count (class = the primary all-rule class),primary
+conf.medieval.A/B->A,keys with paper class A/B and our class A (medieval),15,results/loc/section5/strong_classes.csv,"corpus=medieval, paper_comparable=true, paper_class=A/B, class=A",count (class = the primary all-rule class),primary
+conf.medieval.A/B->A/B,keys with paper class A/B and our class A/B (medieval),33,results/loc/section5/strong_classes.csv,"corpus=medieval, paper_comparable=true, paper_class=A/B, class=A/B",count (class = the primary all-rule class),primary
+conf.medieval.A/B->B,keys with paper class A/B and our class B (medieval),5,results/loc/section5/strong_classes.csv,"corpus=medieval, paper_comparable=true, paper_class=A/B, class=B",count (class = the primary all-rule class),primary
+conf.medieval.A/B->INSUFFICIENT_EVIDENCE,keys with paper class A/B and our class INSUFFICIENT_EVIDENCE (medieval),42,results/loc/section5/strong_classes.csv,"corpus=medieval, paper_comparable=true, paper_class=A/B, class=INSUFFICIENT_EVIDENCE",count (class = the primary all-rule class),primary
+conf.medieval.A/B->NON_LOCATIVE,keys with paper class A/B and our class NON_LOCATIVE (medieval),1,results/loc/section5/strong_classes.csv,"corpus=medieval, paper_comparable=true, paper_class=A/B, class=NON_LOCATIVE",count (class = the primary all-rule class),primary
+conf.medieval.B->A,keys with paper class B and our class A (medieval),23,results/loc/section5/strong_classes.csv,"corpus=medieval, paper_comparable=true, paper_class=B, class=A",count (class = the primary all-rule class),primary
+conf.medieval.B->A/B,keys with paper class B and our class A/B (medieval),27,results/loc/section5/strong_classes.csv,"corpus=medieval, paper_comparable=true, paper_class=B, class=A/B",count (class = the primary all-rule class),primary
+conf.medieval.B->AMBIGUOUS,keys with paper class B and our class AMBIGUOUS (medieval),2,results/loc/section5/strong_classes.csv,"corpus=medieval, paper_comparable=true, paper_class=B, class=AMBIGUOUS",count (class = the primary all-rule class),primary
+conf.medieval.B->B,keys with paper class B and our class B (medieval),9,results/loc/section5/strong_classes.csv,"corpus=medieval, paper_comparable=true, paper_class=B, class=B",count (class = the primary all-rule class),primary
+conf.medieval.B->INSUFFICIENT_EVIDENCE,keys with paper class B and our class INSUFFICIENT_EVIDENCE (medieval),62,results/loc/section5/strong_classes.csv,"corpus=medieval, paper_comparable=true, paper_class=B, class=INSUFFICIENT_EVIDENCE",count (class = the primary all-rule class),primary
+conf.medieval.B->NON_LOCATIVE,keys with paper class B and our class NON_LOCATIVE (medieval),5,results/loc/section5/strong_classes.csv,"corpus=medieval, paper_comparable=true, paper_class=B, class=NON_LOCATIVE",count (class = the primary all-rule class),primary
+conf.haskala.comparable,paper-comparable keys (haskala),656,results/loc/section5/strong_classes.csv,"corpus=haskala, paper_comparable=true",count,primary
+conf.haskala.A->A,keys with paper class A and our class A (haskala),66,results/loc/section5/strong_classes.csv,"corpus=haskala, paper_comparable=true, paper_class=A, class=A",count (class = the primary all-rule class),primary
+conf.haskala.A->A/B,keys with paper class A and our class A/B (haskala),115,results/loc/section5/strong_classes.csv,"corpus=haskala, paper_comparable=true, paper_class=A, class=A/B",count (class = the primary all-rule class),primary
+conf.haskala.A->AMBIGUOUS,keys with paper class A and our class AMBIGUOUS (haskala),3,results/loc/section5/strong_classes.csv,"corpus=haskala, paper_comparable=true, paper_class=A, class=AMBIGUOUS",count (class = the primary all-rule class),primary
+conf.haskala.A->B,keys with paper class A and our class B (haskala),24,results/loc/section5/strong_classes.csv,"corpus=haskala, paper_comparable=true, paper_class=A, class=B",count (class = the primary all-rule class),primary
+conf.haskala.A->INSUFFICIENT_EVIDENCE,keys with paper class A and our class INSUFFICIENT_EVIDENCE (haskala),188,results/loc/section5/strong_classes.csv,"corpus=haskala, paper_comparable=true, paper_class=A, class=INSUFFICIENT_EVIDENCE",count (class = the primary all-rule class),primary
+conf.haskala.A->NON_LOCATIVE,keys with paper class A and our class NON_LOCATIVE (haskala),9,results/loc/section5/strong_classes.csv,"corpus=haskala, paper_comparable=true, paper_class=A, class=NON_LOCATIVE",count (class = the primary all-rule class),primary
+conf.haskala.A/B->A,keys with paper class A/B and our class A (haskala),18,results/loc/section5/strong_classes.csv,"corpus=haskala, paper_comparable=true, paper_class=A/B, class=A",count (class = the primary all-rule class),primary
+conf.haskala.A/B->A/B,keys with paper class A/B and our class A/B (haskala),39,results/loc/section5/strong_classes.csv,"corpus=haskala, paper_comparable=true, paper_class=A/B, class=A/B",count (class = the primary all-rule class),primary
+conf.haskala.A/B->AMBIGUOUS,keys with paper class A/B and our class AMBIGUOUS (haskala),1,results/loc/section5/strong_classes.csv,"corpus=haskala, paper_comparable=true, paper_class=A/B, class=AMBIGUOUS",count (class = the primary all-rule class),primary
+conf.haskala.A/B->B,keys with paper class A/B and our class B (haskala),5,results/loc/section5/strong_classes.csv,"corpus=haskala, paper_comparable=true, paper_class=A/B, class=B",count (class = the primary all-rule class),primary
+conf.haskala.A/B->INSUFFICIENT_EVIDENCE,keys with paper class A/B and our class INSUFFICIENT_EVIDENCE (haskala),44,results/loc/section5/strong_classes.csv,"corpus=haskala, paper_comparable=true, paper_class=A/B, class=INSUFFICIENT_EVIDENCE",count (class = the primary all-rule class),primary
+conf.haskala.A/B->NON_LOCATIVE,keys with paper class A/B and our class NON_LOCATIVE (haskala),1,results/loc/section5/strong_classes.csv,"corpus=haskala, paper_comparable=true, paper_class=A/B, class=NON_LOCATIVE",count (class = the primary all-rule class),primary
+conf.haskala.B->A,keys with paper class B and our class A (haskala),22,results/loc/section5/strong_classes.csv,"corpus=haskala, paper_comparable=true, paper_class=B, class=A",count (class = the primary all-rule class),primary
+conf.haskala.B->A/B,keys with paper class B and our class A/B (haskala),40,results/loc/section5/strong_classes.csv,"corpus=haskala, paper_comparable=true, paper_class=B, class=A/B",count (class = the primary all-rule class),primary
+conf.haskala.B->AMBIGUOUS,keys with paper class B and our class AMBIGUOUS (haskala),3,results/loc/section5/strong_classes.csv,"corpus=haskala, paper_comparable=true, paper_class=B, class=AMBIGUOUS",count (class = the primary all-rule class),primary
+conf.haskala.B->B,keys with paper class B and our class B (haskala),19,results/loc/section5/strong_classes.csv,"corpus=haskala, paper_comparable=true, paper_class=B, class=B",count (class = the primary all-rule class),primary
+conf.haskala.B->INSUFFICIENT_EVIDENCE,keys with paper class B and our class INSUFFICIENT_EVIDENCE (haskala),53,results/loc/section5/strong_classes.csv,"corpus=haskala, paper_comparable=true, paper_class=B, class=INSUFFICIENT_EVIDENCE",count (class = the primary all-rule class),primary
+conf.haskala.B->NON_LOCATIVE,keys with paper class B and our class NON_LOCATIVE (haskala),6,results/loc/section5/strong_classes.csv,"corpus=haskala, paper_comparable=true, paper_class=B, class=NON_LOCATIVE",count (class = the primary all-rule class),primary
+conf.modern.comparable,paper-comparable keys (modern),962,results/loc/section5/strong_classes.csv,"corpus=modern, paper_comparable=true",count,primary
+conf.modern.A->A,keys with paper class A and our class A (modern),157,results/loc/section5/strong_classes.csv,"corpus=modern, paper_comparable=true, paper_class=A, class=A",count (class = the primary all-rule class),primary
+conf.modern.A->A/B,keys with paper class A and our class A/B (modern),165,results/loc/section5/strong_classes.csv,"corpus=modern, paper_comparable=true, paper_class=A, class=A/B",count (class = the primary all-rule class),primary
+conf.modern.A->AMBIGUOUS,keys with paper class A and our class AMBIGUOUS (modern),9,results/loc/section5/strong_classes.csv,"corpus=modern, paper_comparable=true, paper_class=A, class=AMBIGUOUS",count (class = the primary all-rule class),primary
+conf.modern.A->B,keys with paper class A and our class B (modern),34,results/loc/section5/strong_classes.csv,"corpus=modern, paper_comparable=true, paper_class=A, class=B",count (class = the primary all-rule class),primary
+conf.modern.A->INSUFFICIENT_EVIDENCE,keys with paper class A and our class INSUFFICIENT_EVIDENCE (modern),283,results/loc/section5/strong_classes.csv,"corpus=modern, paper_comparable=true, paper_class=A, class=INSUFFICIENT_EVIDENCE",count (class = the primary all-rule class),primary
+conf.modern.A->NON_LOCATIVE,keys with paper class A and our class NON_LOCATIVE (modern),13,results/loc/section5/strong_classes.csv,"corpus=modern, paper_comparable=true, paper_class=A, class=NON_LOCATIVE",count (class = the primary all-rule class),primary
+conf.modern.A/B->A,keys with paper class A/B and our class A (modern),25,results/loc/section5/strong_classes.csv,"corpus=modern, paper_comparable=true, paper_class=A/B, class=A",count (class = the primary all-rule class),primary
+conf.modern.A/B->A/B,keys with paper class A/B and our class A/B (modern),56,results/loc/section5/strong_classes.csv,"corpus=modern, paper_comparable=true, paper_class=A/B, class=A/B",count (class = the primary all-rule class),primary
+conf.modern.A/B->AMBIGUOUS,keys with paper class A/B and our class AMBIGUOUS (modern),2,results/loc/section5/strong_classes.csv,"corpus=modern, paper_comparable=true, paper_class=A/B, class=AMBIGUOUS",count (class = the primary all-rule class),primary
+conf.modern.A/B->B,keys with paper class A/B and our class B (modern),6,results/loc/section5/strong_classes.csv,"corpus=modern, paper_comparable=true, paper_class=A/B, class=B",count (class = the primary all-rule class),primary
+conf.modern.A/B->INSUFFICIENT_EVIDENCE,keys with paper class A/B and our class INSUFFICIENT_EVIDENCE (modern),46,results/loc/section5/strong_classes.csv,"corpus=modern, paper_comparable=true, paper_class=A/B, class=INSUFFICIENT_EVIDENCE",count (class = the primary all-rule class),primary
+conf.modern.A/B->NON_LOCATIVE,keys with paper class A/B and our class NON_LOCATIVE (modern),3,results/loc/section5/strong_classes.csv,"corpus=modern, paper_comparable=true, paper_class=A/B, class=NON_LOCATIVE",count (class = the primary all-rule class),primary
+conf.modern.B->A,keys with paper class B and our class A (modern),33,results/loc/section5/strong_classes.csv,"corpus=modern, paper_comparable=true, paper_class=B, class=A",count (class = the primary all-rule class),primary
+conf.modern.B->A/B,keys with paper class B and our class A/B (modern),49,results/loc/section5/strong_classes.csv,"corpus=modern, paper_comparable=true, paper_class=B, class=A/B",count (class = the primary all-rule class),primary
+conf.modern.B->B,keys with paper class B and our class B (modern),13,results/loc/section5/strong_classes.csv,"corpus=modern, paper_comparable=true, paper_class=B, class=B",count (class = the primary all-rule class),primary
+conf.modern.B->INSUFFICIENT_EVIDENCE,keys with paper class B and our class INSUFFICIENT_EVIDENCE (modern),59,results/loc/section5/strong_classes.csv,"corpus=modern, paper_comparable=true, paper_class=B, class=INSUFFICIENT_EVIDENCE",count (class = the primary all-rule class),primary
+conf.modern.B->NON_LOCATIVE,keys with paper class B and our class NON_LOCATIVE (modern),9,results/loc/section5/strong_classes.csv,"corpus=modern, paper_comparable=true, paper_class=B, class=NON_LOCATIVE",count (class = the primary all-rule class),primary
+pab.mikra.entries,paper A/B entries (mikra),45,results/loc/section5/identity_paper_ab_entries.csv,corpus=mikra (rows = the 45 core A/B entries),count of rows,descriptive
+pab.mikra.IDENTITY_ATTESTED,"paper A/B entries, exact key, m1=IDENTITY_ATTESTED (mikra)",5,results/loc/section5/identity_paper_ab_entries.csv,corpus=mikra (rows = the 45 core A/B entries),count of m1=IDENTITY_ATTESTED,descriptive
+pab.mikra.COUNTEREXAMPLE,"paper A/B entries, exact key, m1=COUNTEREXAMPLE (mikra)",4,results/loc/section5/identity_paper_ab_entries.csv,corpus=mikra (rows = the 45 core A/B entries),count of m1=COUNTEREXAMPLE,descriptive
+pab.mikra.NOT_TESTABLE,"paper A/B entries, exact key, m1=NOT_TESTABLE (mikra)",36,results/loc/section5/identity_paper_ab_entries.csv,corpus=mikra (rows = the 45 core A/B entries),count of m1=NOT_TESTABLE,descriptive
+pab.mikra.testable,paper A/B entries testable at m1 (mikra),9,results/loc/section5/identity_paper_ab_entries.csv,corpus=mikra (rows = the 45 core A/B entries),"count of m1 in (IDENTITY_ATTESTED, COUNTEREXAMPLE)",descriptive
+pab.mikra.absent,paper A/B entries with no exact key in the data (mikra),10,results/loc/section5/identity_paper_ab_entries.csv,corpus=mikra (rows = the 45 core A/B entries),count of exact_key_present=false,descriptive
+pab.hazal.entries,paper A/B entries (hazal),45,results/loc/section5/identity_paper_ab_entries.csv,corpus=hazal (rows = the 45 core A/B entries),count of rows,descriptive
+pab.hazal.IDENTITY_ATTESTED,"paper A/B entries, exact key, m1=IDENTITY_ATTESTED (hazal)",20,results/loc/section5/identity_paper_ab_entries.csv,corpus=hazal (rows = the 45 core A/B entries),count of m1=IDENTITY_ATTESTED,descriptive
+pab.hazal.COUNTEREXAMPLE,"paper A/B entries, exact key, m1=COUNTEREXAMPLE (hazal)",3,results/loc/section5/identity_paper_ab_entries.csv,corpus=hazal (rows = the 45 core A/B entries),count of m1=COUNTEREXAMPLE,descriptive
+pab.hazal.NOT_TESTABLE,"paper A/B entries, exact key, m1=NOT_TESTABLE (hazal)",22,results/loc/section5/identity_paper_ab_entries.csv,corpus=hazal (rows = the 45 core A/B entries),count of m1=NOT_TESTABLE,descriptive
+pab.hazal.testable,paper A/B entries testable at m1 (hazal),23,results/loc/section5/identity_paper_ab_entries.csv,corpus=hazal (rows = the 45 core A/B entries),"count of m1 in (IDENTITY_ATTESTED, COUNTEREXAMPLE)",descriptive
+pab.hazal.absent,paper A/B entries with no exact key in the data (hazal),7,results/loc/section5/identity_paper_ab_entries.csv,corpus=hazal (rows = the 45 core A/B entries),count of exact_key_present=false,descriptive
+pab.medieval.entries,paper A/B entries (medieval),45,results/loc/section5/identity_paper_ab_entries.csv,corpus=medieval (rows = the 45 core A/B entries),count of rows,descriptive
+pab.medieval.IDENTITY_ATTESTED,"paper A/B entries, exact key, m1=IDENTITY_ATTESTED (medieval)",15,results/loc/section5/identity_paper_ab_entries.csv,corpus=medieval (rows = the 45 core A/B entries),count of m1=IDENTITY_ATTESTED,descriptive
+pab.medieval.COUNTEREXAMPLE,"paper A/B entries, exact key, m1=COUNTEREXAMPLE (medieval)",5,results/loc/section5/identity_paper_ab_entries.csv,corpus=medieval (rows = the 45 core A/B entries),count of m1=COUNTEREXAMPLE,descriptive
+pab.medieval.NOT_TESTABLE,"paper A/B entries, exact key, m1=NOT_TESTABLE (medieval)",25,results/loc/section5/identity_paper_ab_entries.csv,corpus=medieval (rows = the 45 core A/B entries),count of m1=NOT_TESTABLE,descriptive
+pab.medieval.testable,paper A/B entries testable at m1 (medieval),20,results/loc/section5/identity_paper_ab_entries.csv,corpus=medieval (rows = the 45 core A/B entries),"count of m1 in (IDENTITY_ATTESTED, COUNTEREXAMPLE)",descriptive
+pab.medieval.absent,paper A/B entries with no exact key in the data (medieval),7,results/loc/section5/identity_paper_ab_entries.csv,corpus=medieval (rows = the 45 core A/B entries),count of exact_key_present=false,descriptive
+pab.haskala.entries,paper A/B entries (haskala),45,results/loc/section5/identity_paper_ab_entries.csv,corpus=haskala (rows = the 45 core A/B entries),count of rows,descriptive
+pab.haskala.IDENTITY_ATTESTED,"paper A/B entries, exact key, m1=IDENTITY_ATTESTED (haskala)",27,results/loc/section5/identity_paper_ab_entries.csv,corpus=haskala (rows = the 45 core A/B entries),count of m1=IDENTITY_ATTESTED,descriptive
+pab.haskala.COUNTEREXAMPLE,"paper A/B entries, exact key, m1=COUNTEREXAMPLE (haskala)",3,results/loc/section5/identity_paper_ab_entries.csv,corpus=haskala (rows = the 45 core A/B entries),count of m1=COUNTEREXAMPLE,descriptive
+pab.haskala.NOT_TESTABLE,"paper A/B entries, exact key, m1=NOT_TESTABLE (haskala)",15,results/loc/section5/identity_paper_ab_entries.csv,corpus=haskala (rows = the 45 core A/B entries),count of m1=NOT_TESTABLE,descriptive
+pab.haskala.testable,paper A/B entries testable at m1 (haskala),30,results/loc/section5/identity_paper_ab_entries.csv,corpus=haskala (rows = the 45 core A/B entries),"count of m1 in (IDENTITY_ATTESTED, COUNTEREXAMPLE)",descriptive
+pab.haskala.absent,paper A/B entries with no exact key in the data (haskala),5,results/loc/section5/identity_paper_ab_entries.csv,corpus=haskala (rows = the 45 core A/B entries),count of exact_key_present=false,descriptive
+pab.modern.entries,paper A/B entries (modern),45,results/loc/section5/identity_paper_ab_entries.csv,corpus=modern (rows = the 45 core A/B entries),count of rows,descriptive
+pab.modern.IDENTITY_ATTESTED,"paper A/B entries, exact key, m1=IDENTITY_ATTESTED (modern)",31,results/loc/section5/identity_paper_ab_entries.csv,corpus=modern (rows = the 45 core A/B entries),count of m1=IDENTITY_ATTESTED,descriptive
+pab.modern.COUNTEREXAMPLE,"paper A/B entries, exact key, m1=COUNTEREXAMPLE (modern)",4,results/loc/section5/identity_paper_ab_entries.csv,corpus=modern (rows = the 45 core A/B entries),count of m1=COUNTEREXAMPLE,descriptive
+pab.modern.NOT_TESTABLE,"paper A/B entries, exact key, m1=NOT_TESTABLE (modern)",10,results/loc/section5/identity_paper_ab_entries.csv,corpus=modern (rows = the 45 core A/B entries),count of m1=NOT_TESTABLE,descriptive
+pab.modern.testable,paper A/B entries testable at m1 (modern),35,results/loc/section5/identity_paper_ab_entries.csv,corpus=modern (rows = the 45 core A/B entries),"count of m1 in (IDENTITY_ATTESTED, COUNTEREXAMPLE)",descriptive
+pab.modern.absent,paper A/B entries with no exact key in the data (modern),7,results/loc/section5/identity_paper_ab_entries.csv,corpus=modern (rows = the 45 core A/B entries),count of exact_key_present=false,descriptive
+base.mikra.A/B: Location PP (Frame A),share of ב or מן (mikra; A/B: Location PP (Frame A)),0.6146,results/loc/section5/base_rate_summary.csv,"corpus=mikra, grouping=paper_class, group=A/B: Location PP (Frame A)",share_B_or_MIN,descriptive
+base.mikra.A/B: Location PP (Frame A).ci95,Wilson 95% CI (mikra; A/B: Location PP (Frame A)),"[0.5146, 0.7057]",results/loc/section5/base_rate_summary.csv,"corpus=mikra, grouping=paper_class, group=A/B: Location PP (Frame A)","ci95_low, ci95_high",descriptive
+base.mikra.A/B: Location PP (Frame A).n_pp,role PPs (mikra; A/B: Location PP (Frame A)),96,results/loc/section5/base_rate_summary.csv,"corpus=mikra, grouping=paper_class, group=A/B: Location PP (Frame A)",n_pp,descriptive
+base.mikra.A/B: Locatum PP (Frame B),share of ב or מן (mikra; A/B: Locatum PP (Frame B)),0.5179,results/loc/section5/base_rate_summary.csv,"corpus=mikra, grouping=paper_class, group=A/B: Locatum PP (Frame B)",share_B_or_MIN,descriptive
+base.mikra.A/B: Locatum PP (Frame B).ci95,Wilson 95% CI (mikra; A/B: Locatum PP (Frame B)),"[0.3901, 0.6433]",results/loc/section5/base_rate_summary.csv,"corpus=mikra, grouping=paper_class, group=A/B: Locatum PP (Frame B)","ci95_low, ci95_high",descriptive
+base.mikra.A/B: Locatum PP (Frame B).n_pp,role PPs (mikra; A/B: Locatum PP (Frame B)),56,results/loc/section5/base_rate_summary.csv,"corpus=mikra, grouping=paper_class, group=A/B: Locatum PP (Frame B)",n_pp,descriptive
+base.mikra.A: Location PP (Frame A),share of ב or מן (mikra; A: Location PP (Frame A)),0.4598,results/loc/section5/base_rate_summary.csv,"corpus=mikra, grouping=paper_class, group=A: Location PP (Frame A)",share_B_or_MIN,descriptive
+base.mikra.A: Location PP (Frame A).ci95,Wilson 95% CI (mikra; A: Location PP (Frame A)),"[0.4269, 0.493]",results/loc/section5/base_rate_summary.csv,"corpus=mikra, grouping=paper_class, group=A: Location PP (Frame A)","ci95_low, ci95_high",descriptive
+base.mikra.A: Location PP (Frame A).n_pp,role PPs (mikra; A: Location PP (Frame A)),870,results/loc/section5/base_rate_summary.csv,"corpus=mikra, grouping=paper_class, group=A: Location PP (Frame A)",n_pp,descriptive
+base.mikra.B: Locatum PP (Frame B),share of ב or מן (mikra; B: Locatum PP (Frame B)),0.75,results/loc/section5/base_rate_summary.csv,"corpus=mikra, grouping=paper_class, group=B: Locatum PP (Frame B)",share_B_or_MIN,descriptive
+base.mikra.B: Locatum PP (Frame B).ci95,Wilson 95% CI (mikra; B: Locatum PP (Frame B)),"[0.5313, 0.8881]",results/loc/section5/base_rate_summary.csv,"corpus=mikra, grouping=paper_class, group=B: Locatum PP (Frame B)","ci95_low, ci95_high",descriptive
+base.mikra.B: Locatum PP (Frame B).n_pp,role PPs (mikra; B: Locatum PP (Frame B)),20,results/loc/section5/base_rate_summary.csv,"corpus=mikra, grouping=paper_class, group=B: Locatum PP (Frame B)",n_pp,descriptive
+base.hazal.A/B: Location PP (Frame A),share of ב or מן (hazal; A/B: Location PP (Frame A)),0.5616,results/loc/section5/base_rate_summary.csv,"corpus=hazal, grouping=paper_class, group=A/B: Location PP (Frame A)",share_B_or_MIN,descriptive
+base.hazal.A/B: Location PP (Frame A).ci95,Wilson 95% CI (hazal; A/B: Location PP (Frame A)),"[0.5211, 0.6014]",results/loc/section5/base_rate_summary.csv,"corpus=hazal, grouping=paper_class, group=A/B: Location PP (Frame A)","ci95_low, ci95_high",descriptive
+base.hazal.A/B: Location PP (Frame A).n_pp,role PPs (hazal; A/B: Location PP (Frame A)),584,results/loc/section5/base_rate_summary.csv,"corpus=hazal, grouping=paper_class, group=A/B: Location PP (Frame A)",n_pp,descriptive
+base.hazal.A/B: Locatum PP (Frame B),share of ב or מן (hazal; A/B: Locatum PP (Frame B)),0.6412,results/loc/section5/base_rate_summary.csv,"corpus=hazal, grouping=paper_class, group=A/B: Locatum PP (Frame B)",share_B_or_MIN,descriptive
+base.hazal.A/B: Locatum PP (Frame B).ci95,Wilson 95% CI (hazal; A/B: Locatum PP (Frame B)),"[0.5917, 0.6878]",results/loc/section5/base_rate_summary.csv,"corpus=hazal, grouping=paper_class, group=A/B: Locatum PP (Frame B)","ci95_low, ci95_high",descriptive
+base.hazal.A/B: Locatum PP (Frame B).n_pp,role PPs (hazal; A/B: Locatum PP (Frame B)),379,results/loc/section5/base_rate_summary.csv,"corpus=hazal, grouping=paper_class, group=A/B: Locatum PP (Frame B)",n_pp,descriptive
+base.hazal.A: Location PP (Frame A),share of ב or מן (hazal; A: Location PP (Frame A)),0.4181,results/loc/section5/base_rate_summary.csv,"corpus=hazal, grouping=paper_class, group=A: Location PP (Frame A)",share_B_or_MIN,descriptive
+base.hazal.A: Location PP (Frame A).ci95,Wilson 95% CI (hazal; A: Location PP (Frame A)),"[0.4064, 0.43]",results/loc/section5/base_rate_summary.csv,"corpus=hazal, grouping=paper_class, group=A: Location PP (Frame A)","ci95_low, ci95_high",descriptive
+base.hazal.A: Location PP (Frame A).n_pp,role PPs (hazal; A: Location PP (Frame A)),6737,results/loc/section5/base_rate_summary.csv,"corpus=hazal, grouping=paper_class, group=A: Location PP (Frame A)",n_pp,descriptive
+base.hazal.B: Locatum PP (Frame B),share of ב or מן (hazal; B: Locatum PP (Frame B)),0.6595,results/loc/section5/base_rate_summary.csv,"corpus=hazal, grouping=paper_class, group=B: Locatum PP (Frame B)",share_B_or_MIN,descriptive
+base.hazal.B: Locatum PP (Frame B).ci95,Wilson 95% CI (hazal; B: Locatum PP (Frame B)),"[0.6021, 0.7126]",results/loc/section5/base_rate_summary.csv,"corpus=hazal, grouping=paper_class, group=B: Locatum PP (Frame B)","ci95_low, ci95_high",descriptive
+base.hazal.B: Locatum PP (Frame B).n_pp,role PPs (hazal; B: Locatum PP (Frame B)),279,results/loc/section5/base_rate_summary.csv,"corpus=hazal, grouping=paper_class, group=B: Locatum PP (Frame B)",n_pp,descriptive
+base.medieval.A/B: Location PP (Frame A),share of ב or מן (medieval; A/B: Location PP (Frame A)),0.6193,results/loc/section5/base_rate_summary.csv,"corpus=medieval, grouping=paper_class, group=A/B: Location PP (Frame A)",share_B_or_MIN,descriptive
+base.medieval.A/B: Location PP (Frame A).ci95,Wilson 95% CI (medieval; A/B: Location PP (Frame A)),"[0.569, 0.6671]",results/loc/section5/base_rate_summary.csv,"corpus=medieval, grouping=paper_class, group=A/B: Location PP (Frame A)","ci95_low, ci95_high",descriptive
+base.medieval.A/B: Location PP (Frame A).n_pp,role PPs (medieval; A/B: Location PP (Frame A)),373,results/loc/section5/base_rate_summary.csv,"corpus=medieval, grouping=paper_class, group=A/B: Location PP (Frame A)",n_pp,descriptive
+base.medieval.A/B: Locatum PP (Frame B),share of ב or מן (medieval; A/B: Locatum PP (Frame B)),0.677,results/loc/section5/base_rate_summary.csv,"corpus=medieval, grouping=paper_class, group=A/B: Locatum PP (Frame B)",share_B_or_MIN,descriptive
+base.medieval.A/B: Locatum PP (Frame B).ci95,Wilson 95% CI (medieval; A/B: Locatum PP (Frame B)),"[0.6135, 0.7346]",results/loc/section5/base_rate_summary.csv,"corpus=medieval, grouping=paper_class, group=A/B: Locatum PP (Frame B)","ci95_low, ci95_high",descriptive
+base.medieval.A/B: Locatum PP (Frame B).n_pp,role PPs (medieval; A/B: Locatum PP (Frame B)),226,results/loc/section5/base_rate_summary.csv,"corpus=medieval, grouping=paper_class, group=A/B: Locatum PP (Frame B)",n_pp,descriptive
+base.medieval.A: Location PP (Frame A),share of ב or מן (medieval; A: Location PP (Frame A)),0.4293,results/loc/section5/base_rate_summary.csv,"corpus=medieval, grouping=paper_class, group=A: Location PP (Frame A)",share_B_or_MIN,descriptive
+base.medieval.A: Location PP (Frame A).ci95,Wilson 95% CI (medieval; A: Location PP (Frame A)),"[0.4103, 0.4485]",results/loc/section5/base_rate_summary.csv,"corpus=medieval, grouping=paper_class, group=A: Location PP (Frame A)","ci95_low, ci95_high",descriptive
+base.medieval.A: Location PP (Frame A).n_pp,role PPs (medieval; A: Location PP (Frame A)),2588,results/loc/section5/base_rate_summary.csv,"corpus=medieval, grouping=paper_class, group=A: Location PP (Frame A)",n_pp,descriptive
+base.medieval.B: Locatum PP (Frame B),share of ב or מן (medieval; B: Locatum PP (Frame B)),0.6807,results/loc/section5/base_rate_summary.csv,"corpus=medieval, grouping=paper_class, group=B: Locatum PP (Frame B)",share_B_or_MIN,descriptive
+base.medieval.B: Locatum PP (Frame B).ci95,Wilson 95% CI (medieval; B: Locatum PP (Frame B)),"[0.5924, 0.7577]",results/loc/section5/base_rate_summary.csv,"corpus=medieval, grouping=paper_class, group=B: Locatum PP (Frame B)","ci95_low, ci95_high",descriptive
+base.medieval.B: Locatum PP (Frame B).n_pp,role PPs (medieval; B: Locatum PP (Frame B)),119,results/loc/section5/base_rate_summary.csv,"corpus=medieval, grouping=paper_class, group=B: Locatum PP (Frame B)",n_pp,descriptive
+base.haskala.A/B: Location PP (Frame A),share of ב or מן (haskala; A/B: Location PP (Frame A)),0.5502,results/loc/section5/base_rate_summary.csv,"corpus=haskala, grouping=paper_class, group=A/B: Location PP (Frame A)",share_B_or_MIN,descriptive
+base.haskala.A/B: Location PP (Frame A).ci95,Wilson 95% CI (haskala; A/B: Location PP (Frame A)),"[0.5192, 0.5808]",results/loc/section5/base_rate_summary.csv,"corpus=haskala, grouping=paper_class, group=A/B: Location PP (Frame A)","ci95_low, ci95_high",descriptive
+base.haskala.A/B: Location PP (Frame A).n_pp,role PPs (haskala; A/B: Location PP (Frame A)),996,results/loc/section5/base_rate_summary.csv,"corpus=haskala, grouping=paper_class, group=A/B: Location PP (Frame A)",n_pp,descriptive
+base.haskala.A/B: Locatum PP (Frame B),share of ב or מן (haskala; A/B: Locatum PP (Frame B)),0.5329,results/loc/section5/base_rate_summary.csv,"corpus=haskala, grouping=paper_class, group=A/B: Locatum PP (Frame B)",share_B_or_MIN,descriptive
+base.haskala.A/B: Locatum PP (Frame B).ci95,Wilson 95% CI (haskala; A/B: Locatum PP (Frame B)),"[0.4946, 0.5709]",results/loc/section5/base_rate_summary.csv,"corpus=haskala, grouping=paper_class, group=A/B: Locatum PP (Frame B)","ci95_low, ci95_high",descriptive
+base.haskala.A/B: Locatum PP (Frame B).n_pp,role PPs (haskala; A/B: Locatum PP (Frame B)),653,results/loc/section5/base_rate_summary.csv,"corpus=haskala, grouping=paper_class, group=A/B: Locatum PP (Frame B)",n_pp,descriptive
+base.haskala.A: Location PP (Frame A),share of ב or מן (haskala; A: Location PP (Frame A)),0.4445,results/loc/section5/base_rate_summary.csv,"corpus=haskala, grouping=paper_class, group=A: Location PP (Frame A)",share_B_or_MIN,descriptive
+base.haskala.A: Location PP (Frame A).ci95,Wilson 95% CI (haskala; A: Location PP (Frame A)),"[0.4322, 0.457]",results/loc/section5/base_rate_summary.csv,"corpus=haskala, grouping=paper_class, group=A: Location PP (Frame A)","ci95_low, ci95_high",descriptive
+base.haskala.A: Location PP (Frame A).n_pp,role PPs (haskala; A: Location PP (Frame A)),6157,results/loc/section5/base_rate_summary.csv,"corpus=haskala, grouping=paper_class, group=A: Location PP (Frame A)",n_pp,descriptive
+base.haskala.B: Locatum PP (Frame B),share of ב or מן (haskala; B: Locatum PP (Frame B)),0.7967,results/loc/section5/base_rate_summary.csv,"corpus=haskala, grouping=paper_class, group=B: Locatum PP (Frame B)",share_B_or_MIN,descriptive
+base.haskala.B: Locatum PP (Frame B).ci95,Wilson 95% CI (haskala; B: Locatum PP (Frame B)),"[0.7554, 0.8325]",results/loc/section5/base_rate_summary.csv,"corpus=haskala, grouping=paper_class, group=B: Locatum PP (Frame B)","ci95_low, ci95_high",descriptive
+base.haskala.B: Locatum PP (Frame B).n_pp,role PPs (haskala; B: Locatum PP (Frame B)),418,results/loc/section5/base_rate_summary.csv,"corpus=haskala, grouping=paper_class, group=B: Locatum PP (Frame B)",n_pp,descriptive
+base.modern.A/B: Location PP (Frame A),share of ב or מן (modern; A/B: Location PP (Frame A)),0.5885,results/loc/section5/base_rate_summary.csv,"corpus=modern, grouping=paper_class, group=A/B: Location PP (Frame A)",share_B_or_MIN,descriptive
+base.modern.A/B: Location PP (Frame A).ci95,Wilson 95% CI (modern; A/B: Location PP (Frame A)),"[0.5819, 0.5951]",results/loc/section5/base_rate_summary.csv,"corpus=modern, grouping=paper_class, group=A/B: Location PP (Frame A)","ci95_low, ci95_high",descriptive
+base.modern.A/B: Location PP (Frame A).n_pp,role PPs (modern; A/B: Location PP (Frame A)),21324,results/loc/section5/base_rate_summary.csv,"corpus=modern, grouping=paper_class, group=A/B: Location PP (Frame A)",n_pp,descriptive
+base.modern.A/B: Locatum PP (Frame B),share of ב or מן (modern; A/B: Locatum PP (Frame B)),0.4892,results/loc/section5/base_rate_summary.csv,"corpus=modern, grouping=paper_class, group=A/B: Locatum PP (Frame B)",share_B_or_MIN,descriptive
+base.modern.A/B: Locatum PP (Frame B).ci95,Wilson 95% CI (modern; A/B: Locatum PP (Frame B)),"[0.4797, 0.4986]",results/loc/section5/base_rate_summary.csv,"corpus=modern, grouping=paper_class, group=A/B: Locatum PP (Frame B)","ci95_low, ci95_high",descriptive
+base.modern.A/B: Locatum PP (Frame B).n_pp,role PPs (modern; A/B: Locatum PP (Frame B)),10788,results/loc/section5/base_rate_summary.csv,"corpus=modern, grouping=paper_class, group=A/B: Locatum PP (Frame B)",n_pp,descriptive
+base.modern.A: Location PP (Frame A),share of ב or מן (modern; A: Location PP (Frame A)),0.3758,results/loc/section5/base_rate_summary.csv,"corpus=modern, grouping=paper_class, group=A: Location PP (Frame A)",share_B_or_MIN,descriptive
+base.modern.A: Location PP (Frame A).ci95,Wilson 95% CI (modern; A: Location PP (Frame A)),"[0.3735, 0.3782]",results/loc/section5/base_rate_summary.csv,"corpus=modern, grouping=paper_class, group=A: Location PP (Frame A)","ci95_low, ci95_high",descriptive
+base.modern.A: Location PP (Frame A).n_pp,role PPs (modern; A: Location PP (Frame A)),167250,results/loc/section5/base_rate_summary.csv,"corpus=modern, grouping=paper_class, group=A: Location PP (Frame A)",n_pp,descriptive
+base.modern.B: Locatum PP (Frame B),share of ב or מן (modern; B: Locatum PP (Frame B)),0.7694,results/loc/section5/base_rate_summary.csv,"corpus=modern, grouping=paper_class, group=B: Locatum PP (Frame B)",share_B_or_MIN,descriptive
+base.modern.B: Locatum PP (Frame B).ci95,Wilson 95% CI (modern; B: Locatum PP (Frame B)),"[0.7499, 0.7877]",results/loc/section5/base_rate_summary.csv,"corpus=modern, grouping=paper_class, group=B: Locatum PP (Frame B)","ci95_low, ci95_high",descriptive
+base.modern.B: Locatum PP (Frame B).n_pp,role PPs (modern; B: Locatum PP (Frame B)),1912,results/loc/section5/base_rate_summary.csv,"corpus=modern, grouping=paper_class, group=B: Locatum PP (Frame B)",n_pp,descriptive
+t1.entries,Table 1 lexicon entries checked,18,results/loc/section5/table1.csv,all rows,count of distinct entry_id,primary
+lex.entries,lexicon entries,210,config/locative_verbs.yaml,entries,count,primary
+lex.core.total,"lexicon entries, status core, all classes",178,config/locative_verbs.yaml,status=core,count,primary
+lex.paper_other.total,"lexicon entries, status paper_other, all classes",11,config/locative_verbs.yaml,status=paper_other,count,primary
+lex.core.A,"lexicon entries, status core, class A",96,config/locative_verbs.yaml,"status=core, class=A",count,primary
+lex.core.A/B,"lexicon entries, status core, class A/B",45,config/locative_verbs.yaml,"status=core, class=A/B",count,primary
+lex.core.B,"lexicon entries, status core, class B",37,config/locative_verbs.yaml,"status=core, class=B",count,primary
+lex.mh_supplement.-,"lexicon entries, status mh_supplement, class -",21,config/locative_verbs.yaml,"status=mh_supplement, class=-",count,primary
+lex.paper_other.-,"lexicon entries, status paper_other, class -",2,config/locative_verbs.yaml,"status=paper_other, class=-",count,primary
+lex.paper_other.A,"lexicon entries, status paper_other, class A",7,config/locative_verbs.yaml,"status=paper_other, class=A",count,primary
+lex.paper_other.B,"lexicon entries, status paper_other, class B",2,config/locative_verbs.yaml,"status=paper_other, class=B",count,primary
+t1.rows,"Table 1 violation rows (entry x key), all",21,results/loc/section5/table1.csv,violates_table1=true,count,primary
+t1.own,Table 1 violation rows on the verb's own key,4,results/loc/section5/table1.csv,violates_table1=true AND the key's non-~ members = [entry_id],count,primary
+t1.combined,Table 1 violation rows on a combined key,17,results/loc/section5/table1.csv,violates_table1=true AND the key joins entry_id with another lexicon entry,count,primary
+t1.combined.distinct_keys,distinct combined keys among those rows,16,results/loc/section5/table1.csv,as t1.combined,"count of distinct (corpus, verb_key)",primary
+t1.own.mikra.גלה.C,own-key Table 1 violation,גלה.C,results/loc/section5/table1.csv,"corpus=mikra, entry_id=גלה.C",verb_key (class B),primary
+t1.own.mikra.נטה.C,own-key Table 1 violation,נטה.C|~נטה.S,results/loc/section5/table1.csv,"corpus=mikra, entry_id=נטה.C",verb_key (class B),primary
+t1.own.medieval.סער.I,own-key Table 1 violation,סער.I|~form|~מרתק,results/loc/section5/table1.csv,"corpus=medieval, entry_id=סער.I",verb_key (class B),primary
+t1.own.haskala.אסף.S,own-key Table 1 violation,אסף.S|~אוסף|~נשאל,results/loc/section5/table1.csv,"corpus=haskala, entry_id=אסף.S",verb_key (class B),primary
+t1.combined.mikra,combined-key Table 1 rows (mikra),0,results/loc/section5/table1.csv,"as t1.combined, corpus=mikra",count,primary
+t1.combined.hazal,combined-key Table 1 rows (hazal),2,results/loc/section5/table1.csv,"as t1.combined, corpus=hazal",count,primary
+t1.combined.medieval,combined-key Table 1 rows (medieval),2,results/loc/section5/table1.csv,"as t1.combined, corpus=medieval",count,primary
+t1.combined.haskala,combined-key Table 1 rows (haskala),2,results/loc/section5/table1.csv,"as t1.combined, corpus=haskala",count,primary
+t1.combined.modern,combined-key Table 1 rows (modern),11,results/loc/section5/table1.csv,"as t1.combined, corpus=modern",count,primary
+mh.rows,§8 prediction rows (lexicon entries),44,results/loc/section5/mh_predictions.csv,all rows,count,primary
+mh.lost_frame_A_survives.consistent,§8 lost_frame_A_survives: verdict_k1=consistent,1,results/loc/section5/mh_predictions.csv,"prediction=lost_frame_A_survives, verdict_k1=consistent",count,primary
+mh.lost_frame_A_survives.inconsistent,§8 lost_frame_A_survives: verdict_k1=inconsistent,8,results/loc/section5/mh_predictions.csv,"prediction=lost_frame_A_survives, verdict_k1=inconsistent",count,primary
+mh.mh_alternates.consistent,§8 mh_alternates: verdict_k1=consistent,3,results/loc/section5/mh_predictions.csv,"prediction=mh_alternates, verdict_k1=consistent",count,primary
+mh.mh_alternates.inconsistent,§8 mh_alternates: verdict_k1=inconsistent,1,results/loc/section5/mh_predictions.csv,"prediction=mh_alternates, verdict_k1=inconsistent",count,primary
+mh.mh_alternates.insufficient_evidence,§8 mh_alternates: verdict_k1=insufficient_evidence,1,results/loc/section5/mh_predictions.csv,"prediction=mh_alternates, verdict_k1=insufficient_evidence",count,primary
+mh.mh_manner_locative.consistent,§8 mh_manner_locative: verdict_k1=consistent,5,results/loc/section5/mh_predictions.csv,"prediction=mh_manner_locative, verdict_k1=consistent",count,primary
+mh.mh_new_alternator.consistent,§8 mh_new_alternator: verdict_k1=consistent,3,results/loc/section5/mh_predictions.csv,"prediction=mh_new_alternator, verdict_k1=consistent",count,primary
+mh.mh_new_alternator.insufficient_evidence,§8 mh_new_alternator: verdict_k1=insufficient_evidence,6,results/loc/section5/mh_predictions.csv,"prediction=mh_new_alternator, verdict_k1=insufficient_evidence",count,primary
+mh.preserved_alternation.consistent,§8 preserved_alternation: verdict_k1=consistent,16,results/loc/section5/mh_predictions.csv,"prediction=preserved_alternation, verdict_k1=consistent",count,primary
+mh.אסף.S.prediction,§8 entry אסף.S: prediction,lost_frame_A_survives,results/loc/section5/mh_predictions.csv,entry=אסף.S,prediction,primary
+mh.אסף.S.modern_n_a,§8 entry אסף.S: modern_n_a,2312,results/loc/section5/mh_predictions.csv,entry=אסף.S,modern_n_a,primary
+mh.אסף.S.modern_n_b,§8 entry אסף.S: modern_n_b,321,results/loc/section5/mh_predictions.csv,entry=אסף.S,modern_n_b,primary
+mh.אסף.S.modern_class_k1,§8 entry אסף.S: modern_class_k1,A/B,results/loc/section5/mh_predictions.csv,entry=אסף.S,modern_class_k1,primary
+mh.אסף.S.verdict_k1,§8 entry אסף.S: verdict_k1,inconsistent,results/loc/section5/mh_predictions.csv,entry=אסף.S,verdict_k1,primary
+mh.בזז.S.prediction,§8 entry בזז.S: prediction,preserved_alternation,results/loc/section5/mh_predictions.csv,entry=בזז.S,prediction,primary
+mh.בזז.S.modern_n_a,§8 entry בזז.S: modern_n_a,16,results/loc/section5/mh_predictions.csv,entry=בזז.S,modern_n_a,primary
+mh.בזז.S.modern_n_b,§8 entry בזז.S: modern_n_b,11,results/loc/section5/mh_predictions.csv,entry=בזז.S,modern_n_b,primary
+mh.בזז.S.modern_class_k1,§8 entry בזז.S: modern_class_k1,A/B,results/loc/section5/mh_predictions.csv,entry=בזז.S,modern_class_k1,primary
+mh.בזז.S.verdict_k1,§8 entry בזז.S: verdict_k1,consistent,results/loc/section5/mh_predictions.csv,entry=בזז.S,verdict_k1,primary
+mh.ברש.C.prediction,§8 entry ברש.C: prediction,mh_new_alternator,results/loc/section5/mh_predictions.csv,entry=ברש.C,prediction,primary
+mh.ברש.C.modern_n_a,§8 entry ברש.C: modern_n_a,0,results/loc/section5/mh_predictions.csv,entry=ברש.C,modern_n_a,primary
+mh.ברש.C.modern_n_b,§8 entry ברש.C: modern_n_b,0,results/loc/section5/mh_predictions.csv,entry=ברש.C,modern_n_b,primary
+mh.ברש.C.modern_class_k1,§8 entry ברש.C: modern_class_k1,ABSENT,results/loc/section5/mh_predictions.csv,entry=ברש.C,modern_class_k1,primary
+mh.ברש.C.verdict_k1,§8 entry ברש.C: verdict_k1,insufficient_evidence,results/loc/section5/mh_predictions.csv,entry=ברש.C,verdict_k1,primary
+mh.גזל.S.prediction,§8 entry גזל.S: prediction,lost_frame_A_survives,results/loc/section5/mh_predictions.csv,entry=גזל.S,prediction,primary
+mh.גזל.S.modern_n_a,§8 entry גזל.S: modern_n_a,500,results/loc/section5/mh_predictions.csv,entry=גזל.S,modern_n_a,primary
+mh.גזל.S.modern_n_b,§8 entry גזל.S: modern_n_b,194,results/loc/section5/mh_predictions.csv,entry=גזל.S,modern_n_b,primary
+mh.גזל.S.modern_class_k1,§8 entry גזל.S: modern_class_k1,A/B,results/loc/section5/mh_predictions.csv,entry=גזל.S,modern_class_k1,primary
+mh.גזל.S.verdict_k1,§8 entry גזל.S: verdict_k1,inconsistent,results/loc/section5/mh_predictions.csv,entry=גזל.S,verdict_k1,primary
+mh.גלגל.I.prediction,§8 entry גלגל.I: prediction,mh_manner_locative,results/loc/section5/mh_predictions.csv,entry=גלגל.I,prediction,primary
+mh.גלגל.I.modern_n_a,§8 entry גלגל.I: modern_n_a,1480,results/loc/section5/mh_predictions.csv,entry=גלגל.I,modern_n_a,primary
+mh.גלגל.I.modern_n_b,§8 entry גלגל.I: modern_n_b,443,results/loc/section5/mh_predictions.csv,entry=גלגל.I,modern_n_b,primary
+mh.גלגל.I.modern_class_k1,§8 entry גלגל.I: modern_class_k1,A/B,results/loc/section5/mh_predictions.csv,entry=גלגל.I,modern_class_k1,primary
+mh.גלגל.I.verdict_k1,§8 entry גלגל.I: verdict_k1,consistent,results/loc/section5/mh_predictions.csv,entry=גלגל.I,verdict_k1,primary
+mh.גרף.I.prediction,§8 entry גרף.I: prediction,mh_new_alternator,results/loc/section5/mh_predictions.csv,entry=גרף.I,prediction,primary
+mh.גרף.I.modern_n_a,§8 entry גרף.I: modern_n_a,0,results/loc/section5/mh_predictions.csv,entry=גרף.I,modern_n_a,primary
+mh.גרף.I.modern_n_b,§8 entry גרף.I: modern_n_b,0,results/loc/section5/mh_predictions.csv,entry=גרף.I,modern_n_b,primary
+mh.גרף.I.modern_class_k1,§8 entry גרף.I: modern_class_k1,ABSENT,results/loc/section5/mh_predictions.csv,entry=גרף.I,modern_class_k1,primary
+mh.גרף.I.verdict_k1,§8 entry גרף.I: verdict_k1,insufficient_evidence,results/loc/section5/mh_predictions.csv,entry=גרף.I,verdict_k1,primary
+mh.גרר.S.prediction,§8 entry גרר.S: prediction,mh_manner_locative,results/loc/section5/mh_predictions.csv,entry=גרר.S,prediction,primary
+mh.גרר.S.modern_n_a,§8 entry גרר.S: modern_n_a,1122,results/loc/section5/mh_predictions.csv,entry=גרר.S,modern_n_a,primary
+mh.גרר.S.modern_n_b,§8 entry גרר.S: modern_n_b,725,results/loc/section5/mh_predictions.csv,entry=גרר.S,modern_n_b,primary
+mh.גרר.S.modern_class_k1,§8 entry גרר.S: modern_class_k1,A/B,results/loc/section5/mh_predictions.csv,entry=גרר.S,modern_class_k1,primary
+mh.גרר.S.verdict_k1,§8 entry גרר.S: verdict_k1,consistent,results/loc/section5/mh_predictions.csv,entry=גרר.S,verdict_k1,primary
+mh.דחף.S.prediction,§8 entry דחף.S: prediction,mh_manner_locative,results/loc/section5/mh_predictions.csv,entry=דחף.S,prediction,primary
+mh.דחף.S.modern_n_a,§8 entry דחף.S: modern_n_a,685,results/loc/section5/mh_predictions.csv,entry=דחף.S,modern_n_a,primary
+mh.דחף.S.modern_n_b,§8 entry דחף.S: modern_n_b,428,results/loc/section5/mh_predictions.csv,entry=דחף.S,modern_n_b,primary
+mh.דחף.S.modern_class_k1,§8 entry דחף.S: modern_class_k1,A/B,results/loc/section5/mh_predictions.csv,entry=דחף.S,modern_class_k1,primary
+mh.דחף.S.verdict_k1,§8 entry דחף.S: verdict_k1,consistent,results/loc/section5/mh_predictions.csv,entry=דחף.S,verdict_k1,primary
+mh.זקק.I.prediction,§8 entry זקק.I: prediction,mh_alternates,results/loc/section5/mh_predictions.csv,entry=זקק.I,prediction,primary
+mh.זקק.I.modern_n_a,§8 entry זקק.I: modern_n_a,15,results/loc/section5/mh_predictions.csv,entry=זקק.I,modern_n_a,primary
+mh.זקק.I.modern_n_b,§8 entry זקק.I: modern_n_b,14,results/loc/section5/mh_predictions.csv,entry=זקק.I,modern_n_b,primary
+mh.זקק.I.modern_class_k1,§8 entry זקק.I: modern_class_k1,A/B,results/loc/section5/mh_predictions.csv,entry=זקק.I,modern_class_k1,primary
+mh.זקק.I.verdict_k1,§8 entry זקק.I: verdict_k1,consistent,results/loc/section5/mh_predictions.csv,entry=זקק.I,verdict_k1,primary
+mh.זרע.S.prediction,§8 entry זרע.S: prediction,preserved_alternation,results/loc/section5/mh_predictions.csv,entry=זרע.S,prediction,primary
+mh.זרע.S.modern_n_a,§8 entry זרע.S: modern_n_a,314,results/loc/section5/mh_predictions.csv,entry=זרע.S,modern_n_a,primary
+mh.זרע.S.modern_n_b,§8 entry זרע.S: modern_n_b,32,results/loc/section5/mh_predictions.csv,entry=זרע.S,modern_n_b,primary
+mh.זרע.S.modern_class_k1,§8 entry זרע.S: modern_class_k1,A/B,results/loc/section5/mh_predictions.csv,entry=זרע.S,modern_class_k1,primary
+mh.זרע.S.verdict_k1,§8 entry זרע.S: verdict_k1,consistent,results/loc/section5/mh_predictions.csv,entry=זרע.S,verdict_k1,primary
+mh.חגר.S.prediction,§8 entry חגר.S: prediction,mh_alternates,results/loc/section5/mh_predictions.csv,entry=חגר.S,prediction,primary
+mh.חגר.S.modern_n_a,§8 entry חגר.S: modern_n_a,11,results/loc/section5/mh_predictions.csv,entry=חגר.S,modern_n_a,primary
+mh.חגר.S.modern_n_b,§8 entry חגר.S: modern_n_b,0,results/loc/section5/mh_predictions.csv,entry=חגר.S,modern_n_b,primary
+mh.חגר.S.modern_class_k1,§8 entry חגר.S: modern_class_k1,A,results/loc/section5/mh_predictions.csv,entry=חגר.S,modern_class_k1,primary
+mh.חגר.S.verdict_k1,§8 entry חגר.S: verdict_k1,inconsistent,results/loc/section5/mh_predictions.csv,entry=חגר.S,verdict_k1,primary
+mh.חסך.S.prediction,§8 entry חסך.S: prediction,lost_frame_A_survives,results/loc/section5/mh_predictions.csv,entry=חסך.S,prediction,primary
+mh.חסך.S.modern_n_a,§8 entry חסך.S: modern_n_a,1916,results/loc/section5/mh_predictions.csv,entry=חסך.S,modern_n_a,primary
+mh.חסך.S.modern_n_b,§8 entry חסך.S: modern_n_b,275,results/loc/section5/mh_predictions.csv,entry=חסך.S,modern_n_b,primary
+mh.חסך.S.modern_class_k1,§8 entry חסך.S: modern_class_k1,A/B,results/loc/section5/mh_predictions.csv,entry=חסך.S,modern_class_k1,primary
+mh.חסך.S.verdict_k1,§8 entry חסך.S: verdict_k1,inconsistent,results/loc/section5/mh_predictions.csv,entry=חסך.S,verdict_k1,primary
+mh.חשך.S.prediction,§8 entry חשך.S: prediction,lost_frame_A_survives,results/loc/section5/mh_predictions.csv,entry=חשך.S,prediction,primary
+mh.חשך.S.modern_n_a,§8 entry חשך.S: modern_n_a,2,results/loc/section5/mh_predictions.csv,entry=חשך.S,modern_n_a,primary
+mh.חשך.S.modern_n_b,§8 entry חשך.S: modern_n_b,2,results/loc/section5/mh_predictions.csv,entry=חשך.S,modern_n_b,primary
+mh.חשך.S.modern_class_k1,§8 entry חשך.S: modern_class_k1,A/B,results/loc/section5/mh_predictions.csv,entry=חשך.S,modern_class_k1,primary
+mh.חשך.S.verdict_k1,§8 entry חשך.S: verdict_k1,inconsistent,results/loc/section5/mh_predictions.csv,entry=חשך.S,verdict_k1,primary
+mh.טאטא.I.prediction,§8 entry טאטא.I: prediction,mh_new_alternator,results/loc/section5/mh_predictions.csv,entry=טאטא.I,prediction,primary
+mh.טאטא.I.modern_n_a,§8 entry טאטא.I: modern_n_a,18,results/loc/section5/mh_predictions.csv,entry=טאטא.I,modern_n_a,primary
+mh.טאטא.I.modern_n_b,§8 entry טאטא.I: modern_n_b,115,results/loc/section5/mh_predictions.csv,entry=טאטא.I,modern_n_b,primary
+mh.טאטא.I.modern_class_k1,§8 entry טאטא.I: modern_class_k1,A/B,results/loc/section5/mh_predictions.csv,entry=טאטא.I,modern_class_k1,primary
+mh.טאטא.I.verdict_k1,§8 entry טאטא.I: verdict_k1,consistent,results/loc/section5/mh_predictions.csv,entry=טאטא.I,verdict_k1,primary
+mh.ירה.S.prediction,§8 entry ירה.S: prediction,lost_frame_A_survives,results/loc/section5/mh_predictions.csv,entry=ירה.S,prediction,primary
+mh.ירה.S.modern_n_a,§8 entry ירה.S: modern_n_a,5240,results/loc/section5/mh_predictions.csv,entry=ירה.S,modern_n_a,primary
+mh.ירה.S.modern_n_b,§8 entry ירה.S: modern_n_b,412,results/loc/section5/mh_predictions.csv,entry=ירה.S,modern_n_b,primary
+mh.ירה.S.modern_class_k1,§8 entry ירה.S: modern_class_k1,A/B,results/loc/section5/mh_predictions.csv,entry=ירה.S,modern_class_k1,primary
+mh.ירה.S.verdict_k1,§8 entry ירה.S: verdict_k1,inconsistent,results/loc/section5/mh_predictions.csv,entry=ירה.S,verdict_k1,primary
+mh.מחה.S.prediction,§8 entry מחה.S: prediction,lost_frame_A_survives,results/loc/section5/mh_predictions.csv,entry=מחה.S,prediction,primary
+mh.מחה.S.modern_n_a,§8 entry מחה.S: modern_n_a,92,results/loc/section5/mh_predictions.csv,entry=מחה.S,modern_n_a,primary
+mh.מחה.S.modern_n_b,§8 entry מחה.S: modern_n_b,17,results/loc/section5/mh_predictions.csv,entry=מחה.S,modern_n_b,primary
+mh.מחה.S.modern_class_k1,§8 entry מחה.S: modern_class_k1,A/B,results/loc/section5/mh_predictions.csv,entry=מחה.S,modern_class_k1,primary
+mh.מחה.S.verdict_k1,§8 entry מחה.S: verdict_k1,inconsistent,results/loc/section5/mh_predictions.csv,entry=מחה.S,verdict_k1,primary
+mh.מלא.I.prediction,§8 entry מלא.I: prediction,preserved_alternation,results/loc/section5/mh_predictions.csv,entry=מלא.I,prediction,primary
+mh.מלא.I.modern_n_a,§8 entry מלא.I: modern_n_a,2539,results/loc/section5/mh_predictions.csv,entry=מלא.I,modern_n_a,primary
+mh.מלא.I.modern_n_b,§8 entry מלא.I: modern_n_b,3962,results/loc/section5/mh_predictions.csv,entry=מלא.I,modern_n_b,primary
+mh.מלא.I.modern_class_k1,§8 entry מלא.I: modern_class_k1,A/B,results/loc/section5/mh_predictions.csv,entry=מלא.I,modern_class_k1,primary
+mh.מלא.I.verdict_k1,§8 entry מלא.I: verdict_k1,consistent,results/loc/section5/mh_predictions.csv,entry=מלא.I,verdict_k1,primary
+mh.מנע.S.prediction,§8 entry מנע.S: prediction,preserved_alternation,results/loc/section5/mh_predictions.csv,entry=מנע.S,prediction,primary
+mh.מנע.S.modern_n_a,§8 entry מנע.S: modern_n_a,3181,results/loc/section5/mh_predictions.csv,entry=מנע.S,modern_n_a,primary
+mh.מנע.S.modern_n_b,§8 entry מנע.S: modern_n_b,2156,results/loc/section5/mh_predictions.csv,entry=מנע.S,modern_n_b,primary
+mh.מנע.S.modern_class_k1,§8 entry מנע.S: modern_class_k1,A/B,results/loc/section5/mh_predictions.csv,entry=מנע.S,modern_class_k1,primary
+mh.מנע.S.verdict_k1,§8 entry מנע.S: verdict_k1,consistent,results/loc/section5/mh_predictions.csv,entry=מנע.S,verdict_k1,primary
+mh.מרק.I.prediction,§8 entry מרק.I: prediction,mh_alternates,results/loc/section5/mh_predictions.csv,entry=מרק.I,prediction,primary
+mh.מרק.I.modern_n_a,§8 entry מרק.I: modern_n_a,9,results/loc/section5/mh_predictions.csv,entry=מרק.I,modern_n_a,primary
+mh.מרק.I.modern_n_b,§8 entry מרק.I: modern_n_b,2,results/loc/section5/mh_predictions.csv,entry=מרק.I,modern_n_b,primary
+mh.מרק.I.modern_class_k1,§8 entry מרק.I: modern_class_k1,A/B,results/loc/section5/mh_predictions.csv,entry=מרק.I,modern_class_k1,primary
+mh.מרק.I.verdict_k1,§8 entry מרק.I: verdict_k1,consistent,results/loc/section5/mh_predictions.csv,entry=מרק.I,verdict_k1,primary
+mh.משח.S.prediction,§8 entry משח.S: prediction,preserved_alternation,results/loc/section5/mh_predictions.csv,entry=משח.S,prediction,primary
+mh.משח.S.modern_n_a,§8 entry משח.S: modern_n_a,27,results/loc/section5/mh_predictions.csv,entry=משח.S,modern_n_a,primary
+mh.משח.S.modern_n_b,§8 entry משח.S: modern_n_b,23,results/loc/section5/mh_predictions.csv,entry=משח.S,modern_n_b,primary
+mh.משח.S.modern_class_k1,§8 entry משח.S: modern_class_k1,A/B,results/loc/section5/mh_predictions.csv,entry=משח.S,modern_class_k1,primary
+mh.משח.S.verdict_k1,§8 entry משח.S: verdict_k1,consistent,results/loc/section5/mh_predictions.csv,entry=משח.S,verdict_k1,primary
+mh.משך.S.prediction,§8 entry משך.S: prediction,mh_manner_locative,results/loc/section5/mh_predictions.csv,entry=משך.S,prediction,primary
+mh.משך.S.modern_n_a,§8 entry משך.S: modern_n_a,4183,results/loc/section5/mh_predictions.csv,entry=משך.S,modern_n_a,primary
+mh.משך.S.modern_n_b,§8 entry משך.S: modern_n_b,3289,results/loc/section5/mh_predictions.csv,entry=משך.S,modern_n_b,primary
+mh.משך.S.modern_class_k1,§8 entry משך.S: modern_class_k1,A/B,results/loc/section5/mh_predictions.csv,entry=משך.S,modern_class_k1,primary
+mh.משך.S.verdict_k1,§8 entry משך.S: verdict_k1,consistent,results/loc/section5/mh_predictions.csv,entry=משך.S,verdict_k1,primary
+mh.נגב.I.prediction,§8 entry נגב.I: prediction,mh_new_alternator,results/loc/section5/mh_predictions.csv,entry=נגב.I,prediction,primary
+mh.נגב.I.modern_n_a,§8 entry נגב.I: modern_n_a,0,results/loc/section5/mh_predictions.csv,entry=נגב.I,modern_n_a,primary
+mh.נגב.I.modern_n_b,§8 entry נגב.I: modern_n_b,0,results/loc/section5/mh_predictions.csv,entry=נגב.I,modern_n_b,primary
+mh.נגב.I.modern_class_k1,§8 entry נגב.I: modern_class_k1,ABSENT,results/loc/section5/mh_predictions.csv,entry=נגב.I,modern_class_k1,primary
+mh.נגב.I.verdict_k1,§8 entry נגב.I: verdict_k1,insufficient_evidence,results/loc/section5/mh_predictions.csv,entry=נגב.I,verdict_k1,primary
+mh.נזה.C.prediction,§8 entry נזה.C: prediction,lost_frame_A_survives,results/loc/section5/mh_predictions.csv,entry=נזה.C,prediction,primary
+mh.נזה.C.modern_n_a,§8 entry נזה.C: modern_n_a,1,results/loc/section5/mh_predictions.csv,entry=נזה.C,modern_n_a,primary
+mh.נזה.C.modern_n_b,§8 entry נזה.C: modern_n_b,0,results/loc/section5/mh_predictions.csv,entry=נזה.C,modern_n_b,primary
+mh.נזה.C.modern_class_k1,§8 entry נזה.C: modern_class_k1,A,results/loc/section5/mh_predictions.csv,entry=נזה.C,modern_class_k1,primary
+mh.נזה.C.verdict_k1,§8 entry נזה.C: verdict_k1,consistent,results/loc/section5/mh_predictions.csv,entry=נזה.C,verdict_k1,primary
+mh.נער.I.prediction,§8 entry נער.I: prediction,mh_new_alternator,results/loc/section5/mh_predictions.csv,entry=נער.I,prediction,primary
+mh.נער.I.modern_n_a,§8 entry נער.I: modern_n_a,144,results/loc/section5/mh_predictions.csv,entry=נער.I,modern_n_a,primary
+mh.נער.I.modern_n_b,§8 entry נער.I: modern_n_b,313,results/loc/section5/mh_predictions.csv,entry=נער.I,modern_n_b,primary
+mh.נער.I.modern_class_k1,§8 entry נער.I: modern_class_k1,A/B,results/loc/section5/mh_predictions.csv,entry=נער.I,modern_class_k1,primary
+mh.נער.I.verdict_k1,§8 entry נער.I: verdict_k1,consistent,results/loc/section5/mh_predictions.csv,entry=נער.I,verdict_k1,primary
+mh.נקה.I.prediction,§8 entry נקה.I: prediction,preserved_alternation,results/loc/section5/mh_predictions.csv,entry=נקה.I,prediction,primary
+mh.נקה.I.modern_n_a,§8 entry נקה.I: modern_n_a,334,results/loc/section5/mh_predictions.csv,entry=נקה.I,modern_n_a,primary
+mh.נקה.I.modern_n_b,§8 entry נקה.I: modern_n_b,1048,results/loc/section5/mh_predictions.csv,entry=נקה.I,modern_n_b,primary
+mh.נקה.I.modern_class_k1,§8 entry נקה.I: modern_class_k1,A/B,results/loc/section5/mh_predictions.csv,entry=נקה.I,modern_class_k1,primary
+mh.נקה.I.verdict_k1,§8 entry נקה.I: verdict_k1,consistent,results/loc/section5/mh_predictions.csv,entry=נקה.I,verdict_k1,primary
+mh.נשל.I.prediction,§8 entry נשל.I: prediction,mh_alternates,results/loc/section5/mh_predictions.csv,entry=נשל.I,prediction,primary
+mh.נשל.I.modern_n_a,§8 entry נשל.I: modern_n_a,0,results/loc/section5/mh_predictions.csv,entry=נשל.I,modern_n_a,primary
+mh.נשל.I.modern_n_b,§8 entry נשל.I: modern_n_b,0,results/loc/section5/mh_predictions.csv,entry=נשל.I,modern_n_b,primary
+mh.נשל.I.modern_class_k1,§8 entry נשל.I: modern_class_k1,ABSENT,results/loc/section5/mh_predictions.csv,entry=נשל.I,modern_class_k1,primary
+mh.נשל.I.verdict_k1,§8 entry נשל.I: verdict_k1,insufficient_evidence,results/loc/section5/mh_predictions.csv,entry=נשל.I,verdict_k1,primary
+mh.סור.C.prediction,§8 entry סור.C: prediction,lost_frame_A_survives,results/loc/section5/mh_predictions.csv,entry=סור.C,prediction,primary
+mh.סור.C.modern_n_a,§8 entry סור.C: modern_n_a,4814,results/loc/section5/mh_predictions.csv,entry=סור.C,modern_n_a,primary
+mh.סור.C.modern_n_b,§8 entry סור.C: modern_n_b,625,results/loc/section5/mh_predictions.csv,entry=סור.C,modern_n_b,primary
+mh.סור.C.modern_class_k1,§8 entry סור.C: modern_class_k1,A/B,results/loc/section5/mh_predictions.csv,entry=סור.C,modern_class_k1,primary
+mh.סור.C.verdict_k1,§8 entry סור.C: verdict_k1,inconsistent,results/loc/section5/mh_predictions.csv,entry=סור.C,verdict_k1,primary
+mh.סחף.S.prediction,§8 entry סחף.S: prediction,mh_manner_locative,results/loc/section5/mh_predictions.csv,entry=סחף.S,prediction,primary
+mh.סחף.S.modern_n_a,§8 entry סחף.S: modern_n_a,182,results/loc/section5/mh_predictions.csv,entry=סחף.S,modern_n_a,primary
+mh.סחף.S.modern_n_b,§8 entry סחף.S: modern_n_b,231,results/loc/section5/mh_predictions.csv,entry=סחף.S,modern_n_b,primary
+mh.סחף.S.modern_class_k1,§8 entry סחף.S: modern_class_k1,A/B,results/loc/section5/mh_predictions.csv,entry=סחף.S,modern_class_k1,primary
+mh.סחף.S.verdict_k1,§8 entry סחף.S: verdict_k1,consistent,results/loc/section5/mh_predictions.csv,entry=סחף.S,verdict_k1,primary
+mh.עסה.I.prediction,§8 entry עסה.I: prediction,mh_new_alternator,results/loc/section5/mh_predictions.csv,entry=עסה.I,prediction,primary
+mh.עסה.I.modern_n_a,§8 entry עסה.I: modern_n_a,0,results/loc/section5/mh_predictions.csv,entry=עסה.I,modern_n_a,primary
+mh.עסה.I.modern_n_b,§8 entry עסה.I: modern_n_b,0,results/loc/section5/mh_predictions.csv,entry=עסה.I,modern_n_b,primary
+mh.עסה.I.modern_class_k1,§8 entry עסה.I: modern_class_k1,ABSENT,results/loc/section5/mh_predictions.csv,entry=עסה.I,modern_class_k1,primary
+mh.עסה.I.verdict_k1,§8 entry עסה.I: verdict_k1,insufficient_evidence,results/loc/section5/mh_predictions.csv,entry=עסה.I,verdict_k1,primary
+mh.פנה.I.prediction,§8 entry פנה.I: prediction,preserved_alternation,results/loc/section5/mh_predictions.csv,entry=פנה.I,prediction,primary
+mh.פנה.I.modern_n_a,§8 entry פנה.I: modern_n_a,1898,results/loc/section5/mh_predictions.csv,entry=פנה.I,modern_n_a,primary
+mh.פנה.I.modern_n_b,§8 entry פנה.I: modern_n_b,4781,results/loc/section5/mh_predictions.csv,entry=פנה.I,modern_n_b,primary
+mh.פנה.I.modern_class_k1,§8 entry פנה.I: modern_class_k1,A/B,results/loc/section5/mh_predictions.csv,entry=פנה.I,modern_class_k1,primary
+mh.פנה.I.verdict_k1,§8 entry פנה.I: verdict_k1,consistent,results/loc/section5/mh_predictions.csv,entry=פנה.I,verdict_k1,primary
+mh.פרק.I.prediction,§8 entry פרק.I: prediction,preserved_alternation,results/loc/section5/mh_predictions.csv,entry=פרק.I,prediction,primary
+mh.פרק.I.modern_n_a,§8 entry פרק.I: modern_n_a,1185,results/loc/section5/mh_predictions.csv,entry=פרק.I,modern_n_a,primary
+mh.פרק.I.modern_n_b,§8 entry פרק.I: modern_n_b,2204,results/loc/section5/mh_predictions.csv,entry=פרק.I,modern_n_b,primary
+mh.פרק.I.modern_class_k1,§8 entry פרק.I: modern_class_k1,A/B,results/loc/section5/mh_predictions.csv,entry=פרק.I,modern_class_k1,primary
+mh.פרק.I.verdict_k1,§8 entry פרק.I: verdict_k1,consistent,results/loc/section5/mh_predictions.csv,entry=פרק.I,verdict_k1,primary
+mh.פרק.S.prediction,§8 entry פרק.S: prediction,preserved_alternation,results/loc/section5/mh_predictions.csv,entry=פרק.S,prediction,primary
+mh.פרק.S.modern_n_a,§8 entry פרק.S: modern_n_a,27,results/loc/section5/mh_predictions.csv,entry=פרק.S,modern_n_a,primary
+mh.פרק.S.modern_n_b,§8 entry פרק.S: modern_n_b,10,results/loc/section5/mh_predictions.csv,entry=פרק.S,modern_n_b,primary
+mh.פרק.S.modern_class_k1,§8 entry פרק.S: modern_class_k1,A/B,results/loc/section5/mh_predictions.csv,entry=פרק.S,modern_class_k1,primary
+mh.פרק.S.verdict_k1,§8 entry פרק.S: verdict_k1,consistent,results/loc/section5/mh_predictions.csv,entry=פרק.S,verdict_k1,primary
+mh.פשט.C.prediction,§8 entry פשט.C: prediction,preserved_alternation,results/loc/section5/mh_predictions.csv,entry=פשט.C,prediction,primary
+mh.פשט.C.modern_n_a,§8 entry פשט.C: modern_n_a,11,results/loc/section5/mh_predictions.csv,entry=פשט.C,modern_n_a,primary
+mh.פשט.C.modern_n_b,§8 entry פשט.C: modern_n_b,9,results/loc/section5/mh_predictions.csv,entry=פשט.C,modern_n_b,primary
+mh.פשט.C.modern_class_k1,§8 entry פשט.C: modern_class_k1,A/B,results/loc/section5/mh_predictions.csv,entry=פשט.C,modern_class_k1,primary
+mh.פשט.C.verdict_k1,§8 entry פשט.C: verdict_k1,consistent,results/loc/section5/mh_predictions.csv,entry=פשט.C,verdict_k1,primary
+mh.צחצח.I.prediction,§8 entry צחצח.I: prediction,mh_new_alternator,results/loc/section5/mh_predictions.csv,entry=צחצח.I,prediction,primary
+mh.צחצח.I.modern_n_a,§8 entry צחצח.I: modern_n_a,0,results/loc/section5/mh_predictions.csv,entry=צחצח.I,modern_n_a,primary
+mh.צחצח.I.modern_n_b,§8 entry צחצח.I: modern_n_b,0,results/loc/section5/mh_predictions.csv,entry=צחצח.I,modern_n_b,primary
+mh.צחצח.I.modern_class_k1,§8 entry צחצח.I: modern_class_k1,ABSENT,results/loc/section5/mh_predictions.csv,entry=צחצח.I,modern_class_k1,primary
+mh.צחצח.I.verdict_k1,§8 entry צחצח.I: verdict_k1,insufficient_evidence,results/loc/section5/mh_predictions.csv,entry=צחצח.I,verdict_k1,primary
+mh.קרצף.I.prediction,§8 entry קרצף.I: prediction,mh_new_alternator,results/loc/section5/mh_predictions.csv,entry=קרצף.I,prediction,primary
+mh.קרצף.I.modern_n_a,§8 entry קרצף.I: modern_n_a,0,results/loc/section5/mh_predictions.csv,entry=קרצף.I,modern_n_a,primary
+mh.קרצף.I.modern_n_b,§8 entry קרצף.I: modern_n_b,0,results/loc/section5/mh_predictions.csv,entry=קרצף.I,modern_n_b,primary
+mh.קרצף.I.modern_class_k1,§8 entry קרצף.I: modern_class_k1,ABSENT,results/loc/section5/mh_predictions.csv,entry=קרצף.I,modern_class_k1,primary
+mh.קרצף.I.verdict_k1,§8 entry קרצף.I: verdict_k1,insufficient_evidence,results/loc/section5/mh_predictions.csv,entry=קרצף.I,verdict_k1,primary
+mh.רחץ.S.prediction,§8 entry רחץ.S: prediction,preserved_alternation,results/loc/section5/mh_predictions.csv,entry=רחץ.S,prediction,primary
+mh.רחץ.S.modern_n_a,§8 entry רחץ.S: modern_n_a,6,results/loc/section5/mh_predictions.csv,entry=רחץ.S,modern_n_a,primary
+mh.רחץ.S.modern_n_b,§8 entry רחץ.S: modern_n_b,78,results/loc/section5/mh_predictions.csv,entry=רחץ.S,modern_n_b,primary
+mh.רחץ.S.modern_class_k1,§8 entry רחץ.S: modern_class_k1,A/B,results/loc/section5/mh_predictions.csv,entry=רחץ.S,modern_class_k1,primary
+mh.רחץ.S.verdict_k1,§8 entry רחץ.S: verdict_k1,consistent,results/loc/section5/mh_predictions.csv,entry=רחץ.S,verdict_k1,primary
+mh.ריק.C.prediction,§8 entry ריק.C: prediction,preserved_alternation,results/loc/section5/mh_predictions.csv,entry=ריק.C,prediction,primary
+mh.ריק.C.modern_n_a,§8 entry ריק.C: modern_n_a,3,results/loc/section5/mh_predictions.csv,entry=ריק.C,modern_n_a,primary
+mh.ריק.C.modern_n_b,§8 entry ריק.C: modern_n_b,3,results/loc/section5/mh_predictions.csv,entry=ריק.C,modern_n_b,primary
+mh.ריק.C.modern_class_k1,§8 entry ריק.C: modern_class_k1,A/B,results/loc/section5/mh_predictions.csv,entry=ריק.C,modern_class_k1,primary
+mh.ריק.C.verdict_k1,§8 entry ריק.C: verdict_k1,consistent,results/loc/section5/mh_predictions.csv,entry=ריק.C,verdict_k1,primary
+mh.רסס.I.prediction,§8 entry רסס.I: prediction,mh_alternates,results/loc/section5/mh_predictions.csv,entry=רסס.I,prediction,primary
+mh.רסס.I.modern_n_a,§8 entry רסס.I: modern_n_a,94,results/loc/section5/mh_predictions.csv,entry=רסס.I,modern_n_a,primary
+mh.רסס.I.modern_n_b,§8 entry רסס.I: modern_n_b,55,results/loc/section5/mh_predictions.csv,entry=רסס.I,modern_n_b,primary
+mh.רסס.I.modern_class_k1,§8 entry רסס.I: modern_class_k1,A/B,results/loc/section5/mh_predictions.csv,entry=רסס.I,modern_class_k1,primary
+mh.רסס.I.verdict_k1,§8 entry רסס.I: verdict_k1,consistent,results/loc/section5/mh_predictions.csv,entry=רסס.I,verdict_k1,primary
+mh.רפא.I.prediction,§8 entry רפא.I: prediction,preserved_alternation,results/loc/section5/mh_predictions.csv,entry=רפא.I,prediction,primary
+mh.רפא.I.modern_n_a,§8 entry רפא.I: modern_n_a,66,results/loc/section5/mh_predictions.csv,entry=רפא.I,modern_n_a,primary
+mh.רפא.I.modern_n_b,§8 entry רפא.I: modern_n_b,66,results/loc/section5/mh_predictions.csv,entry=רפא.I,modern_n_b,primary
+mh.רפא.I.modern_class_k1,§8 entry רפא.I: modern_class_k1,A/B,results/loc/section5/mh_predictions.csv,entry=רפא.I,modern_class_k1,primary
+mh.רפא.I.verdict_k1,§8 entry רפא.I: verdict_k1,consistent,results/loc/section5/mh_predictions.csv,entry=רפא.I,verdict_k1,primary
+mh.רפא.S.prediction,§8 entry רפא.S: prediction,preserved_alternation,results/loc/section5/mh_predictions.csv,entry=רפא.S,prediction,primary
+mh.רפא.S.modern_n_a,§8 entry רפא.S: modern_n_a,25,results/loc/section5/mh_predictions.csv,entry=רפא.S,modern_n_a,primary
+mh.רפא.S.modern_n_b,§8 entry רפא.S: modern_n_b,10,results/loc/section5/mh_predictions.csv,entry=רפא.S,modern_n_b,primary
+mh.רפא.S.modern_class_k1,§8 entry רפא.S: modern_class_k1,A/B,results/loc/section5/mh_predictions.csv,entry=רפא.S,modern_class_k1,primary
+mh.רפא.S.verdict_k1,§8 entry רפא.S: verdict_k1,consistent,results/loc/section5/mh_predictions.csv,entry=רפא.S,verdict_k1,primary
+mh.רקן.I.prediction,§8 entry רקן.I: prediction,preserved_alternation,results/loc/section5/mh_predictions.csv,entry=רקן.I,prediction,primary
+mh.רקן.I.modern_n_a,§8 entry רקן.I: modern_n_a,166,results/loc/section5/mh_predictions.csv,entry=רקן.I,modern_n_a,primary
+mh.רקן.I.modern_n_b,§8 entry רקן.I: modern_n_b,568,results/loc/section5/mh_predictions.csv,entry=רקן.I,modern_n_b,primary
+mh.רקן.I.modern_class_k1,§8 entry רקן.I: modern_class_k1,A/B,results/loc/section5/mh_predictions.csv,entry=רקן.I,modern_class_k1,primary
+mh.רקן.I.verdict_k1,§8 entry רקן.I: verdict_k1,consistent,results/loc/section5/mh_predictions.csv,entry=רקן.I,verdict_k1,primary
+mh.שטף.S.prediction,§8 entry שטף.S: prediction,preserved_alternation,results/loc/section5/mh_predictions.csv,entry=שטף.S,prediction,primary
+mh.שטף.S.modern_n_a,§8 entry שטף.S: modern_n_a,162,results/loc/section5/mh_predictions.csv,entry=שטף.S,modern_n_a,primary
+mh.שטף.S.modern_n_b,§8 entry שטף.S: modern_n_b,833,results/loc/section5/mh_predictions.csv,entry=שטף.S,modern_n_b,primary
+mh.שטף.S.modern_class_k1,§8 entry שטף.S: modern_class_k1,A/B,results/loc/section5/mh_predictions.csv,entry=שטף.S,modern_class_k1,primary
+mh.שטף.S.verdict_k1,§8 entry שטף.S: verdict_k1,consistent,results/loc/section5/mh_predictions.csv,entry=שטף.S,verdict_k1,primary
+mh.שים.S.prediction,§8 entry שים.S: prediction,lost_frame_A_survives,results/loc/section5/mh_predictions.csv,entry=שים.S,prediction,primary
+mh.שים.S.modern_n_a,§8 entry שים.S: modern_n_a,2533,results/loc/section5/mh_predictions.csv,entry=שים.S,modern_n_a,primary
+mh.שים.S.modern_n_b,§8 entry שים.S: modern_n_b,1419,results/loc/section5/mh_predictions.csv,entry=שים.S,modern_n_b,primary
+mh.שים.S.modern_class_k1,§8 entry שים.S: modern_class_k1,A/B,results/loc/section5/mh_predictions.csv,entry=שים.S,modern_class_k1,primary
+mh.שים.S.verdict_k1,§8 entry שים.S: verdict_k1,inconsistent,results/loc/section5/mh_predictions.csv,entry=שים.S,verdict_k1,primary
+mh.שפשף.I.prediction,§8 entry שפשף.I: prediction,mh_new_alternator,results/loc/section5/mh_predictions.csv,entry=שפשף.I,prediction,primary
+mh.שפשף.I.modern_n_a,§8 entry שפשף.I: modern_n_a,13,results/loc/section5/mh_predictions.csv,entry=שפשף.I,modern_n_a,primary
+mh.שפשף.I.modern_n_b,§8 entry שפשף.I: modern_n_b,70,results/loc/section5/mh_predictions.csv,entry=שפשף.I,modern_n_b,primary
+mh.שפשף.I.modern_class_k1,§8 entry שפשף.I: modern_class_k1,A/B,results/loc/section5/mh_predictions.csv,entry=שפשף.I,modern_class_k1,primary
+mh.שפשף.I.verdict_k1,§8 entry שפשף.I: verdict_k1,consistent,results/loc/section5/mh_predictions.csv,entry=שפשף.I,verdict_k1,primary
+lost.אסף.S.modern_n_a,"§8.2 lost alternation, אסף.S: modern_n_a",2312,results/loc/section5/mh_predictions.csv,entry=אסף.S,modern_n_a,primary
+lost.אסף.S.modern_n_b,"§8.2 lost alternation, אסף.S: modern_n_b",321,results/loc/section5/mh_predictions.csv,entry=אסף.S,modern_n_b,primary
+lost.אסף.S.modern_class_k1,"§8.2 lost alternation, אסף.S: modern_class_k1",A/B,results/loc/section5/mh_predictions.csv,entry=אסף.S,modern_class_k1,primary
+lost.אסף.S.verdict_k1,"§8.2 lost alternation, אסף.S: verdict_k1",inconsistent,results/loc/section5/mh_predictions.csv,entry=אסף.S,verdict_k1,primary
+lost.אסף.S.modern_class_k2,"§8.2 lost alternation, אסף.S: modern_class_k2",A/B,results/loc/section5/mh_predictions.csv,entry=אסף.S,modern_class_k2,sensitivity
+lost.אסף.S.modern_class_k3,"§8.2 lost alternation, אסף.S: modern_class_k3",A/B,results/loc/section5/mh_predictions.csv,entry=אסף.S,modern_class_k3,sensitivity
+lost.אסף.S.expl_modern_class_strong,"§8.2 lost alternation, אסף.S: expl_modern_class_strong",A/B,results/loc/section5/mh_predictions.csv,entry=אסף.S,expl_modern_class_strong,exploratory
+lost.אסף.S.mikra_class_k1,"§8.2 lost alternation, אסף.S: mikra_class_k1",A/B,results/loc/section5/mh_predictions.csv,entry=אסף.S,mikra_class_k1,primary
+lost.אסף.S.mikra_class_of_counterpart,"§8.2 lost alternation, אסף.S: mikra_class_of_counterpart",,results/loc/section5/mh_predictions.csv,entry=אסף.S,mikra_class_of_counterpart,primary
+lost.אסף.S.lexicon_status,"§8.2 lost alternation, אסף.S: lexicon_status",core,results/loc/section5/mh_predictions.csv,entry=אסף.S,lexicon_status,primary
+lost.אסף.S.ref,"§8.2 lost alternation, אסף.S: ref",§8.2,results/loc/section5/mh_predictions.csv,entry=אסף.S,ref,primary
+lost.גזל.S.modern_n_a,"§8.2 lost alternation, גזל.S: modern_n_a",500,results/loc/section5/mh_predictions.csv,entry=גזל.S,modern_n_a,primary
+lost.גזל.S.modern_n_b,"§8.2 lost alternation, גזל.S: modern_n_b",194,results/loc/section5/mh_predictions.csv,entry=גזל.S,modern_n_b,primary
+lost.גזל.S.modern_class_k1,"§8.2 lost alternation, גזל.S: modern_class_k1",A/B,results/loc/section5/mh_predictions.csv,entry=גזל.S,modern_class_k1,primary
+lost.גזל.S.verdict_k1,"§8.2 lost alternation, גזל.S: verdict_k1",inconsistent,results/loc/section5/mh_predictions.csv,entry=גזל.S,verdict_k1,primary
+lost.גזל.S.modern_class_k2,"§8.2 lost alternation, גזל.S: modern_class_k2",A/B,results/loc/section5/mh_predictions.csv,entry=גזל.S,modern_class_k2,sensitivity
+lost.גזל.S.modern_class_k3,"§8.2 lost alternation, גזל.S: modern_class_k3",A/B,results/loc/section5/mh_predictions.csv,entry=גזל.S,modern_class_k3,sensitivity
+lost.גזל.S.expl_modern_class_strong,"§8.2 lost alternation, גזל.S: expl_modern_class_strong",A/B,results/loc/section5/mh_predictions.csv,entry=גזל.S,expl_modern_class_strong,exploratory
+lost.גזל.S.mikra_class_k1,"§8.2 lost alternation, גזל.S: mikra_class_k1",A/B,results/loc/section5/mh_predictions.csv,entry=גזל.S,mikra_class_k1,primary
+lost.גזל.S.mikra_class_of_counterpart,"§8.2 lost alternation, גזל.S: mikra_class_of_counterpart",,results/loc/section5/mh_predictions.csv,entry=גזל.S,mikra_class_of_counterpart,primary
+lost.גזל.S.lexicon_status,"§8.2 lost alternation, גזל.S: lexicon_status",core,results/loc/section5/mh_predictions.csv,entry=גזל.S,lexicon_status,primary
+lost.גזל.S.ref,"§8.2 lost alternation, גזל.S: ref",§8.2,results/loc/section5/mh_predictions.csv,entry=גזל.S,ref,primary
+lost.חסך.S.modern_n_a,"§8.2 lost alternation, חסך.S: modern_n_a",1916,results/loc/section5/mh_predictions.csv,entry=חסך.S,modern_n_a,primary
+lost.חסך.S.modern_n_b,"§8.2 lost alternation, חסך.S: modern_n_b",275,results/loc/section5/mh_predictions.csv,entry=חסך.S,modern_n_b,primary
+lost.חסך.S.modern_class_k1,"§8.2 lost alternation, חסך.S: modern_class_k1",A/B,results/loc/section5/mh_predictions.csv,entry=חסך.S,modern_class_k1,primary
+lost.חסך.S.verdict_k1,"§8.2 lost alternation, חסך.S: verdict_k1",inconsistent,results/loc/section5/mh_predictions.csv,entry=חסך.S,verdict_k1,primary
+lost.חסך.S.modern_class_k2,"§8.2 lost alternation, חסך.S: modern_class_k2",A/B,results/loc/section5/mh_predictions.csv,entry=חסך.S,modern_class_k2,sensitivity
+lost.חסך.S.modern_class_k3,"§8.2 lost alternation, חסך.S: modern_class_k3",A/B,results/loc/section5/mh_predictions.csv,entry=חסך.S,modern_class_k3,sensitivity
+lost.חסך.S.expl_modern_class_strong,"§8.2 lost alternation, חסך.S: expl_modern_class_strong",A/B,results/loc/section5/mh_predictions.csv,entry=חסך.S,expl_modern_class_strong,exploratory
+lost.חסך.S.mikra_class_k1,"§8.2 lost alternation, חסך.S: mikra_class_k1",ABSENT,results/loc/section5/mh_predictions.csv,entry=חסך.S,mikra_class_k1,primary
+lost.חסך.S.mikra_class_of_counterpart,"§8.2 lost alternation, חסך.S: mikra_class_of_counterpart",A,results/loc/section5/mh_predictions.csv,entry=חסך.S,mikra_class_of_counterpart,primary
+lost.חסך.S.lexicon_status,"§8.2 lost alternation, חסך.S: lexicon_status",mh_supplement,results/loc/section5/mh_predictions.csv,entry=חסך.S,lexicon_status,primary
+lost.חסך.S.ref,"§8.2 lost alternation, חסך.S: ref",§8.2,results/loc/section5/mh_predictions.csv,entry=חסך.S,ref,primary
+lost.חשך.S.modern_n_a,"§8.2 lost alternation, חשך.S: modern_n_a",2,results/loc/section5/mh_predictions.csv,entry=חשך.S,modern_n_a,primary
+lost.חשך.S.modern_n_b,"§8.2 lost alternation, חשך.S: modern_n_b",2,results/loc/section5/mh_predictions.csv,entry=חשך.S,modern_n_b,primary
+lost.חשך.S.modern_class_k1,"§8.2 lost alternation, חשך.S: modern_class_k1",A/B,results/loc/section5/mh_predictions.csv,entry=חשך.S,modern_class_k1,primary
+lost.חשך.S.verdict_k1,"§8.2 lost alternation, חשך.S: verdict_k1",inconsistent,results/loc/section5/mh_predictions.csv,entry=חשך.S,verdict_k1,primary
+lost.חשך.S.modern_class_k2,"§8.2 lost alternation, חשך.S: modern_class_k2",A/B,results/loc/section5/mh_predictions.csv,entry=חשך.S,modern_class_k2,sensitivity
+lost.חשך.S.modern_class_k3,"§8.2 lost alternation, חשך.S: modern_class_k3",INSUFFICIENT_EVIDENCE,results/loc/section5/mh_predictions.csv,entry=חשך.S,modern_class_k3,sensitivity
+lost.חשך.S.expl_modern_class_strong,"§8.2 lost alternation, חשך.S: expl_modern_class_strong",A/B,results/loc/section5/mh_predictions.csv,entry=חשך.S,expl_modern_class_strong,exploratory
+lost.חשך.S.mikra_class_k1,"§8.2 lost alternation, חשך.S: mikra_class_k1",A,results/loc/section5/mh_predictions.csv,entry=חשך.S,mikra_class_k1,primary
+lost.חשך.S.mikra_class_of_counterpart,"§8.2 lost alternation, חשך.S: mikra_class_of_counterpart",,results/loc/section5/mh_predictions.csv,entry=חשך.S,mikra_class_of_counterpart,primary
+lost.חשך.S.lexicon_status,"§8.2 lost alternation, חשך.S: lexicon_status",core,results/loc/section5/mh_predictions.csv,entry=חשך.S,lexicon_status,primary
+lost.חשך.S.ref,"§8.2 lost alternation, חשך.S: ref",§8.2 (MH spelling חסך: see חסך.S),results/loc/section5/mh_predictions.csv,entry=חשך.S,ref,primary
+lost.ירה.S.modern_n_a,"§8.2 lost alternation, ירה.S: modern_n_a",5240,results/loc/section5/mh_predictions.csv,entry=ירה.S,modern_n_a,primary
+lost.ירה.S.modern_n_b,"§8.2 lost alternation, ירה.S: modern_n_b",412,results/loc/section5/mh_predictions.csv,entry=ירה.S,modern_n_b,primary
+lost.ירה.S.modern_class_k1,"§8.2 lost alternation, ירה.S: modern_class_k1",A/B,results/loc/section5/mh_predictions.csv,entry=ירה.S,modern_class_k1,primary
+lost.ירה.S.verdict_k1,"§8.2 lost alternation, ירה.S: verdict_k1",inconsistent,results/loc/section5/mh_predictions.csv,entry=ירה.S,verdict_k1,primary
+lost.ירה.S.modern_class_k2,"§8.2 lost alternation, ירה.S: modern_class_k2",A/B,results/loc/section5/mh_predictions.csv,entry=ירה.S,modern_class_k2,sensitivity
+lost.ירה.S.modern_class_k3,"§8.2 lost alternation, ירה.S: modern_class_k3",A/B,results/loc/section5/mh_predictions.csv,entry=ירה.S,modern_class_k3,sensitivity
+lost.ירה.S.expl_modern_class_strong,"§8.2 lost alternation, ירה.S: expl_modern_class_strong",A/B,results/loc/section5/mh_predictions.csv,entry=ירה.S,expl_modern_class_strong,exploratory
+lost.ירה.S.mikra_class_k1,"§8.2 lost alternation, ירה.S: mikra_class_k1",A,results/loc/section5/mh_predictions.csv,entry=ירה.S,mikra_class_k1,primary
+lost.ירה.S.mikra_class_of_counterpart,"§8.2 lost alternation, ירה.S: mikra_class_of_counterpart",,results/loc/section5/mh_predictions.csv,entry=ירה.S,mikra_class_of_counterpart,primary
+lost.ירה.S.lexicon_status,"§8.2 lost alternation, ירה.S: lexicon_status",core,results/loc/section5/mh_predictions.csv,entry=ירה.S,lexicon_status,primary
+lost.ירה.S.ref,"§8.2 lost alternation, ירה.S: ref",§8.2,results/loc/section5/mh_predictions.csv,entry=ירה.S,ref,primary
+lost.מחה.S.modern_n_a,"§8.2 lost alternation, מחה.S: modern_n_a",92,results/loc/section5/mh_predictions.csv,entry=מחה.S,modern_n_a,primary
+lost.מחה.S.modern_n_b,"§8.2 lost alternation, מחה.S: modern_n_b",17,results/loc/section5/mh_predictions.csv,entry=מחה.S,modern_n_b,primary
+lost.מחה.S.modern_class_k1,"§8.2 lost alternation, מחה.S: modern_class_k1",A/B,results/loc/section5/mh_predictions.csv,entry=מחה.S,modern_class_k1,primary
+lost.מחה.S.verdict_k1,"§8.2 lost alternation, מחה.S: verdict_k1",inconsistent,results/loc/section5/mh_predictions.csv,entry=מחה.S,verdict_k1,primary
+lost.מחה.S.modern_class_k2,"§8.2 lost alternation, מחה.S: modern_class_k2",A/B,results/loc/section5/mh_predictions.csv,entry=מחה.S,modern_class_k2,sensitivity
+lost.מחה.S.modern_class_k3,"§8.2 lost alternation, מחה.S: modern_class_k3",A/B,results/loc/section5/mh_predictions.csv,entry=מחה.S,modern_class_k3,sensitivity
+lost.מחה.S.expl_modern_class_strong,"§8.2 lost alternation, מחה.S: expl_modern_class_strong",A/B,results/loc/section5/mh_predictions.csv,entry=מחה.S,expl_modern_class_strong,exploratory
+lost.מחה.S.mikra_class_k1,"§8.2 lost alternation, מחה.S: mikra_class_k1",A/B,results/loc/section5/mh_predictions.csv,entry=מחה.S,mikra_class_k1,primary
+lost.מחה.S.mikra_class_of_counterpart,"§8.2 lost alternation, מחה.S: mikra_class_of_counterpart",,results/loc/section5/mh_predictions.csv,entry=מחה.S,mikra_class_of_counterpart,primary
+lost.מחה.S.lexicon_status,"§8.2 lost alternation, מחה.S: lexicon_status",core,results/loc/section5/mh_predictions.csv,entry=מחה.S,lexicon_status,primary
+lost.מחה.S.ref,"§8.2 lost alternation, מחה.S: ref",§8.2,results/loc/section5/mh_predictions.csv,entry=מחה.S,ref,primary
+lost.נזה.C.modern_n_a,"§8.2 lost alternation, נזה.C: modern_n_a",1,results/loc/section5/mh_predictions.csv,entry=נזה.C,modern_n_a,primary
+lost.נזה.C.modern_n_b,"§8.2 lost alternation, נזה.C: modern_n_b",0,results/loc/section5/mh_predictions.csv,entry=נזה.C,modern_n_b,primary
+lost.נזה.C.modern_class_k1,"§8.2 lost alternation, נזה.C: modern_class_k1",A,results/loc/section5/mh_predictions.csv,entry=נזה.C,modern_class_k1,primary
+lost.נזה.C.verdict_k1,"§8.2 lost alternation, נזה.C: verdict_k1",consistent,results/loc/section5/mh_predictions.csv,entry=נזה.C,verdict_k1,primary
+lost.נזה.C.modern_class_k2,"§8.2 lost alternation, נזה.C: modern_class_k2",INSUFFICIENT_EVIDENCE,results/loc/section5/mh_predictions.csv,entry=נזה.C,modern_class_k2,sensitivity
+lost.נזה.C.modern_class_k3,"§8.2 lost alternation, נזה.C: modern_class_k3",INSUFFICIENT_EVIDENCE,results/loc/section5/mh_predictions.csv,entry=נזה.C,modern_class_k3,sensitivity
+lost.נזה.C.expl_modern_class_strong,"§8.2 lost alternation, נזה.C: expl_modern_class_strong",NO_STRONG_EVIDENCE,results/loc/section5/mh_predictions.csv,entry=נזה.C,expl_modern_class_strong,exploratory
+lost.נזה.C.mikra_class_k1,"§8.2 lost alternation, נזה.C: mikra_class_k1",B,results/loc/section5/mh_predictions.csv,entry=נזה.C,mikra_class_k1,primary
+lost.נזה.C.mikra_class_of_counterpart,"§8.2 lost alternation, נזה.C: mikra_class_of_counterpart",,results/loc/section5/mh_predictions.csv,entry=נזה.C,mikra_class_of_counterpart,primary
+lost.נזה.C.lexicon_status,"§8.2 lost alternation, נזה.C: lexicon_status",core,results/loc/section5/mh_predictions.csv,entry=נזה.C,lexicon_status,primary
+lost.נזה.C.ref,"§8.2 lost alternation, נזה.C: ref",§8.2 (היזה),results/loc/section5/mh_predictions.csv,entry=נזה.C,ref,primary
+lost.סור.C.modern_n_a,"§8.2 lost alternation, סור.C: modern_n_a",4814,results/loc/section5/mh_predictions.csv,entry=סור.C,modern_n_a,primary
+lost.סור.C.modern_n_b,"§8.2 lost alternation, סור.C: modern_n_b",625,results/loc/section5/mh_predictions.csv,entry=סור.C,modern_n_b,primary
+lost.סור.C.modern_class_k1,"§8.2 lost alternation, סור.C: modern_class_k1",A/B,results/loc/section5/mh_predictions.csv,entry=סור.C,modern_class_k1,primary
+lost.סור.C.verdict_k1,"§8.2 lost alternation, סור.C: verdict_k1",inconsistent,results/loc/section5/mh_predictions.csv,entry=סור.C,verdict_k1,primary
+lost.סור.C.modern_class_k2,"§8.2 lost alternation, סור.C: modern_class_k2",A/B,results/loc/section5/mh_predictions.csv,entry=סור.C,modern_class_k2,sensitivity
+lost.סור.C.modern_class_k3,"§8.2 lost alternation, סור.C: modern_class_k3",A/B,results/loc/section5/mh_predictions.csv,entry=סור.C,modern_class_k3,sensitivity
+lost.סור.C.expl_modern_class_strong,"§8.2 lost alternation, סור.C: expl_modern_class_strong",A/B,results/loc/section5/mh_predictions.csv,entry=סור.C,expl_modern_class_strong,exploratory
+lost.סור.C.mikra_class_k1,"§8.2 lost alternation, סור.C: mikra_class_k1",A/B,results/loc/section5/mh_predictions.csv,entry=סור.C,mikra_class_k1,primary
+lost.סור.C.mikra_class_of_counterpart,"§8.2 lost alternation, סור.C: mikra_class_of_counterpart",,results/loc/section5/mh_predictions.csv,entry=סור.C,mikra_class_of_counterpart,primary
+lost.סור.C.lexicon_status,"§8.2 lost alternation, סור.C: lexicon_status",core,results/loc/section5/mh_predictions.csv,entry=סור.C,lexicon_status,primary
+lost.סור.C.ref,"§8.2 lost alternation, סור.C: ref",§8.2,results/loc/section5/mh_predictions.csv,entry=סור.C,ref,primary
+lost.שים.S.modern_n_a,"§8.2 lost alternation, שים.S: modern_n_a",2533,results/loc/section5/mh_predictions.csv,entry=שים.S,modern_n_a,primary
+lost.שים.S.modern_n_b,"§8.2 lost alternation, שים.S: modern_n_b",1419,results/loc/section5/mh_predictions.csv,entry=שים.S,modern_n_b,primary
+lost.שים.S.modern_class_k1,"§8.2 lost alternation, שים.S: modern_class_k1",A/B,results/loc/section5/mh_predictions.csv,entry=שים.S,modern_class_k1,primary
+lost.שים.S.verdict_k1,"§8.2 lost alternation, שים.S: verdict_k1",inconsistent,results/loc/section5/mh_predictions.csv,entry=שים.S,verdict_k1,primary
+lost.שים.S.modern_class_k2,"§8.2 lost alternation, שים.S: modern_class_k2",A/B,results/loc/section5/mh_predictions.csv,entry=שים.S,modern_class_k2,sensitivity
+lost.שים.S.modern_class_k3,"§8.2 lost alternation, שים.S: modern_class_k3",A/B,results/loc/section5/mh_predictions.csv,entry=שים.S,modern_class_k3,sensitivity
+lost.שים.S.expl_modern_class_strong,"§8.2 lost alternation, שים.S: expl_modern_class_strong",A/B,results/loc/section5/mh_predictions.csv,entry=שים.S,expl_modern_class_strong,exploratory
+lost.שים.S.mikra_class_k1,"§8.2 lost alternation, שים.S: mikra_class_k1",A/B,results/loc/section5/mh_predictions.csv,entry=שים.S,mikra_class_k1,primary
+lost.שים.S.mikra_class_of_counterpart,"§8.2 lost alternation, שים.S: mikra_class_of_counterpart",,results/loc/section5/mh_predictions.csv,entry=שים.S,mikra_class_of_counterpart,primary
+lost.שים.S.lexicon_status,"§8.2 lost alternation, שים.S: lexicon_status",core,results/loc/section5/mh_predictions.csv,entry=שים.S,lexicon_status,primary
+lost.שים.S.ref,"§8.2 lost alternation, שים.S: ref",§8.2,results/loc/section5/mh_predictions.csv,entry=שים.S,ref,primary
+lost.entries,§8.2 lost alternation: lexicon entries,9,results/loc/section5/mh_predictions.csv,"prediction=lost_frame_A_survives; paper verb = bh_counterpart if set, else entry",count,primary
+lost.paper_verbs,§8.2 lost alternation: distinct paper verbs,8,results/loc/section5/mh_predictions.csv,"prediction=lost_frame_A_survives; paper verb = bh_counterpart if set, else entry",count of distinct paper verbs,primary
+lost.inconsistent.entries,§8.2: inconsistent lexicon entries (k = 1),8,results/loc/section5/mh_predictions.csv,"prediction=lost_frame_A_survives; paper verb = bh_counterpart if set, else entry, verdict_k1=inconsistent",count,primary
+lost.inconsistent.paper_verbs,§8.2: inconsistent paper verbs (k = 1),7,results/loc/section5/mh_predictions.csv,"prediction=lost_frame_A_survives; paper verb = bh_counterpart if set, else entry, verdict_k1=inconsistent",count of distinct paper verbs,primary
+lost.inconsistent.list,§8.2: inconsistent entries,אסף.S; גזל.S; חסך.S; חשך.S; ירה.S; מחה.S; סור.C; שים.S,results/loc/section5/mh_predictions.csv,"prediction=lost_frame_A_survives; paper verb = bh_counterpart if set, else entry, verdict_k1=inconsistent",entry,primary
+neverb.entries,BH A / (B) entries checked for 'never B in MH',148,results/loc/section5/mh_never_b.csv,all rows,count,primary
+neverb.violations,entries B in Modern although paper A / (B),2,results/loc/section5/mh_never_b.csv,violates_paper_class=true,count,primary
+neverb.violations.entries,those entries,מוש.C (Mikra ABSENT); מלק.S (Mikra ABSENT),results/loc/section5/mh_never_b.csv,violates_paper_class=true,"entry, mikra_class_k1",primary
+tmpl.paper_listed.A.S,"paper template count (paper_listed, class A, S)",46,results/loc/section5/templates.csv,"corpus=paper, scope=paper_listed, class=A, template=S",n,descriptive
+tmpl.paper_listed.A.I,"paper template count (paper_listed, class A, I)",12,results/loc/section5/templates.csv,"corpus=paper, scope=paper_listed, class=A, template=I",n,descriptive
+tmpl.paper_listed.A.C,"paper template count (paper_listed, class A, C)",38,results/loc/section5/templates.csv,"corpus=paper, scope=paper_listed, class=A, template=C",n,descriptive
+tmpl.paper_listed.A/B.S,"paper template count (paper_listed, class A/B, S)",31,results/loc/section5/templates.csv,"corpus=paper, scope=paper_listed, class=A/B, template=S",n,descriptive
+tmpl.paper_listed.A/B.I,"paper template count (paper_listed, class A/B, I)",7,results/loc/section5/templates.csv,"corpus=paper, scope=paper_listed, class=A/B, template=I",n,descriptive
+tmpl.paper_listed.A/B.C,"paper template count (paper_listed, class A/B, C)",7,results/loc/section5/templates.csv,"corpus=paper, scope=paper_listed, class=A/B, template=C",n,descriptive
+tmpl.paper_listed.B.S,"paper template count (paper_listed, class B, S)",19,results/loc/section5/templates.csv,"corpus=paper, scope=paper_listed, class=B, template=S",n,descriptive
+tmpl.paper_listed.B.I,"paper template count (paper_listed, class B, I)",15,results/loc/section5/templates.csv,"corpus=paper, scope=paper_listed, class=B, template=I",n,descriptive
+tmpl.paper_listed.B.C,"paper template count (paper_listed, class B, C)",3,results/loc/section5/templates.csv,"corpus=paper, scope=paper_listed, class=B, template=C",n,descriptive
+tmpl.paper_stated.A.S,"paper template count (paper_stated, class A, S)",45,results/loc/section5/templates.csv,"corpus=paper, scope=paper_stated, class=A, template=S",n,descriptive
+tmpl.paper_stated.A.I,"paper template count (paper_stated, class A, I)",12,results/loc/section5/templates.csv,"corpus=paper, scope=paper_stated, class=A, template=I",n,descriptive
+tmpl.paper_stated.A.C,"paper template count (paper_stated, class A, C)",38,results/loc/section5/templates.csv,"corpus=paper, scope=paper_stated, class=A, template=C",n,descriptive
+tmpl.paper_stated.A/B.S,"paper template count (paper_stated, class A/B, S)",31,results/loc/section5/templates.csv,"corpus=paper, scope=paper_stated, class=A/B, template=S",n,descriptive
+tmpl.paper_stated.A/B.I,"paper template count (paper_stated, class A/B, I)",7,results/loc/section5/templates.csv,"corpus=paper, scope=paper_stated, class=A/B, template=I",n,descriptive
+tmpl.paper_stated.A/B.C,"paper template count (paper_stated, class A/B, C)",7,results/loc/section5/templates.csv,"corpus=paper, scope=paper_stated, class=A/B, template=C",n,descriptive
+tmpl.paper_stated.B.S,"paper template count (paper_stated, class B, S)",19,results/loc/section5/templates.csv,"corpus=paper, scope=paper_stated, class=B, template=S",n,descriptive
+tmpl.paper_stated.B.I,"paper template count (paper_stated, class B, I)",15,results/loc/section5/templates.csv,"corpus=paper, scope=paper_stated, class=B, template=I",n,descriptive
+tmpl.paper_stated.B.C,"paper template count (paper_stated, class B, C)",3,results/loc/section5/templates.csv,"corpus=paper, scope=paper_stated, class=B, template=C",n,descriptive
+tmpl.mikra.A.S,"our exact core keys (mikra, our class A, S)",11 (0.55),results/loc/section5/templates.csv,"corpus=mikra, scope=exact_core_keys, class=A, template=S",n (share_of_single_template_keys),descriptive
+tmpl.mikra.A.I,"our exact core keys (mikra, our class A, I)",1 (0.05),results/loc/section5/templates.csv,"corpus=mikra, scope=exact_core_keys, class=A, template=I",n (share_of_single_template_keys),descriptive
+tmpl.mikra.A.C,"our exact core keys (mikra, our class A, C)",8 (0.4),results/loc/section5/templates.csv,"corpus=mikra, scope=exact_core_keys, class=A, template=C",n (share_of_single_template_keys),descriptive
+tmpl.mikra.A/B.S,"our exact core keys (mikra, our class A/B, S)",33 (0.5),results/loc/section5/templates.csv,"corpus=mikra, scope=exact_core_keys, class=A/B, template=S",n (share_of_single_template_keys),descriptive
+tmpl.mikra.A/B.I,"our exact core keys (mikra, our class A/B, I)",7 (0.1061),results/loc/section5/templates.csv,"corpus=mikra, scope=exact_core_keys, class=A/B, template=I",n (share_of_single_template_keys),descriptive
+tmpl.mikra.A/B.C,"our exact core keys (mikra, our class A/B, C)",26 (0.3939),results/loc/section5/templates.csv,"corpus=mikra, scope=exact_core_keys, class=A/B, template=C",n (share_of_single_template_keys),descriptive
+tmpl.mikra.B.S,"our exact core keys (mikra, our class B, S)",8 (0.5333),results/loc/section5/templates.csv,"corpus=mikra, scope=exact_core_keys, class=B, template=S",n (share_of_single_template_keys),descriptive
+tmpl.mikra.B.I,"our exact core keys (mikra, our class B, I)",3 (0.2),results/loc/section5/templates.csv,"corpus=mikra, scope=exact_core_keys, class=B, template=I",n (share_of_single_template_keys),descriptive
+tmpl.mikra.B.C,"our exact core keys (mikra, our class B, C)",4 (0.2667),results/loc/section5/templates.csv,"corpus=mikra, scope=exact_core_keys, class=B, template=C",n (share_of_single_template_keys),descriptive
+tmpl.modern.A.S,"our exact core keys (modern, our class A, S)",5 (0.7143),results/loc/section5/templates.csv,"corpus=modern, scope=exact_core_keys, class=A, template=S",n (share_of_single_template_keys),descriptive
+tmpl.modern.A.I,"our exact core keys (modern, our class A, I)",1 (0.1429),results/loc/section5/templates.csv,"corpus=modern, scope=exact_core_keys, class=A, template=I",n (share_of_single_template_keys),descriptive
+tmpl.modern.A.C,"our exact core keys (modern, our class A, C)",1 (0.1429),results/loc/section5/templates.csv,"corpus=modern, scope=exact_core_keys, class=A, template=C",n (share_of_single_template_keys),descriptive
+tmpl.modern.A/B.S,"our exact core keys (modern, our class A/B, S)",66 (0.5323),results/loc/section5/templates.csv,"corpus=modern, scope=exact_core_keys, class=A/B, template=S",n (share_of_single_template_keys),descriptive
+tmpl.modern.A/B.I,"our exact core keys (modern, our class A/B, I)",18 (0.1452),results/loc/section5/templates.csv,"corpus=modern, scope=exact_core_keys, class=A/B, template=I",n (share_of_single_template_keys),descriptive
+tmpl.modern.A/B.C,"our exact core keys (modern, our class A/B, C)",40 (0.3226),results/loc/section5/templates.csv,"corpus=modern, scope=exact_core_keys, class=A/B, template=C",n (share_of_single_template_keys),descriptive
+tmpl.modern.B.S,"our exact core keys (modern, our class B, S)",2 (0.5),results/loc/section5/templates.csv,"corpus=modern, scope=exact_core_keys, class=B, template=S",n (share_of_single_template_keys),descriptive
+tmpl.modern.B.I,"our exact core keys (modern, our class B, I)",1 (0.25),results/loc/section5/templates.csv,"corpus=modern, scope=exact_core_keys, class=B, template=I",n (share_of_single_template_keys),descriptive
+tmpl.modern.B.C,"our exact core keys (modern, our class B, C)",1 (0.25),results/loc/section5/templates.csv,"corpus=modern, scope=exact_core_keys, class=B, template=C",n (share_of_single_template_keys),descriptive
+g5.pooled.R0,"G5 pooled clean macro-F1, R0 (agreement with SILVER, validation)",0.3066,annotation/gold/VALIDATION_CHOICE.json,choice.pooled_macro_f1,R0,primary
+g5.pooled.R1,"G5 pooled clean macro-F1, R1 (agreement with SILVER, validation)",0.3329,annotation/gold/VALIDATION_CHOICE.json,choice.pooled_macro_f1,R1,primary
+g5.pooled.R2,"G5 pooled clean macro-F1, R2 (agreement with SILVER, validation)",0.3251,annotation/gold/VALIDATION_CHOICE.json,choice.pooled_macro_f1,R2,primary
+g5.chosen,G5 chosen variant,R0,annotation/gold/VALIDATION_CHOICE.json,choice,chosen,primary
+g5.mcnemar_p,"G5 McNemar p, R1 vs R0",1.0,annotation/gold/VALIDATION_CHOICE.json,choice.mcnemar.R1_vs_R0,p,primary
+g6.mikra.n,G6 clean test items scored (mikra),218,results/loc/section5_figures/evidence_sources/mikra-test.score.json,sets.clean.variants.R0,n,primary
+g6.mikra.macro_f1,G6 clean macro-F1 R0 (mikra; agreement with SILVER),0.156,results/loc/section5_figures/evidence_sources/mikra-test.score.json,sets.clean.variants.R0,macro_f1,primary
+g6.mikra.A.precision,G6 A precision (mikra),10/21,results/loc/section5_figures/evidence_sources/mikra-test.score.json,sets.clean.variants.R0.A,tp/(tp+fp),primary
+g6.mikra.A.recall,G6 A recall (mikra),10/85,results/loc/section5_figures/evidence_sources/mikra-test.score.json,sets.clean.variants.R0.A,tp/(tp+fn),primary
+g6.mikra.B.precision,G6 B precision (mikra),3/19,results/loc/section5_figures/evidence_sources/mikra-test.score.json,sets.clean.variants.R0.B,tp/(tp+fp),primary
+g6.mikra.B.recall,G6 B recall (mikra),3/30,results/loc/section5_figures/evidence_sources/mikra-test.score.json,sets.clean.variants.R0.B,tp/(tp+fn),primary
+g6.mikra.undetermined,G6 share UNDETERMINED (mikra),0.555,results/loc/section5_figures/evidence_sources/mikra-test.score.json,sets.clean.variants.R0,share_undetermined,primary
+g6.modern.n,G6 clean test items scored (modern),242,results/loc/section5_figures/evidence_sources/modern-test.score.json,sets.clean.variants.R0,n,primary
+g6.modern.macro_f1,G6 clean macro-F1 R0 (modern; agreement with SILVER),0.23,results/loc/section5_figures/evidence_sources/modern-test.score.json,sets.clean.variants.R0,macro_f1,primary
+g6.modern.A.precision,G6 A precision (modern),6/12,results/loc/section5_figures/evidence_sources/modern-test.score.json,sets.clean.variants.R0.A,tp/(tp+fp),primary
+g6.modern.A.recall,G6 A recall (modern),6/67,results/loc/section5_figures/evidence_sources/modern-test.score.json,sets.clean.variants.R0.A,tp/(tp+fn),primary
+g6.modern.B.precision,G6 B precision (modern),6/16,results/loc/section5_figures/evidence_sources/modern-test.score.json,sets.clean.variants.R0.B,tp/(tp+fp),primary
+g6.modern.B.recall,G6 B recall (modern),6/23,results/loc/section5_figures/evidence_sources/modern-test.score.json,sets.clean.variants.R0.B,tp/(tp+fn),primary
+g6.modern.undetermined,G6 share UNDETERMINED (modern),0.442,results/loc/section5_figures/evidence_sources/modern-test.score.json,sets.clean.variants.R0,share_undetermined,primary
+anchor.agree,anchor: SILVER = the paper's frame,44/46,results/loc/section5_figures/evidence_sources/diagnose-d076-summary.json,anchor,agree/n,primary
+anchor.wilson,anchor Wilson 95% CI,"[0.8547, 0.988]",results/loc/section5_figures/evidence_sources/diagnose-d076-summary.json,anchor,wilson95,primary
+paperex.bare_np,"dev paper examples, rule bare_np: agree / decided",1/1,results/loc/section5_figures/evidence_sources/diagnose-d076-summary.json,paper.by_rule.bare_np,agree/n,primary
+paperex.complementary,"dev paper examples, rule complementary: agree / decided",14/16,results/loc/section5_figures/evidence_sources/diagnose-d076-summary.json,paper.by_rule.complementary,agree/n,primary
+paperex.do_only_location,"dev paper examples, rule do_only_location: agree / decided",1/1,results/loc/section5_figures/evidence_sources/diagnose-d076-summary.json,paper.by_rule.do_only_location,agree/n,primary
+paperex.do_only_locatum,"dev paper examples, rule do_only_locatum: agree / decided",0/2,results/loc/section5_figures/evidence_sources/diagnose-d076-summary.json,paper.by_rule.do_only_locatum,agree/n,primary
+paperex.partitive,"dev paper examples, rule partitive: agree / decided",1/3,results/loc/section5_figures/evidence_sources/diagnose-d076-summary.json,paper.by_rule.partitive,agree/n,primary
+weak.mikra,share of decided A/B frames decided by weak rules (mikra),0.4595,results/loc/section5_figures/evidence_sources/diagnose-d076-summary.json,extract.mikra,weak_share_of_decided,primary
+undet.mikra.no_object,UNDETERMINED by reason (mikra): no_object,2620,results/loc/section5_figures/evidence_sources/diagnose-d076-summary.json,extract.mikra.outcome_reason,"outcome=UNDETERMINED, reason=no_object",primary
+undet.mikra.no_arguments,UNDETERMINED by reason (mikra): no_arguments,2264,results/loc/section5_figures/evidence_sources/diagnose-d076-summary.json,extract.mikra.outcome_reason,"outcome=UNDETERMINED, reason=no_arguments",primary
+undet.mikra.do_only_untyped,UNDETERMINED by reason (mikra): do_only_untyped,2018,results/loc/section5_figures/evidence_sources/diagnose-d076-summary.json,extract.mikra.outcome_reason,"outcome=UNDETERMINED, reason=do_only_untyped",primary
+undet.mikra.animate_or_unclear_pair,UNDETERMINED by reason (mikra): animate_or_unclear_pair,1272,results/loc/section5_figures/evidence_sources/diagnose-d076-summary.json,extract.mikra.outcome_reason,"outcome=UNDETERMINED, reason=animate_or_unclear_pair",primary
+undet.mikra.elided_object,UNDETERMINED by reason (mikra): elided_object,117,results/loc/section5_figures/evidence_sources/diagnose-d076-summary.json,extract.mikra.outcome_reason,"outcome=UNDETERMINED, reason=elided_object",primary
+dev.mikra.strong,dev: strong-rule decisions agreeing with SILVER (mikra),4/5,results/loc/section5_figures/evidence_sources/diagnose-d076-summary.json,dev.mikra.decided.strong_rules,agree/n,primary
+dev.mikra.weak,dev: weak-rule decisions agreeing with SILVER (mikra),4/11,results/loc/section5_figures/evidence_sources/diagnose-d076-summary.json,dev.mikra.decided.weak_rules,agree/n,primary
+weak.modern,share of decided A/B frames decided by weak rules (modern),0.3709,results/loc/section5_figures/evidence_sources/diagnose-d076-summary.json,extract.modern,weak_share_of_decided,primary
+undet.modern.no_object,UNDETERMINED by reason (modern): no_object,451460,results/loc/section5_figures/evidence_sources/diagnose-d076-summary.json,extract.modern.outcome_reason,"outcome=UNDETERMINED, reason=no_object",primary
+undet.modern.do_only_untyped,UNDETERMINED by reason (modern): do_only_untyped,399370,results/loc/section5_figures/evidence_sources/diagnose-d076-summary.json,extract.modern.outcome_reason,"outcome=UNDETERMINED, reason=do_only_untyped",primary
+undet.modern.animate_or_unclear_pair,UNDETERMINED by reason (modern): animate_or_unclear_pair,316781,results/loc/section5_figures/evidence_sources/diagnose-d076-summary.json,extract.modern.outcome_reason,"outcome=UNDETERMINED, reason=animate_or_unclear_pair",primary
+undet.modern.no_arguments,UNDETERMINED by reason (modern): no_arguments,265437,results/loc/section5_figures/evidence_sources/diagnose-d076-summary.json,extract.modern.outcome_reason,"outcome=UNDETERMINED, reason=no_arguments",primary
+undet.modern.elided_object,UNDETERMINED by reason (modern): elided_object,5505,results/loc/section5_figures/evidence_sources/diagnose-d076-summary.json,extract.modern.outcome_reason,"outcome=UNDETERMINED, reason=elided_object",primary
+dev.modern.strong,dev: strong-rule decisions agreeing with SILVER (modern),7/8,results/loc/section5_figures/evidence_sources/diagnose-d076-summary.json,dev.modern.decided.strong_rules,agree/n,primary
+dev.modern.weak,dev: weak-rule decisions agreeing with SILVER (modern),6/10,results/loc/section5_figures/evidence_sources/diagnose-d076-summary.json,dev.modern.decided.weak_rules,agree/n,primary
+bhsa.frozen.class_vs_paper,"Mikra class = paper, frozen identification",0.2023,results/loc/section5_figures/evidence_sources/mikra-bhsa-compare-summary.json,frozen,class_vs_paper_accuracy,sensitivity
+bhsa.frozen.ce_of_testable,"Mikra counterexamples / testable, frozen identification",22/61,results/loc/section5_figures/evidence_sources/mikra-bhsa-compare-summary.json,frozen.identity_strict,COUNTEREXAMPLE/(COUNTEREXAMPLE+IDENTITY_ATTESTED),sensitivity
+bhsa.bhsa.class_vs_paper,"Mikra class = paper, bhsa identification",0.2902,results/loc/section5_figures/evidence_sources/mikra-bhsa-compare-summary.json,bhsa,class_vs_paper_accuracy,sensitivity
+bhsa.bhsa.ce_of_testable,"Mikra counterexamples / testable, bhsa identification",20/61,results/loc/section5_figures/evidence_sources/mikra-bhsa-compare-summary.json,bhsa.identity_strict,COUNTEREXAMPLE/(COUNTEREXAMPLE+IDENTITY_ATTESTED),sensitivity

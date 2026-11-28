@@ -1,0 +1,928 @@
+{
+  "version": "diagnose-d076",
+  "variant": "R0",
+  "measure": "agreement with SILVER labels (AI, two independent passes, adjudicated) - not validated accuracy",
+  "criteria": {
+    "C1": "share of the audit items decided by a weak rule or whose key's audited class / verdict changes under view (a, m = 2) or view (b) >= 0.5",
+    "C2": "share of the Mikra COUNTEREXAMPLEs that are not COUNTEREXAMPLE at m = 2 >= 0.5",
+    "rule": "C1 or C2 -> 'improve first (D3), then a smaller re-drawn audit'; else 'run EA now' (D-076)"
+  },
+  "extracts": {
+    "mikra": "mikra-lexicon-050bcb214f",
+    "modern": "modern-lexicon-809d3c3aef"
+  },
+  "dev": {
+    "mikra": {
+      "n_items": 132,
+      "gold_frames": {
+        "A": 61,
+        "NOT_TARGET": 30,
+        "NON_LOCATIVE": 18,
+        "B": 21,
+        "AMBIGUOUS": 2
+      },
+      "abstained": 3,
+      "decomposition_gold_AB": {
+        "agree": 8,
+        "ambiguous": 4,
+        "do_not_extracted": 14,
+        "non_locative": 1,
+        "not_identified": 22,
+        "object_elided": 5,
+        "undetermined_noun_type": 20,
+        "wrong_frame": 7
+      },
+      "n_gold_AB": 81,
+      "not_identified_by_stratum": {
+        "I-1+I-4/A": 3,
+        "I-1+I-4/A/B": 1,
+        "I-1+I-4/HOMOGRAPH": 1,
+        "I-1/A": 1,
+        "I-4/A": 7,
+        "I-4/A/B": 6,
+        "I-4/B": 1,
+        "I-4/MIXED": 2
+      },
+      "decided": {
+        "n": 16,
+        "agree": 8,
+        "by_rule": {
+          "complementary": {
+            "agree": 4,
+            "n": 5
+          },
+          "do_only_location": {
+            "agree": 1,
+            "n": 6
+          },
+          "do_only_locatum": {
+            "agree": 3,
+            "n": 5
+          }
+        },
+        "weak_rules": {
+          "agree": 4,
+          "n": 11
+        },
+        "strong_rules": {
+          "agree": 4,
+          "n": 5
+        }
+      },
+      "extraction": {
+        "do_n": 89,
+        "do_recall_raw": 0.3596,
+        "do_n_identified": 67,
+        "do_recall_identified_raw": 0.4776,
+        "do_recall_identified_corrected": 0.5075,
+        "do_miss_identified_no_do_extracted": 14,
+        "pp_n_identified": 46,
+        "pp_recall_identified": 0.7826
+      },
+      "macro_f1_by_set": {
+        "all": {
+          "n": 129,
+          "clusters": 69,
+          "macro_f1": 0.13703703703703704,
+          "ci95": [
+            0.0469,
+            0.2506
+          ]
+        },
+        "frozen_sample": {
+          "n": 96,
+          "clusters": 60,
+          "macro_f1": 0.18,
+          "ci95": [
+            0.0698,
+            0.3124
+          ]
+        },
+        "supplement": {
+          "n": 33,
+          "clusters": 22,
+          "macro_f1": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "frozen_lexicon_strata": {
+          "n": 96,
+          "clusters": 60,
+          "macro_f1": 0.18,
+          "ci95": [
+            0.0698,
+            0.3124
+          ]
+        },
+        "identified_only": {
+          "n": 96,
+          "clusters": 60,
+          "macro_f1": 0.18,
+          "ci95": [
+            0.0698,
+            0.3124
+          ]
+        }
+      }
+    },
+    "modern": {
+      "n_items": 137,
+      "gold_frames": {
+        "NON_LOCATIVE": 53,
+        "A": 37,
+        "NOT_TARGET": 28,
+        "B": 16,
+        "AMBIGUOUS": 3
+      },
+      "abstained": 9,
+      "decomposition_gold_AB": {
+        "agree": 13,
+        "do_not_extracted": 2,
+        "not_identified": 18,
+        "object_elided": 1,
+        "undetermined_noun_type": 11,
+        "wrong_frame": 2
+      },
+      "n_gold_AB": 47,
+      "not_identified_by_stratum": {
+        "NONPAPER": 7,
+        "I-1+I-4/HOMOGRAPH": 1,
+        "I-4/A": 4,
+        "I-4/A/B": 3,
+        "I-4/B": 1,
+        "I-4/MH": 1,
+        "I-4/MIXED": 1
+      },
+      "decided": {
+        "n": 18,
+        "agree": 13,
+        "by_rule": {
+          "complementary": {
+            "agree": 7,
+            "n": 8
+          },
+          "do_only_location": {
+            "agree": 2,
+            "n": 3
+          },
+          "do_only_locatum": {
+            "agree": 4,
+            "n": 7
+          }
+        },
+        "weak_rules": {
+          "agree": 6,
+          "n": 10
+        },
+        "strong_rules": {
+          "agree": 7,
+          "n": 8
+        }
+      },
+      "extraction": {
+        "do_n": 98,
+        "do_recall_raw": 0.3776,
+        "do_n_identified": 56,
+        "do_recall_identified_raw": 0.6607,
+        "do_recall_identified_corrected": 0.875,
+        "do_miss_identified_no_do_extracted": 2,
+        "pp_n_identified": 30,
+        "pp_recall_identified": 0.8
+      },
+      "macro_f1_by_set": {
+        "all": {
+          "n": 128,
+          "clusters": 83,
+          "macro_f1": 0.40617848970251713,
+          "ci95": [
+            0.2078,
+            0.5668
+          ]
+        },
+        "frozen_sample": {
+          "n": 96,
+          "clusters": 71,
+          "macro_f1": 0.48684210526315796,
+          "ci95": [
+            0.2532,
+            0.6807
+          ]
+        },
+        "supplement": {
+          "n": 32,
+          "clusters": 24,
+          "macro_f1": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "frozen_lexicon_strata": {
+          "n": 71,
+          "clusters": 46,
+          "macro_f1": 0.5479166666666666,
+          "ci95": [
+            0.2972,
+            0.7474
+          ]
+        },
+        "identified_only": {
+          "n": 70,
+          "clusters": 45,
+          "macro_f1": 0.5479166666666666,
+          "ci95": [
+            0.303,
+            0.7444
+          ]
+        }
+      }
+    }
+  },
+  "extract": {
+    "mikra": {
+      "tokens_full_view": 12016,
+      "decided_AB": 2949,
+      "decided_share": 0.2454,
+      "decided_by_weak_rules": 1355,
+      "weak_share_of_decided": 0.4595,
+      "outcome_reason": [
+        {
+          "outcome": "UNDETERMINED",
+          "reason": "no_object",
+          "n": 2620
+        },
+        {
+          "outcome": "UNDETERMINED",
+          "reason": "no_arguments",
+          "n": 2264
+        },
+        {
+          "outcome": "UNDETERMINED",
+          "reason": "do_only_untyped",
+          "n": 2018
+        },
+        {
+          "outcome": "UNDETERMINED",
+          "reason": "animate_or_unclear_pair",
+          "n": 1272
+        },
+        {
+          "outcome": "A",
+          "reason": "complementary",
+          "n": 1083
+        },
+        {
+          "outcome": "A",
+          "reason": "do_only_locatum",
+          "n": 541
+        },
+        {
+          "outcome": "B",
+          "reason": "do_only_location",
+          "n": 534
+        },
+        {
+          "outcome": "B",
+          "reason": "complementary",
+          "n": 384
+        },
+        {
+          "outcome": "NON_LOCATIVE",
+          "reason": "clausal_complement",
+          "n": 302
+        },
+        {
+          "outcome": "A",
+          "reason": "partitive",
+          "n": 215
+        },
+        {
+          "outcome": "AMBIGUOUS",
+          "reason": "several_typed_pps",
+          "n": 170
+        },
+        {
+          "outcome": "NON_LOCATIVE",
+          "reason": "idiom",
+          "n": 161
+        },
+        {
+          "outcome": "AMBIGUOUS",
+          "reason": "same_inherent_type",
+          "n": 139
+        },
+        {
+          "outcome": "B",
+          "reason": "bare_np",
+          "n": 127
+        },
+        {
+          "outcome": "UNDETERMINED",
+          "reason": "elided_object",
+          "n": 117
+        },
+        {
+          "outcome": "A",
+          "reason": "do_only_locatum_multi_pp",
+          "n": 38
+        },
+        {
+          "outcome": "B",
+          "reason": "do_only_location_multi_pp",
+          "n": 27
+        },
+        {
+          "outcome": "AMBIGUOUS",
+          "reason": "multiple_bare_np",
+          "n": 4
+        }
+      ]
+    },
+    "modern": {
+      "tokens_full_view": 2073863,
+      "decided_AB": 464060,
+      "decided_share": 0.2238,
+      "decided_by_weak_rules": 172112,
+      "weak_share_of_decided": 0.3709,
+      "outcome_reason": [
+        {
+          "outcome": "UNDETERMINED",
+          "reason": "no_object",
+          "n": 451460
+        },
+        {
+          "outcome": "UNDETERMINED",
+          "reason": "do_only_untyped",
+          "n": 399370
+        },
+        {
+          "outcome": "UNDETERMINED",
+          "reason": "animate_or_unclear_pair",
+          "n": 316781
+        },
+        {
+          "outcome": "UNDETERMINED",
+          "reason": "no_arguments",
+          "n": 265437
+        },
+        {
+          "outcome": "A",
+          "reason": "complementary",
+          "n": 207936
+        },
+        {
+          "outcome": "NON_LOCATIVE",
+          "reason": "clausal_complement",
+          "n": 132600
+        },
+        {
+          "outcome": "A",
+          "reason": "do_only_locatum",
+          "n": 91493
+        },
+        {
+          "outcome": "B",
+          "reason": "complementary",
+          "n": 63335
+        },
+        {
+          "outcome": "B",
+          "reason": "do_only_location",
+          "n": 35858
+        },
+        {
+          "outcome": "B",
+          "reason": "bare_np",
+          "n": 20677
+        },
+        {
+          "outcome": "A",
+          "reason": "partitive",
+          "n": 20015
+        },
+        {
+          "outcome": "A",
+          "reason": "do_only_locatum_multi_pp",
+          "n": 19632
+        },
+        {
+          "outcome": "AMBIGUOUS",
+          "reason": "same_inherent_type",
+          "n": 17871
+        },
+        {
+          "outcome": "AMBIGUOUS",
+          "reason": "several_typed_pps",
+          "n": 14192
+        },
+        {
+          "outcome": "NON_LOCATIVE",
+          "reason": "idiom",
+          "n": 5812
+        },
+        {
+          "outcome": "UNDETERMINED",
+          "reason": "elided_object",
+          "n": 5505
+        },
+        {
+          "outcome": "B",
+          "reason": "do_only_location_multi_pp",
+          "n": 5114
+        },
+        {
+          "outcome": "AMBIGUOUS",
+          "reason": "multiple_bare_np",
+          "n": 775
+        }
+      ]
+    }
+  },
+  "identity_views": {
+    "mikra": {
+      "keys_AB": 100,
+      "m1_reproduces_primary": true,
+      "m1_mismatches": [],
+      "primary": {
+        "COUNTEREXAMPLE": 22,
+        "IDENTITY_ATTESTED": 39,
+        "NOT_TESTABLE": 39
+      },
+      "m1": {
+        "COUNTEREXAMPLE": 22,
+        "IDENTITY_ATTESTED": 39,
+        "NOT_TESTABLE": 39
+      },
+      "m2": {
+        "COUNTEREXAMPLE": 5,
+        "IDENTITY_ATTESTED": 19,
+        "NOT_TESTABLE": 76
+      },
+      "m3": {
+        "COUNTEREXAMPLE": 1,
+        "IDENTITY_ATTESTED": 12,
+        "NOT_TESTABLE": 87
+      },
+      "dominant": {
+        "DIFFERENT": 34,
+        "NOT_TESTABLE": 39,
+        "SAME": 27
+      },
+      "counterexamples": 22,
+      "counterexamples_not_ce_at_m2": 21,
+      "counterexamples_single_instance_frame": 18,
+      "counterexamples_dominant_same": 0
+    },
+    "modern": {
+      "keys_AB": 330,
+      "m1_reproduces_primary": true,
+      "m1_mismatches": [],
+      "primary": {
+        "COUNTEREXAMPLE": 40,
+        "IDENTITY_ATTESTED": 220,
+        "NOT_TESTABLE": 70
+      },
+      "m1": {
+        "COUNTEREXAMPLE": 40,
+        "IDENTITY_ATTESTED": 220,
+        "NOT_TESTABLE": 70
+      },
+      "m2": {
+        "COUNTEREXAMPLE": 19,
+        "IDENTITY_ATTESTED": 170,
+        "NOT_TESTABLE": 141
+      },
+      "m3": {
+        "COUNTEREXAMPLE": 5,
+        "IDENTITY_ATTESTED": 149,
+        "NOT_TESTABLE": 176
+      },
+      "dominant": {
+        "DIFFERENT": 103,
+        "NOT_TESTABLE": 70,
+        "SAME": 157
+      },
+      "counterexamples": 40,
+      "counterexamples_not_ce_at_m2": 34,
+      "counterexamples_single_instance_frame": 34,
+      "counterexamples_dominant_same": 0
+    }
+  },
+  "class_views": {
+    "mikra": {
+      "keys": 380,
+      "paper_comparable": 346,
+      "agree_all_rules": 0.2023,
+      "strong_decided_keys": 131,
+      "agree_strong_on_strong_decided": 0.3817,
+      "agree_all_rules_on_strong_decided": 0.313,
+      "contrary_to_paper_keys": 98,
+      "contrary_weak_only": 33,
+      "contrary_single_instance": 39,
+      "class_changes_strong_vs_all": 77
+    },
+    "modern": {
+      "keys": 1320,
+      "paper_comparable": 962,
+      "agree_all_rules": 0.2349,
+      "strong_decided_keys": 416,
+      "agree_strong_on_strong_decided": 0.4087,
+      "agree_all_rules_on_strong_decided": 0.3702,
+      "contrary_to_paper_keys": 281,
+      "contrary_weak_only": 53,
+      "contrary_single_instance": 65,
+      "class_changes_strong_vs_all": 156
+    }
+  },
+  "paper": {
+    "n": 50,
+    "outcomes": {
+      "A": 19,
+      "UNDETERMINED": 26,
+      "B": 4,
+      "AMBIGUOUS": 1
+    },
+    "by_rule": {
+      "bare_np": {
+        "agree": 1,
+        "n": 1
+      },
+      "complementary": {
+        "agree": 14,
+        "n": 16
+      },
+      "do_only_location": {
+        "agree": 1,
+        "n": 1
+      },
+      "do_only_locatum": {
+        "agree": 0,
+        "n": 2
+      },
+      "partitive": {
+        "agree": 1,
+        "n": 3
+      }
+    },
+    "measure": "agreement with the paper's stated frame (dev examples)"
+  },
+  "anchor": {
+    "measure": "agreement of SILVER with the paper's own frames (upper bound; not validated accuracy)",
+    "n": 46,
+    "agree": 44,
+    "share": 0.9565,
+    "wilson95": [
+      0.8547,
+      0.988
+    ],
+    "abstained": 2,
+    "by_confidence": {
+      "medium": {
+        "agree": 22,
+        "n": 23
+      },
+      "high": {
+        "agree": 22,
+        "n": 23
+      }
+    },
+    "triangulation": {
+      "paper A | silver A | R0 A": 13,
+      "paper A | silver A | R0 UNDETERMINED": 15,
+      "paper A | silver NON_LOCATIVE | R0 UNDETERMINED": 1,
+      "paper B | silver ABSTAINED | R0 A": 1,
+      "paper B | silver ABSTAINED | R0 UNDETERMINED": 1,
+      "paper B | silver B | R0 A": 3,
+      "paper B | silver B | R0 AMBIGUOUS": 1,
+      "paper B | silver B | R0 B": 4,
+      "paper B | silver B | R0 UNDETERMINED": 8,
+      "paper B | silver NON_LOCATIVE | R0 A": 1
+    },
+    "resolver_decided": 22,
+    "resolver_agrees_with_paper": 17
+  },
+  "bhsa": {
+    "extract": "mikra-lexicon-bhsa-42ab7537e7",
+    "identity_views": {
+      "keys_AB": 106,
+      "m1_reproduces_primary": true,
+      "m1_mismatches": [],
+      "primary": {
+        "COUNTEREXAMPLE": 20,
+        "IDENTITY_ATTESTED": 41,
+        "NOT_TESTABLE": 45
+      },
+      "m1": {
+        "COUNTEREXAMPLE": 20,
+        "IDENTITY_ATTESTED": 41,
+        "NOT_TESTABLE": 45
+      },
+      "m2": {
+        "COUNTEREXAMPLE": 8,
+        "IDENTITY_ATTESTED": 20,
+        "NOT_TESTABLE": 78
+      },
+      "m3": {
+        "COUNTEREXAMPLE": 3,
+        "IDENTITY_ATTESTED": 12,
+        "NOT_TESTABLE": 91
+      },
+      "dominant": {
+        "DIFFERENT": 35,
+        "NOT_TESTABLE": 45,
+        "SAME": 26
+      },
+      "counterexamples": 20,
+      "counterexamples_not_ce_at_m2": 19,
+      "counterexamples_single_instance_frame": 14,
+      "counterexamples_dominant_same": 0
+    },
+    "class_views": {
+      "keys": 210,
+      "paper_comparable": 193,
+      "agree_all_rules": 0.2902,
+      "strong_decided_keys": 132,
+      "agree_strong_on_strong_decided": 0.3561,
+      "agree_all_rules_on_strong_decided": 0.3182,
+      "contrary_to_paper_keys": 87,
+      "contrary_weak_only": 23,
+      "contrary_single_instance": 26,
+      "class_changes_strong_vs_all": 59
+    },
+    "extract_profile": {
+      "tokens_full_view": 12977,
+      "decided_AB": 3284,
+      "decided_share": 0.2531,
+      "decided_by_weak_rules": 1411,
+      "weak_share_of_decided": 0.4297,
+      "outcome_reason": [
+        {
+          "outcome": "UNDETERMINED",
+          "reason": "no_arguments",
+          "n": 2652
+        },
+        {
+          "outcome": "UNDETERMINED",
+          "reason": "do_only_untyped",
+          "n": 2326
+        },
+        {
+          "outcome": "UNDETERMINED",
+          "reason": "no_object",
+          "n": 2297
+        },
+        {
+          "outcome": "UNDETERMINED",
+          "reason": "animate_or_unclear_pair",
+          "n": 1553
+        },
+        {
+          "outcome": "A",
+          "reason": "complementary",
+          "n": 1247
+        },
+        {
+          "outcome": "A",
+          "reason": "do_only_locatum",
+          "n": 601
+        },
+        {
+          "outcome": "B",
+          "reason": "do_only_location",
+          "n": 575
+        },
+        {
+          "outcome": "B",
+          "reason": "complementary",
+          "n": 482
+        },
+        {
+          "outcome": "NON_LOCATIVE",
+          "reason": "clausal_complement",
+          "n": 244
+        },
+        {
+          "outcome": "NON_LOCATIVE",
+          "reason": "idiom",
+          "n": 195
+        },
+        {
+          "outcome": "AMBIGUOUS",
+          "reason": "several_typed_pps",
+          "n": 177
+        },
+        {
+          "outcome": "AMBIGUOUS",
+          "reason": "same_inherent_type",
+          "n": 158
+        },
+        {
+          "outcome": "A",
+          "reason": "partitive",
+          "n": 158
+        },
+        {
+          "outcome": "B",
+          "reason": "bare_np",
+          "n": 144
+        },
+        {
+          "outcome": "UNDETERMINED",
+          "reason": "elided_object",
+          "n": 86
+        },
+        {
+          "outcome": "A",
+          "reason": "do_only_locatum_multi_pp",
+          "n": 47
+        },
+        {
+          "outcome": "B",
+          "reason": "do_only_location_multi_pp",
+          "n": 30
+        },
+        {
+          "outcome": "AMBIGUOUS",
+          "reason": "multiple_bare_np",
+          "n": 5
+        }
+      ]
+    }
+  },
+  "aggregates": {
+    "mikra": {
+      "validation": {
+        "macro_f1": 0.1853,
+        "share_undetermined": 0.5182,
+        "A": {
+          "recall": "7/47",
+          "recall_ci95": [
+            0.0741,
+            0.2769
+          ],
+          "precision": "7/12",
+          "precision_ci95": [
+            0.3195,
+            0.8067
+          ]
+        },
+        "B": {
+          "recall": "2/19",
+          "recall_ci95": [
+            0.0294,
+            0.3139
+          ],
+          "precision": "2/11",
+          "precision_ci95": [
+            0.0514,
+            0.477
+          ]
+        },
+        "decided_agree": "9/23"
+      },
+      "test": {
+        "macro_f1": 0.1556,
+        "share_undetermined": 0.555,
+        "A": {
+          "recall": "10/85",
+          "recall_ci95": [
+            0.0652,
+            0.2032
+          ],
+          "precision": "10/21",
+          "precision_ci95": [
+            0.2834,
+            0.6763
+          ]
+        },
+        "B": {
+          "recall": "3/30",
+          "recall_ci95": [
+            0.0346,
+            0.2562
+          ],
+          "precision": "3/19",
+          "precision_ci95": [
+            0.0552,
+            0.3757
+          ]
+        },
+        "decided_agree": "13/40"
+      },
+      "validation_vs_test_recall_fisher_item_level": {
+        "A": 0.5991,
+        "B": 1.0
+      },
+      "note": "item-level tests ignore clustering by verb (cap 8 per key): they overstate significance"
+    },
+    "modern": {
+      "validation": {
+        "macro_f1": 0.4279,
+        "share_undetermined": 0.3248,
+        "A": {
+          "recall": "10/32",
+          "recall_ci95": [
+            0.1795,
+            0.4857
+          ],
+          "precision": "10/14",
+          "precision_ci95": [
+            0.4535,
+            0.8828
+          ]
+        },
+        "B": {
+          "recall": "4/10",
+          "recall_ci95": [
+            0.1682,
+            0.6873
+          ],
+          "precision": "4/9",
+          "precision_ci95": [
+            0.1888,
+            0.7334
+          ]
+        },
+        "decided_agree": "14/23"
+      },
+      "test": {
+        "macro_f1": 0.2298,
+        "share_undetermined": 0.4421,
+        "A": {
+          "recall": "6/67",
+          "recall_ci95": [
+            0.0417,
+            0.1819
+          ],
+          "precision": "6/12",
+          "precision_ci95": [
+            0.2538,
+            0.7462
+          ]
+        },
+        "B": {
+          "recall": "6/23",
+          "recall_ci95": [
+            0.1255,
+            0.4647
+          ],
+          "precision": "6/16",
+          "precision_ci95": [
+            0.1848,
+            0.6136
+          ]
+        },
+        "decided_agree": "12/28"
+      },
+      "validation_vs_test_recall_fisher_item_level": {
+        "A": 0.008,
+        "B": 0.4438
+      },
+      "note": "item-level tests ignore clustering by verb (cap 8 per key): they overstate significance"
+    }
+  },
+  "audit_profile": {
+    "draw": "mikra-audit-0d6606657f",
+    "items": 807,
+    "by_audit": {
+      "class": 736,
+      "identity": 23,
+      "class+identity": 48
+    },
+    "by_outcome": {
+      "A": 321,
+      "NON_LOCATIVE": 122,
+      "AMBIGUOUS": 93,
+      "B": 271
+    },
+    "by_reason": {
+      "complementary": 276,
+      "do_only_location": 135,
+      "do_only_locatum": 98,
+      "clausal_complement": 96,
+      "several_typed_pps": 50,
+      "partitive": 46,
+      "same_inherent_type": 42,
+      "idiom": 26,
+      "bare_np": 25,
+      "do_only_locatum_multi_pp": 8,
+      "do_only_location_multi_pp": 4,
+      "multiple_bare_np": 1
+    },
+    "weak_rule": 291,
+    "identity_changes_m2": 66,
+    "class_changes_strong": 155,
+    "single_contrary_instance": 39,
+    "c1_items": 410,
+    "c1_share": 0.5081
+  },
+  "recommendation": {
+    "C1_share": 0.5081,
+    "C1": true,
+    "C2_share": 0.9545,
+    "C2": true,
+    "advice": "improve first (D3), then a smaller re-drawn audit"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "mikra-test.score.json": {
+    "from": "data/loc/g6/mikra-test.score.json",
+    "sha256": "d54c8df4b5c0e70276aab8098dac0550cd95f8aa03570b251629f750bbdb1325"
+  },
+  "modern-test.score.json": {
+    "from": "data/loc/g6/modern-test.score.json",
+    "sha256": "5438d717192a812aa0026ef78d5335cce34276e0fe3e9941810f4dc54b90175f"
+  },
+  "diagnose-d076-summary.json": {
+    "from": "data/loc/diagnose/diagnose-d076-a0e6678/summary.json",
+    "sha256": "0a2874bc712b99fe8074b2e99ded293e0cb6ce2034a73093026bd4a750046c0f"
+  },
+  "mikra-bhsa-compare-summary.json": {
+    "from": "data/loc/mikra/mikra-lexicon-bhsa-42ab7537e7/compare-R0/summary.json",
+    "sha256": "00d742b3de1135fb0b0737dc70382615a532c16f0239d860d8b346c10927993f"
+  }
+}

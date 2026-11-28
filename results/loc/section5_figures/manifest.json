@@ -1,0 +1,42 @@
+{
+  "script": "scripts/section5_figures.py",
+  "script_version": "section5-figures-v1",
+  "script_sha256": "e481f75ce925608dd3548b0890ce96d31f3ccdb8be8126660ca4b689034c3a3f",
+  "matplotlib": "3.11.2",
+  "python": "3.12.10",
+  "source_manifest_sha256": "ca6aef820730e23f2f4a5f2cf308d3391d6da52a8c0a49b8fadb8104cd87a40c",
+  "inputs": {
+    "results/loc/section5/base_rate.csv": "24f5f4d6fc537ec00a9c55ba8e5a25fcc9f68b9f0e63cda146a887999a0cc2b2",
+    "results/loc/section5/base_rate_summary.csv": "e95848929140516df735f4cae59446463baef45c62456467b46595ea91d0830a",
+    "results/loc/section5/cross_period.csv": "a4060781121d0775936d1d77835793f43f664fb98a5ec6fa1bad431f08b997d9",
+    "results/loc/section5/cross_period_wide.csv": "6f8060c4c7b9536aa694678405988f62c4d1d20b1677899f8329cbe672a880a2",
+    "results/loc/section5/identity_m123.csv": "64fee967d82400706b399c0abb42f216771b331b0cb7a1f0ecfd89233043068b",
+    "results/loc/section5/identity_paper_ab.csv": "5535194c3fabbe8e28a80d50904177bcd99c7f0d7a0e8699bfb558f7b9e72eb6",
+    "results/loc/section5/identity_paper_ab_entries.csv": "c3b96121439f59a7e5640a7073d85d8ed0a2096289975358b25d9dddd8361c59",
+    "results/loc/section5/mh_never_b.csv": "d0e6153f65849f110bf1feeb6af81f4371974385d09cfb296a5579af81b67e9a",
+    "results/loc/section5/mh_predictions.csv": "d7c2f273b16b4b4442d2cb0c65050b3852c0e485334533e3a1529112c5e6a6b9",
+    "results/loc/section5/strata.csv": "8f72bc7bc36004562b644ac82fa8b4d13db77de0ea85561591e5a810051cf347",
+    "results/loc/section5/strong_classes.csv": "ab79d23110e527c5a993497cb16b3ca302b31dd556ab53c42bac3e044cbcefda",
+    "results/loc/section5/table1.csv": "dc3facb773cdafe8fc5bcc70868a2d875b4df6e80f785ebec2ab024240cb6b6b",
+    "results/loc/section5/templates.csv": "4f8b93af6df24621636ad59535cd276f0927cf7c609ca24bf44a5878359cfcd6",
+    "results/loc/section5/verb_by_period.csv": "473465d6e0d6bbc5af7eabd5ccb041592680450dc5eeda79cde58ca19ec80748"
+  },
+  "outputs": {
+    "results/loc/section5_figures/f1_outcomes.png": "12c8586ef8b7e2a52bdc1dad2d21f022ec64f7cdfa9bdb67c9688db884286fe3",
+    "results/loc/section5_figures/f1_outcomes.svg": "cdb763d4815cb03607e649736c4278103055497a4b3f618890ebc0fb1358c519",
+    "results/loc/section5_figures/f2_classes.png": "c4246ec67661d7c3f0fd48014f90bb0c3093c514eca10ccfcec59bd50bd1f123",
+    "results/loc/section5_figures/f2_classes.svg": "0561d420627d640129c02eceac79335bca67267ca453ada64278664bfb203766",
+    "results/loc/section5_figures/f3_identity.png": "8adae9251583b250eff296023b778955cf527bdec93eaba84067fa430546cb33",
+    "results/loc/section5_figures/f3_identity.svg": "4aac7ea5c4b9a6282909d2f3fe5969508908f6a63162a2602678625b6ff53878",
+    "results/loc/section5_figures/f4_base_rate.png": "45ba9510e40511ee3cf07c5c5d7ce631b8730b3678f14acd9c2af591bb4f20a2",
+    "results/loc/section5_figures/f4_base_rate.svg": "eaf17e95b2dfe05dddef04aaebb97bbac634e4461d73b233164a7140a5078007",
+    "results/loc/section5_figures/f5_lost_alternation.png": "8bd68970d6fb4a1197ec96f54d53f69aa40e2ce66bebe567d6ef2638fea994d1",
+    "results/loc/section5_figures/f5_lost_alternation.svg": "582e578929b0f87e5028fc0c8292267a56fb6a9ae84cb1d318450af67f7df272",
+    "results/loc/section5_figures/figure_data/f1_outcomes.csv": "b6673036c50243aae00d3fc5351de937c098901138724cb262eb0288f02c43f0",
+    "results/loc/section5_figures/figure_data/f2_classes.csv": "f0cca2eacfee0a12990d503c318d1b8fe206af3816875e44c02b09dd35cf017d",
+    "results/loc/section5_figures/figure_data/f3_identity.csv": "a504b900e466c3d271cdf937ab99d0c0a1e0a8f7ae2d8e15a3fb9f174766510c",
+    "results/loc/section5_figures/figure_data/f4_base_rate.csv": "24efe916544e248be9cbce4a162788cc5a10494dc6995663c3425020eed429ee",
+    "results/loc/section5_figures/figure_data/f5_lost_alternation.csv": "fe4c4a89cb5d5aa34fba590ab69f5a83ad82dfe47e9b7f8d0151414de849fc3d"
+  },
+  "status": "report-only figures (D-081); values are the O5a tables, unchanged"
+}

@@ -139,15 +139,15 @@ completeness. Local docs commit; no push, no tag.
   frozen changed.
 - **Ori: the tables are reproducible pipeline outputs, NOT validated linguistic conclusions.**
 
-**Next: O5b** (fresh session, `start`, Plan Mode): `docs/SECTION_5.md` under Ori's six D-080 requirements.
-- Pipeline classifications are not linguistic facts.
-- The 8 §8 "lost alternation" disagreements are unresolved, not proof against the paper.
-- Discuss resolver errors, sense differences and identification ambiguity.
-- Table 1: 4 own-key violations vs 17 combined-key cases.
-- Exploratory analyses are labelled.
-- Name the conclusions that need auditing.
+**2026-11-28: O5b DONE = ★ §5 COMPLETE** (D-081; `docs/S56_R2.md` §18; Ori approved CP3).
+- `docs/SECTION_5.md`: the Hebrew §5 chapter (nine sections, 6 tables, 3 figures); `docs/SECTION_5_SUPPLEMENT.md`:
+  method details, moved tables, the traceability table, reproduction.
+- Report-only scripts outside `src/`: `scripts/section5_figures.py`, `section5_evidence.py`, `section5_qc.py`
+  (outputs `results/loc/section5_figures/`). Re-run `section5_qc.py` after any edit of the chapter.
+- Nothing frozen changed; local commit; no push, no tag.
 
-No pipeline change, no new experiment, no audit. Then ★ §5 COMPLETE. D4, EA and G7 stay paused.
+**Next: WAIT for Ori's ★ decisions.** G7 (paused; CHECKPOINT 2 = tag `s56-v1`, the only route to Efrat's E7) and the
+remaining report sections (§1, §7, §8, §9, §10). D4 and EA stay paused.
 - **THE ORDERED WORKFLOW IS `docs/STAGES.md`** (both people, through §5 and §6 completion): every session starts with
   `start` (STAGES.md §1: sync, checks, the next eligible stage) and ends with `end-of-session` (STAGES.md §2: update
   the docs, then exactly one of CONTINUE / SEND TO PARTNER / WAIT). One stage per session. Plan files are not durable:

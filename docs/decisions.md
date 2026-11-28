@@ -2613,3 +2613,44 @@ Design: [m6_design.md](m6_design.md).
   - **D4, the old EA and G7 stay paused.**
 
   No push, no tag.
+
+### D-081 · O5b: the §5 chapter in Hebrew; report-only figure and evidence scripts outside `src/` (2026-11-28) · accepted (Ori)
+- *Why.* O5b writes the §5 chapter (`docs/SECTION_5.md`) from the verified O5a tables. Its figures and its numeric
+  traceability need code. The O5b completion check keeps `src/` unchanged, so that code must not enter the pipeline.
+- *Decision (Ori, approval of the O5b plan).*
+  1. **Figures:** a standalone report script `scripts/section5_figures.py`. It reads only `results/loc/section5/*.csv`
+     and writes `results/loc/section5_figures/`: five figures (PNG 200 dpi + SVG), the plotted values
+     (`figure_data/`) and `manifest.json` (sha256 of inputs, outputs and script). It is deterministic: two runs give
+     identical bytes.
+  2. **Evidence map:** `scripts/section5_evidence.py` computes every number the chapter may cite, by code, with its
+     source, selector and field → `results/loc/section5_figures/evidence_map.csv` (+ `.md`). It is the basis of the
+     traceability table and of the QC check (`scripts/section5_qc.py`).
+     - Four aggregate-only JSONs from `data/` are copied byte for byte (sha256 recorded) to
+       `results/loc/section5_figures/evidence_sources/`, so that every cited number lives in the repo:
+       - the G6 test scores;
+       - the D-076 diagnosis summary;
+       - the BHSA comparison summary.
+     - They hold counts and rates only.
+  3. **Format:** `docs/SECTION_5.md`, in Hebrew, right to left. Word / PDF formatting waits for the §9 report.
+  4. **AI disclosure** (as revised before CP3, below): the chapter's method section explains that the SILVER labels
+     and the noun-type list were made by an AI model, not by people, and were not reviewed by a person, so every
+     comparison is agreement, not accuracy. It claims no human annotation or review that did not take place, and
+     it does not describe the AI tools' tasks. The final report gets a one-line acknowledgment of AI assistance,
+     subject to any course disclosure requirement.
+- *Editorial revision before CP3 (Ori, 2026-11-28).* The CP2 draft (about 5,300 words of prose, 13 tables, 5 figures,
+  plus a 368-row appendix) was cut to what project.pdf §5 / §9 / §10 require:
+  - `docs/SECTION_5.md`: nine sections, about 3,800 words of prose, 6 tables, 3 figures (F3 identity, F4 base rate,
+    F5 lost alternation). No internal stage names, gates or commits.
+  - `docs/SECTION_5_SUPPLEMENT.md`: method details (the resolver variants and the R0 choice, the evaluation split),
+    the moved tables and figures (F1, F2), the exploratory details, the traceability table (generated) and the
+    reproduction notes.
+  - `scripts/section5_qc.py` checks the tags in both files and writes the traceability table into the supplement.
+  - The figure labels use the chapter's terms ("המערכת", "נקבע"; never "צינור"); the figures stay deterministic.
+  - `.gitattributes`: `results/loc/section5_figures/** -text`, so that git never rewrites the bytes hashed in
+    `manifest.json` and `evidence_sources/COPIES.json` (the repo's convention for hashed artefacts).
+- *Finding at CP1 (method note).* matplotlib 3.11 lays text out with the Unicode bidi algorithm. A first draft of
+  the figure script reordered the Hebrew by hand, which reversed every label. The bug was found by a pixel test
+  (rendering raw "אב" puts ב on the left) and removed: labels are now passed in logical order. The script refuses
+  matplotlib < 3.11.
+- *Unchanged:* `src/`, `config/`, `annotation/`, `results/loc/section5/` and every frozen artefact; D4, EA and G7 stay
+  paused. No push, no tag.

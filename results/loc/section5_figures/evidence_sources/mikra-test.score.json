@@ -1,0 +1,293 @@
+{
+ "corpus": "mikra",
+ "split": "test",
+ "n_gold": 246,
+ "exposed_excluded": 21,
+ "primary": "clean",
+ "label_source": "silver",
+ "sets": {
+  "full": {
+   "identification": {
+    "n": 246,
+    "target_Y": 177,
+    "precision": 0.7195121951219512
+   },
+   "variants": {
+    "R0": {
+     "n": 238,
+     "macro_f1": 0.17246506095747843,
+     "A": {
+      "tp": 10,
+      "fp": 13,
+      "fn": 81,
+      "precision": 0.43478260869565216,
+      "recall": 0.10989010989010989,
+      "f1": 0.17543859649122806
+     },
+     "B": {
+      "tp": 5,
+      "fp": 16,
+      "fn": 33,
+      "precision": 0.23809523809523808,
+      "recall": 0.13157894736842105,
+      "f1": 0.1694915254237288
+     },
+     "non_locative": {
+      "precision": 0.6,
+      "recall": 0.075
+     },
+     "share_ambiguous": 0.01680672268907563,
+     "share_undetermined": 0.5546218487394958
+    },
+    "R1": {
+     "n": 238,
+     "macro_f1": 0.17246506095747843,
+     "A": {
+      "tp": 10,
+      "fp": 13,
+      "fn": 81,
+      "precision": 0.43478260869565216,
+      "recall": 0.10989010989010989,
+      "f1": 0.17543859649122806
+     },
+     "B": {
+      "tp": 5,
+      "fp": 16,
+      "fn": 33,
+      "precision": 0.23809523809523808,
+      "recall": 0.13157894736842105,
+      "f1": 0.1694915254237288
+     },
+     "non_locative": {
+      "precision": 0.6,
+      "recall": 0.075
+     },
+     "share_ambiguous": 0.01680672268907563,
+     "share_undetermined": 0.5546218487394958
+    },
+    "R2": {
+     "n": 238,
+     "macro_f1": 0.18695652173913044,
+     "A": {
+      "tp": 10,
+      "fp": 14,
+      "fn": 81,
+      "precision": 0.4166666666666667,
+      "recall": 0.10989010989010989,
+      "f1": 0.1739130434782609
+     },
+     "B": {
+      "tp": 6,
+      "fp": 16,
+      "fn": 32,
+      "precision": 0.2727272727272727,
+      "recall": 0.15789473684210525,
+      "f1": 0.19999999999999998
+     },
+     "non_locative": {
+      "precision": 0.6,
+      "recall": 0.075
+     },
+     "share_ambiguous": 0.02100840336134454,
+     "share_undetermined": 0.542016806722689
+    }
+   },
+   "abstained_excluded": 8,
+   "extraction": {
+    "do_recall": 0.48299319727891155,
+    "do_n": 147,
+    "pp_recall": 0.580952380952381,
+    "pp_n": 105
+   }
+  },
+  "clean": {
+   "identification": {
+    "n": 225,
+    "target_Y": 160,
+    "precision": 0.7111111111111111
+   },
+   "variants": {
+    "R0": {
+     "n": 218,
+     "macro_f1": 0.1555641124374278,
+     "A": {
+      "tp": 10,
+      "fp": 11,
+      "fn": 75,
+      "precision": 0.47619047619047616,
+      "recall": 0.11764705882352941,
+      "f1": 0.18867924528301885
+     },
+     "B": {
+      "tp": 3,
+      "fp": 16,
+      "fn": 27,
+      "precision": 0.15789473684210525,
+      "recall": 0.1,
+      "f1": 0.12244897959183673
+     },
+     "non_locative": {
+      "precision": 0.5,
+      "recall": 0.05263157894736842
+     },
+     "share_ambiguous": 0.01834862385321101,
+     "share_undetermined": 0.555045871559633
+    },
+    "R1": {
+     "n": 218,
+     "macro_f1": 0.1555641124374278,
+     "A": {
+      "tp": 10,
+      "fp": 11,
+      "fn": 75,
+      "precision": 0.47619047619047616,
+      "recall": 0.11764705882352941,
+      "f1": 0.18867924528301885
+     },
+     "B": {
+      "tp": 3,
+      "fp": 16,
+      "fn": 27,
+      "precision": 0.15789473684210525,
+      "recall": 0.1,
+      "f1": 0.12244897959183673
+     },
+     "non_locative": {
+      "precision": 0.5,
+      "recall": 0.05263157894736842
+     },
+     "share_ambiguous": 0.01834862385321101,
+     "share_undetermined": 0.555045871559633
+    },
+    "R2": {
+     "n": 218,
+     "macro_f1": 0.17345794392523367,
+     "A": {
+      "tp": 10,
+      "fp": 12,
+      "fn": 75,
+      "precision": 0.45454545454545453,
+      "recall": 0.11764705882352941,
+      "f1": 0.1869158878504673
+     },
+     "B": {
+      "tp": 4,
+      "fp": 16,
+      "fn": 26,
+      "precision": 0.2,
+      "recall": 0.13333333333333333,
+      "f1": 0.16
+     },
+     "non_locative": {
+      "precision": 0.5,
+      "recall": 0.05263157894736842
+     },
+     "share_ambiguous": 0.022935779816513763,
+     "share_undetermined": 0.5412844036697247
+    }
+   },
+   "abstained_excluded": 7,
+   "extraction": {
+    "do_recall": 0.4701492537313433,
+    "do_n": 134,
+    "pp_recall": 0.5816326530612245,
+    "pp_n": 98
+   }
+  },
+  "agreed_only": {
+   "identification": {
+    "n": 185,
+    "target_Y": 120,
+    "precision": 0.6486486486486487
+   },
+   "variants": {
+    "R0": {
+     "n": 182,
+     "macro_f1": 0.1710801393728223,
+     "A": {
+      "tp": 7,
+      "fp": 11,
+      "fn": 57,
+      "precision": 0.3888888888888889,
+      "recall": 0.109375,
+      "f1": 0.17073170731707318
+     },
+     "B": {
+      "tp": 3,
+      "fp": 12,
+      "fn": 17,
+      "precision": 0.2,
+      "recall": 0.15,
+      "f1": 0.17142857142857143
+     },
+     "non_locative": {
+      "precision": 0.5,
+      "recall": 0.06060606060606061
+     },
+     "share_ambiguous": 0.02197802197802198,
+     "share_undetermined": 0.5274725274725275
+    },
+    "R1": {
+     "n": 182,
+     "macro_f1": 0.1710801393728223,
+     "A": {
+      "tp": 7,
+      "fp": 11,
+      "fn": 57,
+      "precision": 0.3888888888888889,
+      "recall": 0.109375,
+      "f1": 0.17073170731707318
+     },
+     "B": {
+      "tp": 3,
+      "fp": 12,
+      "fn": 17,
+      "precision": 0.2,
+      "recall": 0.15,
+      "f1": 0.17142857142857143
+     },
+     "non_locative": {
+      "precision": 0.5,
+      "recall": 0.06060606060606061
+     },
+     "share_ambiguous": 0.02197802197802198,
+     "share_undetermined": 0.5274725274725275
+    },
+    "R2": {
+     "n": 182,
+     "macro_f1": 0.1964769647696477,
+     "A": {
+      "tp": 7,
+      "fp": 11,
+      "fn": 57,
+      "precision": 0.3888888888888889,
+      "recall": 0.109375,
+      "f1": 0.17073170731707318
+     },
+     "B": {
+      "tp": 4,
+      "fp": 12,
+      "fn": 16,
+      "precision": 0.25,
+      "recall": 0.2,
+      "f1": 0.22222222222222224
+     },
+     "non_locative": {
+      "precision": 0.5,
+      "recall": 0.06060606060606061
+     },
+     "share_ambiguous": 0.027472527472527472,
+     "share_undetermined": 0.5164835164835165
+    }
+   },
+   "abstained_excluded": 3,
+   "extraction": {
+    "do_recall": 0.44660194174757284,
+    "do_n": 103,
+    "pp_recall": 0.5375,
+    "pp_n": 80
+   }
+  }
+ },
+ "measure": "agreement with SILVER labels (AI, two independent passes, adjudicated) - not validated accuracy"
+}

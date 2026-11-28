@@ -1,0 +1,58 @@
+{
+  "variant": "R0",
+  "primary": "level = 'unit' AND view = 'full' AND scope = 'all' AND k = 1",
+  "frozen": {
+    "keys": 380,
+    "paper_comparable": 346,
+    "class_vs_paper_accuracy": 0.2023,
+    "classes_comparable": {
+      "A": 58,
+      "A/B": 93,
+      "AMBIGUOUS": 5,
+      "B": 35,
+      "INSUFFICIENT_EVIDENCE": 150,
+      "NON_LOCATIVE": 5
+    },
+    "identity_strict": {
+      "COUNTEREXAMPLE": 22,
+      "IDENTITY_ATTESTED": 39,
+      "NOT_TESTABLE": 39
+    },
+    "identity_al_as_b": {
+      "COUNTEREXAMPLE": 20,
+      "IDENTITY_ATTESTED": 41,
+      "NOT_TESTABLE": 39
+    }
+  },
+  "bhsa": {
+    "keys": 210,
+    "paper_comparable": 193,
+    "class_vs_paper_accuracy": 0.2902,
+    "classes_comparable": {
+      "A": 42,
+      "A/B": 101,
+      "AMBIGUOUS": 2,
+      "B": 17,
+      "INSUFFICIENT_EVIDENCE": 31
+    },
+    "identity_strict": {
+      "COUNTEREXAMPLE": 20,
+      "IDENTITY_ATTESTED": 41,
+      "NOT_TESTABLE": 45
+    },
+    "identity_al_as_b": {
+      "COUNTEREXAMPLE": 18,
+      "IDENTITY_ATTESTED": 43,
+      "NOT_TESTABLE": 45
+    }
+  },
+  "keys_both": 155,
+  "keys_frozen_only": 225,
+  "keys_bhsa_only": 55,
+  "class_changed": 49,
+  "class_changed_paper_comparable": 47,
+  "verdict_changed": 44,
+  "paper_agreement_gained": 15,
+  "paper_agreement_lost": 9,
+  "conclusion_changes": true
+}
