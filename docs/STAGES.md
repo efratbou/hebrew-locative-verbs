@@ -237,14 +237,15 @@ only orders the approved work, names who hands what to whom, and says when the n
     - Local commit only; no push, no tag.
   - **Next (§5 has no further stage):** WAIT for Ori's ★ decision on **G7** (paused; CHECKPOINT 2 = tag `s56-v1`, the
     only route to Efrat's E7) and on the next assignment sections (§1, §7, §8, §9, §10; roadmap). D4 and EA stay paused.
-  - **G7 opened (2026-11-28, D-082), in progress.**
-    - Historical test silver: none. The tag pin needs no code change. R2 = the frozen r2.0 pipeline, unchanged.
-    - Step 0 OK. Checkpoint A (the docs) is awaiting Ori.
-    - Then ★ B (the rehearsal + the full-history hygiene inspection) and ★ C (tag + push, only on Ori's explicit
-      final approval).
-    - D4 and EA stay paused.
-- §6: Efrat has done EF, E3, E4, ES (parts 1 and 2), E5 and **E6** (deliveries 4–6 received 2026-11-24). She WAITs for
-  `s56-v1` (→ E7) or an audit draw (→ EA, after G6). **The Mikra audit draw was delivered (`data/outbox/ori-g6/`, M9),
+  - **G7 DONE (2026-11-28, D-082): R2 released as annotated tag `s56-v1`, pushed with `main`.**
+    - No historical test silver. R2 = the frozen r2.0 pipeline, unchanged. The tag pin needs no code change.
+    - Ori approved ★ A, ★ B (the rehearsal of E7–E9 + the full-history hygiene inspection, all as expected) and ★ C.
+    - The isolation test is run with `--model opus`: the default `haiku` failed twice, and that is not reported as
+      a pass.
+    - Ori sends Efrat **M4** (§8). **Next for Ori: WAIT** for Efrat's §6 delivery (E12) → R → E-done; the remaining
+      report sections (§1, §7, §8, §9, §10) need Ori's opening. §5 stays COMPLETE. D4 and EA stay paused.
+- §6: Efrat has done EF, E3, E4, ES (parts 1 and 2), E5 and **E6** (deliveries 4–6 received 2026-11-24).
+  **`s56-v1` is released (2026-11-28): her next stage is E7** (the §6 announcement), then E8–E12. **The Mikra audit draw was delivered (`data/outbox/ori-g6/`, M9),
   but EA is ON HOLD (D-076) until Ori decides after D2.** Her progress is in her `STATE.md`.
   - **D3c (2026-11-24): the Modern nouns-r3 list goes to her (`data/outbox/ori-d3c/`, M11) → stage EN (`noun-modern-r3`,
     2,000 lemmas) → a delivery → R → noun types v2.1.** Optional for D3; nothing waits for it.
@@ -355,7 +356,7 @@ Claude Code does these steps in order and shows each result.
 | **P3** | D3e; Ori's methodology review (read-only, 2026-11-25) and his choice | Docs only (D-078): `docs/S5_METHODOLOGY_REVIEW.md` (the review as approved); D-078 (Option A + the reporting-only items of B; the F1 track closed; exploratory status of the strong-evidence and m = 2 / 3 views; the remaining mandatory deliverables; the H1 feasibility evaluation); these rows; S56_R2 §14 | `src/`, `config/`, `annotation/` unchanged; frozen hashes and ledgers unchanged; tests; `hebloc check` | Local docs commit (★); no push, no tag | ★ APPROVAL → H1 | **done 2026-11-25** |
 | **P4** | P3; Ori's final decision on §5 ownership and his approval of the P4 plan (2026-11-25) | Docs only (D-079): Ori owns all of §5; Adi removed from §5; H1 = the three historical corpora, centrally; O4 = a coverage check after H1; O5 no longer waits for G7; G7 keeps only `s56-v1` + the historical test-silver question. These rows, HANDOFF, CLAUDE.md, roadmap, EFRAT_SECTION_6 §3 / §4 (ownership text only), PARTNER_START, S56_R2, memory | `src/`, `config/`, `annotation/` unchanged; tests; `hebloc check` | Local docs commit (★); no push, no tag | AUTO → H1 | **done 2026-11-25** |
 | **H1** | P4; a clean tree; **corpora = Hazal, Medieval, Haskala, all centrally on Ori's computer (D-079)**; the plan below approved by Ori 2026-11-25 (`start` re-checks eligibility) | **Pre-flight** (any failure → STOP, fix nothing): tests; `hebloc check`; `loc lexicon check --ident frozen` (`lexicon_sha256` `74940f4a…`); the D-077 frozen-hash list, `VALIDATION_CHOICE.json` and `FINAL_TEST.json` = their records; `loc verify` on `mikra-lexicon-050bcb214f` and `modern-lexicon-809d3c3aef`. **Then per corpus C, in order Hazal → Medieval → Haskala** (one registered run each), the frozen r2.0 pipeline, unchanged (no `--extract-version` / `--resolver` / `--noun-types`): `loc extract --corpus C --mode lexicon --ident frozen` → `loc resolve --input <folder> --variant R0 --ident frozen` → `loc classify … --variant R0 --ident frozen` → `loc stats … --variant R0 --ident frozen` → `loc verify <folder>`; wall time per step recorded. No silver, no scoring, no noun-type, rule, threshold or code change; corpus quirks are **reported, never fixed**; a code failure → STOP for Ori. Exploratory views (strong-first, m = 2 / 3) and the cross-period table wait for O5 | `loc verify` OK on each new folder; **determinism** (roles / classes / report rebuilt from a scratch copy of the extract: every file's sha256 identical); **repo = package** (`loc extract … --source package --package data/share/hebloc-analysis-pack --out <scratch>`: instances + arguments byte-identical, whole corpus); `src/`, `config/`, `annotation/` unchanged; the frozen Mikra / Modern outputs, the ledgers and the 16 D-077 hashes unchanged; tests; `hebloc check` | `data/loc/<C>/<C>-lexicon-<id>/` + `roles-R0`, `classes-R0`, `report-R0` (local); record in `docs/S56_R2.md` §15 (per corpus: instances, R0 outcomes, classes, identity strict k = 1, flags, timings, folder ids + manifest sha256; all **descriptive**: no SILVER, parser accuracy measured on Mikra only) + these rows (★ local docs commit; no push, no tag) | AUTO → O4 | **done 2026-11-25** (clean `70f3729`): `hazal-lexicon-5e96e5fef0` (162,221), `medieval-lexicon-b3831ff285` (80,448), `haskala-lexicon-449ebadb17` (116,245); `loc verify` OK × 3; determinism 23 / 23 data files per corpus; repo = package 4 / 4 per corpus; frozen outputs, hashes, ledgers, pinned files unchanged; tests; `hebloc check`; `S56_R2.md` §15 |
-| **G7** | G6 (**paused by D-076**; D3 done with r2.1 not accepted, D-077; **D-078: not decided, a separate ★ stage**; D-079: no longer gates O4); **opened by Ori 2026-11-28 (D-082)** | **CHECKPOINT 2.** R2 release notes; EFRAT_SECTION_6 §7 I2 / I3 and §9.3 exact commands; tag **`s56-v1`**, push. Decide the historical test-silver question. (D-079: no stage-2 split, no Adi workflow, no `ADI_SECTION_5.md`). **D-082 sequence:** ★ A = the docs (D-082, release notes), reviewed before the commit C; ★ B = a rehearsal of E7–E9 at C in a clean scratch clone (repo = package against `modern-all-verbs-66a5e7f8a7`; the lexicon subset and its R0 roles = `modern-lexicon-809d3c3aef`) + a hygiene inspection of the **full history of every unpushed commit**; ★ C = **only on Ori's explicit final release approval**: annotated tag `s56-v1` → C, a docs-only announcement in §6 (the expected values from B), push. Any unexpected difference → STOP, never an automatic fix | Step 0 pre-flight (tests, `hebloc check`, `loc lexicon check --ident frozen`, the D-077 hashes, pinned files); `loc verify` on every rehearsal folder; the cross-checks; the hygiene inspection; tag on origin → C; `git diff --quiet s56-v1 origin/main -- src/ config/` | **SEND TO PARTNER** (§8 M4 to Efrat) | — (Efrat's E7) | **in progress (2026-11-28):** step 0 OK; historical test silver: **none** (D-082); tag pin without a code change (D-082); **checkpoint A approved by Ori** (the docs; no Drive transfer of the per-instance folders); ★ B next |
+| **G7** | G6 (**paused by D-076**; D3 done with r2.1 not accepted, D-077; **D-078: not decided, a separate ★ stage**; D-079: no longer gates O4); **opened by Ori 2026-11-28 (D-082)** | **CHECKPOINT 2.** R2 release notes; EFRAT_SECTION_6 §7 I2 / I3 and §9.3 exact commands; tag **`s56-v1`**, push. Decide the historical test-silver question. (D-079: no stage-2 split, no Adi workflow, no `ADI_SECTION_5.md`). **D-082 sequence:** ★ A = the docs (D-082, release notes), reviewed before the commit C; ★ B = a rehearsal of E7–E9 at C in a clean scratch clone (repo = package against `modern-all-verbs-66a5e7f8a7`; the lexicon subset and its R0 roles = `modern-lexicon-809d3c3aef`) + a hygiene inspection of the **full history of every unpushed commit**; ★ C = **only on Ori's explicit final release approval**: annotated tag `s56-v1` → C, a docs-only announcement in §6 (the expected values from B), push. Any unexpected difference → STOP, never an automatic fix | Step 0 pre-flight (tests, `hebloc check`, `loc lexicon check --ident frozen`, the D-077 hashes, pinned files); `loc verify` on every rehearsal folder; the cross-checks; the hygiene inspection; tag on origin → C; `git diff --quiet s56-v1 origin/main -- src/ config/` | **SEND TO PARTNER** (§8 M4 to Efrat) | — (Efrat's E7) | **done 2026-11-28 (D-082): `s56-v1` released.** Step 0 OK; historical test silver **none**; the tag pin needs no code change; ★ A approved (docs commit C `0d6b169`; no Drive transfer). ★ B, all as expected: E7 git checks; clone tests 361 / 29 skipped / 2 failed for lack of `corpora/` and `data/catalog/` only (Efrat must pass the full suite); `hebpack.verify` OK; lexicon `74940f4a…`; isolation test **haiku failed 2 / 2** (preflight skipped, no violation), `--model opus` ok 1 / 1 (D-061 D-i model; the protocol names none); E8 `modern-all-verbs-66a5e7f8a7` (= repo, all 54 instance / argument files byte-identical); the lexicon subset + its arguments + R0 roles = `modern-lexicon-809d3c3aef`; `loc verify` × 3; the E9 draws + jobs; hygiene over all 33 unpushed commits clean (positive control 30 / 30). ★ C approved: docs-only commit D (this record + the §6 announcement), **annotated tag `s56-v1` → D**, pushed with `main` → M4 |
 | **O4** | H1 (D-079: no merge; Ori ran every corpus centrally) | Coverage check: all five corpora have frozen r2.0 outputs (Mikra, Modern from G6; Hazal, Medieval, Haskala from H1); `loc verify` on each primary folder. **Also (Ori, 2026-11-25), read-only:** verify explicitly whether the H1 caveats (S56_R2 §15.2: coverage rows `unit_link_*` = 0 in every corpus; the fixed PROVISIONAL `report.md` header) affect the completeness or the interpretation of the §5 deliverables. Report only; nothing is fixed or changed without a separately approved plan | `loc verify` OK × 5; all five corpora present | — | ★ APPROVAL → O5 | **done 2026-11-25** (clean `762eb82`; read-only): `loc verify` 20 / 20 OK (5 extracts × extract / roles-R0 / classes-R0 / report-R0); settings, provenance chain and run lists as recorded; reconciliation 0 problems (= §11.2 / §15.2); caveats: `unit_link_*` = 0 by construction (lexicon mode; the unit links matter only for §6), the PROVISIONAL header is a label only (no code change; SECTION_5 states the status); neither affects completeness; `S56_R2.md` §16 |
 | **O5a** | O4; ★ Ori's approval (D-079: not G7); D-080 | Report code `hebloc.loc.section5` (`loc section5 run --ident frozen --input <x5>`) + tests → one run on a clean commit → `data/loc/section5/section5-o5-<commit7>/` = `results/loc/section5/`. Contents: the central §5 statistics (identity, classes, §8 predictions, per corpus) and the D-078 reporting-only additions (identity on the paper's own A/B verbs; base-rate contrast; template proportions; Table 1 never B; identity at m = 1 / 2 / 3; the cross-period table). Every table has a status column: primary / sensitivity / descriptive / exploratory (D-080). **No audit (D-080)** | `loc verify` OK; reconciliation (classify manifests, `report-R0`, D-076 views); determinism; frozen hashes unchanged; tests; `hebloc check` | Local code commit (★ checkpoint A); the tables (★ checkpoint B); docs + results commit | AUTO → O5b | **done 2026-11-25** (D-080; S56_R2 §17): code `4f977fd`; run `section5-o5-4f977fd` (manifest `ca6aef82…a40c`); reconciliation OK × 5; Mikra / Modern views = D-076 byte for byte; determinism 16 / 16; tables approved by Ori as reproducible pipeline outputs, not validated linguistic conclusions |
 | **O5b** | O5a | `docs/SECTION_5.md` from the O5a tables (cites CSVs, not `report.md`). **Ori's six requirements (D-080):** (1) pipeline classifications ≠ established linguistic facts; (2) the **8** §8 "lost alternation" disagreements are **unresolved findings, not proof the paper is wrong**, with counts and uncertainty; (3) discuss resolver errors, lexical sense differences, identification ambiguity; (4) separate the **4** own-key Table 1 violations from the **17** combined-key cases; (5) primary results stay primary, every exploratory analysis is labelled; (6) name the conclusions that need further auditing. Also: the §5 keys are the lexicon entries (S56_R2 §16.2); Hazal / Medieval / Haskala descriptive only; SILVER comparisons = agreement, never accuracy; the audit not run (limitation, D-080). No pipeline change, no new experiment, no audit | Every figure traces to a `results/loc/section5/` or G5 / G6 ledger value; `results/loc/section5` verifies; `src/`, `config/`, `annotation/` unchanged | **§5 COMPLETE** (★ Ori approves) | — | **done 2026-11-28 (D-081; S56_R2 §18): ★ §5 COMPLETE** (CP3 approved by Ori). `docs/SECTION_5.md` + `docs/SECTION_5_SUPPLEMENT.md`; report-only scripts in `scripts/` (outputs `results/loc/section5_figures/`, deterministic); QC 390 tagged values, 0 errors, 0 untraced; `loc verify` OK; nothing frozen changed |
@@ -378,7 +379,7 @@ centrally).
 | **E5** | E4 | Modern validation → Mikra validation → `deliver` | Same | **SEND TO PARTNER** (M2) | AUTO → E6 |
 | **E6** | E5 | Modern test → Mikra test → `deliver` | Same | **SEND TO PARTNER** (M2) | WAIT: a G3 announcement (→ ES) or `s56-v1` (→ E7) |
 | **ES** | A G3 announcement in §6 | `git merge --ff-only s56-r1.3`; check `git diff --quiet s56-r1.1 HEAD -- annotation/S56_SILVER_PROTOCOL.md annotation/S56_GUIDELINE.md annotation/silver/prompts/ annotation/silver/worked_examples.csv annotation/silver/anchor_ids.csv` (D-065); place Ori's G3 folder (the candidate files + the screen ids; check `G3.json`); redraw the announced supplement from the package (`items_sha256` = the announced one, `items_match`); jobs: supplement `sentence-<supplement id>-<split>` (dev first), screen `create --task instances --purpose screen --ids <Ori's screen folder>` (the screen is drawn by Ori, D-070) → `deliver` | `items_match`; QC; frozen | **SEND TO PARTNER** (M2) | WAIT |
-| **E7** | `s56-v1` announced (§8 M4) | §9.3 step 1: `git merge --ff-only s56-v1`, `uv sync`, tests, `hebpack.verify`, `loc lexicon check --ident frozen`, `loc silver isolation-test` (exact commands: EFRAT_SECTION_6 §7 "R2 release notes", D-082) | All OK; `git diff --quiet s56-v1 HEAD -- src/ config/`; the values of the §6 announcement | — | AUTO |
+| **E7** | `s56-v1` announced (§8 M4) | §9.3 step 1: `git merge --ff-only s56-v1`, `uv sync`, tests, `hebpack.verify`, `loc lexicon check --ident frozen`, `loc silver isolation-test --model opus` (exact commands: EFRAT_SECTION_6 §7 "R2 release notes", D-082) | All OK; **the full test suite passes in her environment**; `git diff --quiet s56-v1 HEAD -- src/ config/`; the values of the §6 announcement | — | AUTO |
 | **E8** | E7 | §9.3 steps 2–3: `loc extract --mode all-verbs --ident frozen` → `resolve --variant R0 --ident frozen` → `classify --variant R0 --ident frozen` → `swap --variant R0` on Modern from the package → `loc verify` (extract, `roles-R0`, `classes-R0`) | Verify OK; output ids, counts and hashes = the §6 announcement | `results/` | AUTO |
 | **E9** | E8 | §5.9(2) candidate review (`loc draw review --input <all-verbs extract> --variant <chosen>` → `create --task instances --purpose review`) and §5.9(3) template-proxy check (`loc draw template --input <all-verbs extract>` → `create --task template`), by the silver protocol and its addendum `annotation/silver/r2/PROTOCOL_R2.md` (D-065) | QC; frozen | `silver/` | AUTO |
 | **E10** | E9 | §9.3 step 4: analyses (Plan Mode; Efrat approves each) | Each table re-runs from its script | `analyses/` | AUTO |
@@ -544,6 +545,74 @@ if Ori requests a supplement), and
     4. Then continue E5 / E6 as before.
   - **ES, part 2 (after E6):** the supplement **validation**, then **test** jobs, Modern then Mikra, created and
     stepped the same way (`--split validation`, then `--split test`) → `deliver` → M2.
+- **2026-11-28: `s56-v1` = R2 (CHECKPOINT 2, D-082). Take it at the start of a session (stage E7), then E8 → E12.**
+  - **What it is.**
+    - The frozen §5 pipeline r2.0, unchanged since §5:
+      - the G4 identification (`--ident frozen`);
+      - resolver-r2.0, variant R0;
+      - `config/noun_types.yaml` v1;
+      - the unit map and the function list.
+
+      Components and sha256 are in EFRAT_SECTION_6 §7 "R2 release notes".
+    - The completed §5 results, in git:
+      - `docs/SECTION_5.md` and `docs/SECTION_5_SUPPLEMENT.md`;
+      - `results/loc/section5/` (tables);
+      - `results/loc/section5_figures/` (figures);
+      - the G5 / G6 ledgers in `annotation/gold/`.
+    - Nothing comes by Drive. Everything you need is the tag plus your D-051 package.
+    - The pinned protocol files are byte-identical to `s56-r1.1`; `pyproject.toml` and `uv.lock` to `s56-r1.2`.
+    - There is no historical test silver (D-082).
+  - **E7 (at the start of a session, never while a `step` is running).**
+    1. `git status`: if tracked files are modified, STOP (M6).
+    2. `git fetch origin --tags`, then `git merge --ff-only s56-v1`.
+    3. These must all succeed, otherwise STOP (M6):
+       - `git merge-base --is-ancestor s56-r1.3 HEAD`;
+       - `git diff --quiet s56-r1.1 HEAD -- annotation/S56_SILVER_PROTOCOL.md annotation/S56_GUIDELINE.md annotation/silver/prompts/ annotation/silver/worked_examples.csv annotation/silver/anchor_ids.csv`;
+       - `git diff --quiet s56-r1.2 HEAD -- pyproject.toml uv.lock`;
+       - `git diff --quiet s56-v1 HEAD -- src/ config/` (the tag pin);
+       - `uv sync`;
+       - `uv run python -m pytest -q`: **the full suite must pass in your environment**. In Ori's scratch clone, 2 tests
+         failed only because the clone has no `corpora/` and no `data/catalog/` (EFRAT §7 note). You have both, so
+         any failure is a STOP;
+       - `uv run python -m hebpack.verify` in your package folder → `VERIFY OK: 212 files, 5.15 GiB`;
+       - `uv run python -m hebloc loc lexicon check --ident frozen` → `lexicon_sha256 74940f4a88a9ac089b317d46689a0dc294f93ab335a91b846b2b520ea3a30074`, `OK`;
+       - `uv run python -m hebloc loc silver isolation-test --model opus` → `"ok": true`.
+         - Run it once.
+         - The default `haiku` failed twice in Ori's rehearsal (the canary reads were skipped, no violation). Only
+           `--model opus` passed. Do not report the Haiku runs as passed.
+         - A non-ok result is a STOP (M6), never a retry loop.
+    4. Record E7 in `STATE.md`.
+  - **E8 (the commands of EFRAT §7, from your package). Run `extract` and `classify` detached** (Ori: extract 61 min,
+    classify 17 min, resolve 1 min). Expected values, all from Ori's rehearsal at the tag in a clean clone:
+    - `loc extract` → `modern-all-verbs-66a5e7f8a7`: **19,612,455 instances, 21,069,756 arguments**; "units: audit
+      passed, auto links in force True". The folder id must be exactly this; it is also the id of Ori's repo-built
+      extract.
+    - `loc resolve` → `rules-R0@s56-v1`: A 1,307,935; B 671,258; NON_LOCATIVE 2,464,991; AMBIGUOUS 116,440;
+      UNDETERMINED 15,051,831.
+    - `loc classify` → unit level, full view, k = 1: A 5,702; A/B 5,967; B 3,995; AMBIGUOUS 326; NON_LOCATIVE 4,206;
+      INSUFFICIENT_EVIDENCE 42,967.
+    - sha256 in `classes-R0/`:
+      - `verb_classes.parquet` `b6e0608f7022b746542646ad462b8bb2319c7c93fbd9c48f4552776d10a73083`;
+      - `verb_profiles.parquet` `8f7ed9787ac461732695fc4916c5075140172b8cd7d70b12396b12bb54f9fdf2`;
+      - `swap_candidates.parquet` `6c7f56f28d19d4aa1bb86484f13d5cb6b21c8d936944b64ee94863b678268b7c`.
+    - `loc verify` → `OK` on `<X>`, `<X>/roles-R0` and `<X>/classes-R0`. Each manifest shows `git_tag` `s56-v1` and
+      `dirty` false.
+    - `loc swap` prints Hebrew. A Windows console may show it garbled; the parquet file is authoritative.
+    - Any other id, count or hash is a STOP (S1, M6). Never work around it.
+  - **E9.**
+    - `loc draw review --input <X> --variant R0` → `modern-review-9db391c893`, 1,000 items, `items_sha256`
+      `91ce1bb5edee23b57778456d63295dad326073460122bcc99e4a6738b75265fc`.
+    - `loc draw template --input <X>` → `modern-template-f1a58cb0a3`, 200 items, `items_sha256`
+      `bf11721467bc7f8ccda35d9b8a8c216c37bec06064fdf28a6f230bcb9d6c31f0`.
+    - `loc silver create --task instances --purpose review --corpus modern --ids data/loc/draws/review/modern/modern-review-9db391c893 --source package --package <package>`
+      → job `review-modern-91ce1bb5ed`, 1,000 items, `items_sha256`
+      `1d3ea2db3e66a8ab21d13add2381e22144d86cc5bda6558068625f3438a64c95`.
+    - `loc silver create --task template --ids data/loc/draws/template/modern/modern-template-f1a58cb0a3` → job
+      `template-modern-bf11721467`, 200 items, `items_sha256`
+      `c9fcc96061b68ef11bb21579aff182729ffddd01f010b4534e792ab11c13fd92`.
+    - Then `step` each job until `finalized` (the protocol and `annotation/silver/r2/PROTOCOL_R2.md`) → `deliver` → M2.
+  - **E10–E12** as in EFRAT §9.3 steps 4–6.
+  - **Unchanged:** EA stays on hold; EN (`noun-modern-r3`) stays optional.
 
 ## 7. Efrat's `STATE.md` (local: `data/outbox/efrat-s6/STATE.md`, never git)
 

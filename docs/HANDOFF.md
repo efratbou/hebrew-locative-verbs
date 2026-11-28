@@ -1,10 +1,25 @@
-# Session Handoff: stage 3 — G7 (CHECKPOINT 2) in progress (D-082): checkpoint A (docs) awaiting Ori; §5 COMPLETE (D-081); D4 / old EA paused
+# Session Handoff: stage 3 — G7 DONE (D-082): R2 released as tag `s56-v1` (pushed) → Efrat E7–E12; §5 COMPLETE (D-081); next: WAIT for Efrat's §6 delivery; D4 / old EA paused
 
 ## ★ CURRENT POSITION (read first; updated by every `end-of-session`)
 
 - **The ordered workflow is [STAGES.md](STAGES.md).** Every session: `start` (STAGES.md §1) → one stage →
   `end-of-session` (STAGES.md §2: CONTINUE / SEND TO PARTNER / WAIT).
-- **G7 OPENED (2026-11-28; D-082): CHECKPOINT 2 = release R2 as tag `s56-v1` for Efrat's §6. In progress.**
+- **G7 DONE (2026-11-28; D-082): R2 released as annotated tag `s56-v1` on the docs-only commit D, pushed with
+  `main`.**
+  - **★ B results (Ori approved):**
+    - the rehearsal of E7–E9 in a clean scratch clone at C matched every expected frozen result;
+    - E8 gave `modern-all-verbs-66a5e7f8a7`, byte-identical to the repo-built extract (54 / 54 files);
+    - its lexicon subset, arguments and R0 roles equal `modern-lexicon-809d3c3aef`;
+    - `loc verify` OK × 3;
+    - the E9 draws and jobs are recorded in the STAGES §6 announcement;
+    - the hygiene inspection of all 33 unpushed commits (214 blob versions) is clean, positive control 30 / 30.
+  - **Two findings, documented, not fixed:**
+    - in the scratch clone 2 tests fail without `corpora/` and `data/catalog/`, so Efrat must pass the full suite;
+    - the isolation test with the default `haiku` failed 2 / 2 (canary reads skipped, no violation), while
+      `--model opus` (the D-061 D-i model; the pinned protocol names no model) passed 1 / 1. E7 now names
+      `--model opus`. The Haiku runs are not reported as passes.
+  - **Ori sent / sends Efrat M4.** Next for Ori: **WAIT** for her §6 delivery (E12) → R → E-done.
+  - *(The checkpoint-by-checkpoint record follows.)*
   - **Ori's decisions:**
     - no historical test silver (Hazal / Medieval / Haskala stay descriptive; §5 unchanged);
     - R2 = the frozen r2.0 pipeline with no `src/`, `config/` or methodology change;

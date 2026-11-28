@@ -672,10 +672,10 @@ git fetch origin --tags
 git merge --ff-only s56-v1
 git diff --quiet s56-v1 HEAD -- src/ config/                # must succeed (the tag pin, D-082)
 uv sync
-uv run python -m pytest -q
+uv run python -m pytest -q                                   # ALL must pass in your own environment (no failure, no skip-out)
 uv run python -m hebpack.verify                              # in a terminal opened in <package>
 uv run python -m hebloc loc lexicon check --ident frozen     # lexicon_sha256 74940f4a…, OK
-uv run python -m hebloc loc silver isolation-test
+uv run python -m hebloc loc silver isolation-test --model opus   # must print "ok": true (see the note below)
 
 # E8: §6 runs on all of Modern, from the package
 uv run python -m hebloc loc extract  --corpus modern --mode all-verbs --ident frozen --source package --package <package>
@@ -694,6 +694,19 @@ uv run python -m hebloc loc silver create --task template --ids <template draw f
 uv run python -m hebloc loc silver step <job id> --source package --package <package>    # repeat until finalized; WAIT = usage limit
 uv run python -m hebloc loc silver deliver <job id> [<job id> ...] --out data/outbox/efrat-s6 --who efrat
 ```
+
+**Two notes on E7 (from Ori's rehearsal, D-082 addendum).**
+- **Tests.** In Ori's scratch clone (no `corpora/`, no `data/catalog/`), 361 tests passed, 29 were skipped and 2
+  failed: `test_paths.py::test_all_five_corpora_present` (needs `corpora/`) and
+  `test_store.py::test_integrity_catches_double_canonical_analysis_and_text_mismatch` (needs
+  `data/catalog/documents.parquet`). The same code passes the full suite on Ori's computer. That is a property of the
+  scratch clone, not a pass. **On your computer the full suite must pass; any failure is a STOP (S1, M6).**
+- **The isolation test runs with `--model opus`.** The pinned protocol requires only that the test reports `ok`; it
+  names no model. Every real pass uses `opus` (D-061 D-i), and `--model` is an option of the released code. In Ori's
+  rehearsal the default model (`haiku`) **failed twice**: the session skipped the mandatory canary reads, with no
+  violation (`"ok": false`). The same had happened once on 2026-11-21. One run with `--model opus` then reported `ok`,
+  with both canary reads attempted and denied. That result is evidence for `opus` only; **it is not a Haiku pass.**
+  Run it once with `--model opus`. If it does not print `"ok": true`, STOP (M6); never rerun it until it passes.
 
 **Expected values.** The STAGES.md §6 announcement of `s56-v1` gives them, from Ori's rehearsal of exactly these
 commands at the tag in a clean scratch clone:
@@ -1001,7 +1014,8 @@ STAGES.md §6 announcement of `s56-v1`.**
 
 1. Take and pin the release (STAGES.md E7): `git fetch origin --tags`, `git merge --ff-only s56-v1`,
    `git diff --quiet s56-v1 HEAD -- src/ config/` must succeed, then `uv sync`, `uv run python -m pytest`,
-   `hebpack.verify`, `loc lexicon check --ident frozen` and `loc silver isolation-test`. Afterwards only
+   `hebpack.verify`, `loc lexicon check --ident frozen` and `loc silver isolation-test --model opus` (D-082; the full
+   test suite must pass in your environment). Afterwards only
    documentation-only pulls (the pull rule of §9.2 step 4) until Ori announces a new release.
 2. Run `loc extract --mode all-verbs --ident frozen`, then `loc resolve --variant R0 --ident frozen`,
    `loc classify --variant R0 --ident frozen` and `loc swap --variant R0` on Modern from the package. These are long

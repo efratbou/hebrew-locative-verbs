@@ -2718,3 +2718,39 @@ Design: [m6_design.md](m6_design.md).
   - the pinned protocol files (= `s56-r1.1`), `pyproject.toml` and `uv.lock` (= `s56-r1.2`);
   - **D4 and the old EA (807 items) stay paused**; EN (`noun-modern-r3`) stays optional;
   - Adi has no §5 role (D-079).
+- *Addendum (2026-11-28): checkpoints B and C (Ori approved both).*
+  - **Rehearsal at C `0d6b169`**, in a clean scratch clone (`main` at `4e9e29f` = origin, a scratch-only stand-in
+    tag, no remote), with Efrat's exact E7–E9 commands. The results:
+    - E7 git checks pass; `hebpack.verify` OK; `loc lexicon check --ident frozen` `74940f4a…`.
+    - Tests: 361 passed, 29 skipped, **2 failed** only because the clone has no `corpora/` and no `data/catalog/`
+      (`test_all_five_corpora_present`, `test_integrity_catches_double_canonical_analysis_and_text_mismatch`). The
+      same code passes 392 / 392 on Ori's computer. **Efrat must pass the full suite in her own environment.**
+    - E8 from the package: `modern-all-verbs-66a5e7f8a7`, identical to Ori's repo-built extract (all 27 instances +
+      27 arguments files byte-identical, guarantee 1). Its lexicon subset (2,073,863 instances), their arguments
+      (2,889,946) and their R0 roles equal `modern-lexicon-809d3c3aef` exactly (guarantee 2). `loc verify` OK × 3.
+    - The E9 draws and jobs were made (`create` only, nothing stepped); their ids and hashes are in STAGES.md §6.
+  - **Isolation test (SG1).**
+    - With the default model `haiku` it **failed twice**: the session skipped the mandatory canary reads
+      (`attempted: false`), with no violation. The same skip had happened once on 2026-11-21 (a2; a3 then passed).
+    - Ori chose one diagnostic run with `--model opus`. It reported `ok`, with both canary reads attempted and denied.
+    - **That is evidence for `opus` only, not a Haiku pass.**
+    - **Compliance:**
+      - the pinned protocol (§2, §9) requires only that `isolation-test` reports `ok`, and names no model;
+      - D-061 D-i fixes `opus` for every real pass;
+      - `--model` is an option of the released code.
+
+      E7 therefore names `--model opus`, run once; a non-ok result is a STOP. No code or pinned file changed.
+  - **Publication hygiene**, over every blob version introduced by the 33 unpushed commits (214 versions, 80 paths,
+    including files later deleted):
+    - no forbidden path or type (corpora, `data/`, SILVER labels, passes, transcripts, access logs, sheets, course
+      documents);
+    - no blob over 1 MB; no secret;
+    - no new author email; the one personal path (`C:\Users\Ori`) was already public;
+    - **0 corpus-text spans of 8 or more words** against all five corpora (positive control: 30 / 30 planted
+      corpus 8-grams found);
+    - the ledgers and evidence JSONs hold aggregates only;
+    - `tests/test_repo_hygiene.py` passes.
+
+    Re-run on D before the push.
+  - **Release:** a docs-only commit D (this addendum, the §6 announcement with the expected values, the E7 changes),
+    then the annotated tag `s56-v1` → D (Ori: on D, not C), pushed with `main`.

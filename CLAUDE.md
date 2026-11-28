@@ -146,13 +146,15 @@ completeness. Local docs commit; no push, no tag.
   (outputs `results/loc/section5_figures/`). Re-run `section5_qc.py` after any edit of the chapter.
 - Nothing frozen changed; local commit; no push, no tag.
 
-**2026-11-28: G7 OPENED (D-082), in progress.** CHECKPOINT 2 = R2 as tag `s56-v1` for Efrat's §6.
-- Decisions: **no historical test silver** (§5 unchanged); R2 = the frozen r2.0 pipeline (no `src/` / `config/`
-  change); the I2 tag pin is enforced by Efrat's E7 git check plus Ori's manifest check (no code change).
-- Step 0 OK. Checkpoint A (docs: D-082, the EFRAT_SECTION_6 R2 release notes, STAGES rows, M4) awaits Ori.
-- Then ★ B (a rehearsal of E7–E9 in a scratch clone + a full-history hygiene inspection of the unpushed commits) and
-  ★ C (tag + push **only on Ori's explicit final release approval**).
-- The remaining report sections (§1, §7, §8, §9, §10) still need Ori's opening. D4 and EA stay paused.
+**2026-11-28: G7 DONE (D-082) = CHECKPOINT 2: R2 released as annotated tag `s56-v1`, pushed with `main`.**
+- **No historical test silver** (§5 unchanged, COMPLETE). R2 = the frozen r2.0 pipeline (no `src/` / `config/`
+  change). The I2 tag pin is enforced by Efrat's E7 git check plus Ori's manifest check.
+- Ori approved ★ A, ★ B (the rehearsal of E7–E9 matched every frozen result; the full-history hygiene of the 33
+  unpushed commits was clean) and ★ C. The tag is on the docs-only commit D.
+- E7's isolation test names `--model opus`: the default `haiku` failed 2 / 2 in the rehearsal, which is not a pass.
+  Efrat must pass the full test suite in her own environment.
+- **Next: WAIT** for Efrat's §6 delivery (E7–E12 → R → E-done). The remaining report sections (§1, §7, §8, §9, §10)
+  need Ori's opening. D4 and EA stay paused.
 - **THE ORDERED WORKFLOW IS `docs/STAGES.md`** (both people, through §5 and §6 completion): every session starts with
   `start` (STAGES.md §1: sync, checks, the next eligible stage) and ends with `end-of-session` (STAGES.md §2: update
   the docs, then exactly one of CONTINUE / SEND TO PARTNER / WAIT). One stage per session. Plan files are not durable:
