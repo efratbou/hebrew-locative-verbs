@@ -2654,3 +2654,67 @@ Design: [m6_design.md](m6_design.md).
   matplotlib < 3.11.
 - *Unchanged:* `src/`, `config/`, `annotation/`, `results/loc/section5/` and every frozen artefact; D4, EA and G7 stay
   paused. No push, no tag.
+- *Superseded in part by D-082 (2026-11-28):* Ori opened G7. D4 and EA stay paused.
+
+### D-082 · G7 = CHECKPOINT 2: release R2 as tag `s56-v1` for §6; no historical test silver; the tag pin without a code change (2026-11-28) · accepted (Ori); the tag and the push wait for Ori's final release approval
+- *Why.* §5 is complete (O5b, D-081). G7 (paused since D-076; a separate ★ stage, D-078) keeps two items only (D-079):
+  tag `s56-v1` for Efrat's E7–E12, and the historical test-silver question. Ori opened G7 at `start` on 2026-11-28 and
+  decided both items in Plan Mode.
+- *Decision (Ori).*
+  1. **No historical test silver.**
+     - Hazal, Medieval and Haskala stay **descriptive**, as `docs/SECTION_5.md` states.
+     - SILVER agreement is reported for Mikra and Modern only.
+     - Why: §5 was approved complete with this status. A historical sample would need new frozen draws, new silver
+       jobs and new scoring, and would reopen the approved chapter.
+     - §5 stays COMPLETE; `SECTION_5.md` and its supplement are unchanged.
+  2. **R2 = the frozen r2.0 pipeline, unchanged.** No `src/`, `config/` or methodology change at G7. Its parts:
+     - extract r2.0;
+     - the G4 identification (`--ident frozen`, `lexicon_sha256` `74940f4a…`);
+     - resolver-r2.0, variant R0 (G5);
+     - `config/noun_types.yaml` v1 (`88fb829e…`);
+     - the unit map `config/verb_units.yaml` (`37837aab…`);
+     - the function list (`8bd81ac1…`).
+
+     r2.1, noun types v2, R1 / R2 and extract-r2.1 stay in the code as sensitivity sources only (D-078). Efrat does
+     not use them.
+  3. **Efrat's R2 commands name the frozen choices explicitly:** `--ident frozen` on `extract` / `resolve` /
+     `classify`, and `--variant R0`. The noun types are the default (v1). The defaults are not switched; D-072 left
+     this to G7.
+  4. **The tag pin (EFRAT_SECTION_6 §7 I2, "the commands refuse to run unless the code is at tag `s56-v1`") is
+     implemented without a code change.**
+     - `R2_TAG` is defined (`src/hebloc/loc/__init__.py`), but the commands refuse only a dirty tree
+       (`hebloc.loc.manifest.require_clean`).
+     - The pin is enforced in two places:
+       - **Efrat's E7 check** `git diff --quiet s56-v1 HEAD -- src/ config/` (STOP S2 on failure);
+       - **Ori's check at E-done** that every delivered manifest has `git_tag = s56-v1` or a docs-only descendant
+         (`git_commit` with `src/` and `config/` equal to the tag) and `dirty = false`.
+     - The release notes state this as the exact meaning of I2.
+  5. **Labels left as they are.** The fixed "PROVISIONAL" in `report.md` and in some CLI help texts ("PROVISIONAL
+     until R2") is a label only (O4). Changing it would change `src/`.
+  6. **§5 deliverables for Efrat.**
+     - **Tracked in git (she gets them with the tag):**
+       - `docs/SECTION_5.md` and `docs/SECTION_5_SUPPLEMENT.md`;
+       - `results/loc/section5/` (the tables, CSV + JSON);
+       - `results/loc/section5_figures/` (figures, plotted values, evidence map);
+       - `scripts/section5_*.py`;
+       - the ledgers `annotation/gold/{VALIDATION_CHOICE,FINAL_TEST}.json` and `EXPOSURE.csv`;
+       - the frozen pipeline (`src/`, `config/`).
+     - **Not tracked** (`data/`, never git):
+       - the five frozen extract folders (Mikra, Modern, Hazal, Medieval, Haskala);
+       - `data/loc/section5/section5-o5-4f977fd` (= the tracked `results/loc/section5/`).
+
+       §6 does not need them: E8 rebuilds Modern from her package, and the chapter cites only tracked files.
+       **Ori, checkpoint A: nothing travels by Drive.** Efrat reproduces the data she needs from her own package.
+  7. **Sequence** (STAGES.md §3, G7):
+     - **A:** these docs, reviewed by Ori before any commit → local commit C.
+     - **B:** a rehearsal of Efrat's E7–E9 path at C in a scratch clone, plus a publication-hygiene inspection of the
+       **complete history of every unpushed commit** (corpus text, SILVER labels or transcripts, sensitive data,
+       accidental files).
+     - **C:** only after **Ori's explicit approval of the final release**: annotated tag `s56-v1` → C, a docs-only
+       announcement commit (the expected values from B), push, message M4.
+     - Any unexpected difference in A–C is a STOP for Ori, never an automatic fix.
+- *Unchanged:*
+  - S56-v1 and every frozen job, extract, ledger and hash (the D-077 list);
+  - the pinned protocol files (= `s56-r1.1`), `pyproject.toml` and `uv.lock` (= `s56-r1.2`);
+  - **D4 and the old EA (807 items) stay paused**; EN (`noun-modern-r3`) stays optional;
+  - Adi has no §5 role (D-079).

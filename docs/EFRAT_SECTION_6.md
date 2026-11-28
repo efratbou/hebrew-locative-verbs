@@ -3,7 +3,9 @@
 **Status:** approved by Ori on 2026-11-19 (CHECKPOINT 1; decisions D-053 to D-056 in `docs/decisions.md`).
 **Release R1 (tag `s56-r1`) is out since 2026-11-20 (D-057). Release R1.1 (tag `s56-r1.1`, D-061) replaces every
 manual annotation step with AI-only SILVER annotation: §9.2 as amended below is allowed once `git tag -l s56-r1.1`
-lists the tag.** R2 (`s56-v1`) is not out yet: nothing of §9.3.
+lists the tag.** **Release R2 = tag `s56-v1` (CHECKPOINT 2, D-082, 2026-11-28): §9.3 is allowed once
+`git tag -l s56-v1` lists the tag and STAGES.md §6 announces it.** Its exact contents and commands are in §7 "R2
+release notes".
 
 > **Amended by D-061 (2026-11-21): AI-only SILVER annotation.**
 > - **Zero manual data work.** Efrat and Ori annotate nothing, type no noun and review no row. They manage the
@@ -31,7 +33,8 @@ methodology that §5 and §6 share** (`S56-v1`). Ori and Efrat both follow it.
 >    (§12) and continue only with what is allowed.
 > 2. **What is allowed depends on the release present in the repo** (§9). Since 2026-11-20 the "after R1" steps
 >    (§9.2) are allowed: `git tag -l s56-r1` must list the tag. Never write or run frame extraction or
->    classification code before release R2 (`s56-v1`) exists.
+>    classification code before release R2 (`s56-v1`) exists. Once it exists (D-082), run **only** the R2 commands of
+>    §7 "R2 release notes"; still never write your own extractor or frame rules.
 > 3. Work in **Plan Mode** for any non-trivial step. Present the plan to Efrat; she approves before you execute.
 > 4. **No paid external API** (no LLM API) may be used, for any purpose.
 > 5. Talk to Efrat in clear, simple English. Each step ends with a short summary: what was done, why, and how we
@@ -190,6 +193,9 @@ two alternants".
   - the frequent-argument-noun lists to be labelled.
 - **R2 = git tag `s56-v1` (CHECKPOINT 2).** The shared code, validated on Mikra and frozen: extractor, role
   resolver, classification, statistics, and the noun-type file. Efrat runs **only** this version.
+  - *Released at G7 (D-082, 2026-11-28):* the frozen r2.0 pipeline (G4 identification, resolver-r2.0 / R0, noun
+    types v1), with no historical test silver. The "split of stage 2" below is obsolete: Ori ran all of §5
+    centrally (D-079). §5 is complete (`docs/SECTION_5.md`).
 
 ### Dependency graph
 
@@ -587,6 +593,11 @@ uv run python -m hebloc loc verify   <output folder>                # R2: re-has
   give identical output**; this is tested before R2.
 - The commands refuse to run unless the code is at tag `s56-v1` (clean tree) for R2 steps, and the
   lexicon and noun-type hashes match.
+  - *How this is implemented (D-082):* the commands refuse a dirty tree, and `--ident frozen` refuses any lexicon or
+    forms hash that differs from its registry. The tag itself is pinned by the E7 check
+    `git diff --quiet s56-v1 HEAD -- src/ config/` (STOP S2 on failure) and by Ori's check that every delivered
+    manifest records `s56-v1` (or a docs-only descendant) with `dirty = false`. There is no separate tag check in the
+    code.
 
 ### R1 release notes (tag `s56-r1`, 2026-11-20, D-057)
 
@@ -629,6 +640,102 @@ uv run python -m hebloc loc gold check <sheet.csv> --sample <sample folder> --an
 
 **The samples are frozen.** The sampler refuses to produce any other sample, so Ori and Efrat get the same ids.
 The outputs go to `data/loc/gold/<corpus>/<sample_id>/` and `data/loc/nouns/modern/<list_id>/`.
+
+### R2 release notes (tag `s56-v1`, CHECKPOINT 2, D-082)
+
+**What R2 is.** R2 is the frozen r2.0 pipeline that produced the §5 results (`docs/SECTION_5.md`). G7 changed nothing
+in `src/` or `config/`; the tag only freezes what §5 used.
+
+| Component | What | sha256 |
+|---|---|---|
+| Identification | `config/ident/I-3p-ee9b370a92/` (G4, D-072), used with **`--ident frozen`**: `lexicon-v2` (= R1's lexicon bytes) + `forms-v3` (I-3 on 6 keys) | `lexicon_sha256` `74940f4a88a9ac089b317d46689a0dc294f93ab335a91b846b2b520ea3a30074`; forms `cde20d2eda0bc8d17cf19f86eec80ffa8e8d0faf84031d5702e08e396cbb2716`; manifest `98fde84f4773b5fe8ee2b7da60bfd7b2836f0f59ccf6dc0932fc91ac0bca26e3` |
+| Extraction | extract r2.0 (the default `--extract-version`) | — |
+| Unit map | `config/verb_units.yaml` (`vunit-v1`; O3) | `37837aab80d1aa4b9c2ce69856a4a5e72ed73ab31ecc465a6431ae6d58511c0b` |
+| Function predicates | `config/function_predicates.yaml` (STOP-B) | `8bd81ac16ddd3bbb69b1a84ed3b00058f8cd5f5d94c9224eda49b37dcb9b96e3` |
+| Noun types | `config/noun_types.yaml` **v1** (O3; the default) | `88fb829e997efa8eceeed0c2316e15f87a0fa365fe52218f2f3d632322ee6b99` |
+| Resolver | resolver-r2.0, `config/locative_resolver.yaml`, **variant R0** (chosen at G5, `annotation/gold/VALIDATION_CHOICE.json`) | `25584a1c608b90e1f87116df34aa5c164ec46b54086c332f42e9afd61be7cdb9` |
+
+**Never use these options in §6.** They are §5 sensitivity tools (D-078), Ori's development switches or BHSA:
+- `--extract-version r2.1`, `--resolver r2.1`, `--noun-types v2`, `--roles …`;
+- `--variant R1|R2`, `--induce-from`;
+- `--bhsa-override`, `--dev`, `--provisional-units`, `--runs`;
+- the `score`, `ident`, `diagnose`, `section5` and `gold supplement` commands.
+
+**The exact commands.**
+- `<package>` is your extracted D-051 package (e.g. `C:\hebloc\hebloc-analysis-pack`).
+- `<X>` is the all-verbs extract folder that `loc extract` prints (`data/loc/modern/modern-all-verbs-<id>/`).
+- `resolve` and `classify` write into `<X>` (`roles-R0/`, `classes-R0/`).
+
+```
+# E7: take and check the release (STAGES.md §6 announcement lists the expected values)
+git fetch origin --tags
+git merge --ff-only s56-v1
+git diff --quiet s56-v1 HEAD -- src/ config/                # must succeed (the tag pin, D-082)
+uv sync
+uv run python -m pytest -q
+uv run python -m hebpack.verify                              # in a terminal opened in <package>
+uv run python -m hebloc loc lexicon check --ident frozen     # lexicon_sha256 74940f4a…, OK
+uv run python -m hebloc loc silver isolation-test
+
+# E8: §6 runs on all of Modern, from the package
+uv run python -m hebloc loc extract  --corpus modern --mode all-verbs --ident frozen --source package --package <package>
+uv run python -m hebloc loc resolve  --input <X> --variant R0 --ident frozen
+uv run python -m hebloc loc classify --input <X> --variant R0 --ident frozen
+uv run python -m hebloc loc swap     --input <X> --variant R0
+uv run python -m hebloc loc verify <X>
+uv run python -m hebloc loc verify <X>/roles-R0
+uv run python -m hebloc loc verify <X>/classes-R0
+
+# E9: the §5.9(2) candidate review and the §5.9(3) template-proxy check (ids, then SILVER jobs; PROTOCOL_R2.md)
+uv run python -m hebloc loc draw review   --input <X> --variant R0
+uv run python -m hebloc loc draw template --input <X>
+uv run python -m hebloc loc silver create --task instances --purpose review --corpus modern --ids <review draw folder> --source package --package <package>
+uv run python -m hebloc loc silver create --task template --ids <template draw folder>
+uv run python -m hebloc loc silver step <job id> --source package --package <package>    # repeat until finalized; WAIT = usage limit
+uv run python -m hebloc loc silver deliver <job id> [<job id> ...] --out data/outbox/efrat-s6 --who efrat
+```
+
+**Expected values.** The STAGES.md §6 announcement of `s56-v1` gives them, from Ori's rehearsal of exactly these
+commands at the tag in a clean scratch clone:
+- output ids and row counts;
+- the sha256 of the main tables;
+- the draws' `items_sha256`;
+- wall times, and which steps to run detached.
+
+Any difference is a STOP (S1, message M6). Never work around it.
+
+**The output tables (I3, confirmed on the real files).** Every I3 column exists, with the meaning given in I3. R2
+adds the following (additions only; nothing is renamed):
+- **`instances`:** `unit_id`, `link_status`, `members` (the verb unit, `vunit-v1`), `has_clausal_comp`,
+  `has_clausal_subj`, `lone_min_complement`, `function_class`, `function_use` (function predicates are tagged, never
+  excluded), `n_pieces`, `piece_tree_valid` (D-021).
+- **`arguments`:** `do_kind`, `head_gender`, `head_number`, `head_definite`, `ante_lemma`, `ante_upos`,
+  `ante_sent_word_idx`.
+- **`roles`** (`<X>/roles-R0/`): `do_type`, `pp_type` (the noun types used).
+- **`classes-R0/`** has five tables: `verb_classes`, `verb_profiles`, `verb_preps`, `verb_signatures`, `swap_candidates`.
+  - Every row has `level` (`unit` = the verb unit, primary; `lemma`) and `view` (`full`, primary; `curated`).
+  - `verb_classes` also has `scope` (`all`, primary; `no_function_use`) and `k` (1, primary; 2, 3), and the counts
+    `n_tokens`, `n_with_object`, `n_a`, `n_b`, `n_nonlocative`, `n_ambiguous`, `n_undetermined`, `n_a_partitive`,
+    `n_b_bare_np`, `n_function_use`.
+  - It further has `class_without_partitive`, `paper_comparable`, `identity_verdict_al_as_b`,
+    `identity_family_al_as_b`, `families_frame_a`, `families_frame_b`, `fn8_min_both_forms_both_frames` and
+    `identity_ids`.
+  - `verb_preps` has `role`.
+  - The corpus and the resolver id are recorded in each folder's `manifest.json`, not in every row.
+- `swap_candidates` is written by `classify`. `loc swap` only prints its top rows.
+
+**Labels.** `loc stats` (not a §6 step) writes "PROVISIONAL" into its `report.md`, and some help texts say
+"PROVISIONAL until R2". These are fixed labels in the frozen code (D-082). They do not mean that R2 is unfinished.
+
+**The completed §5 results** are in git, with the tag:
+- `docs/SECTION_5.md` (the chapter, Hebrew);
+- `docs/SECTION_5_SUPPLEMENT.md` (method details, traceability, reproduction);
+- `results/loc/section5/` (the tables, CSV with a UTF-8 BOM, plus `summary.json`, `manifest.json` and a README);
+- `results/loc/section5_figures/` (the figures, their plotted values, the evidence map);
+- the G5 / G6 ledgers `annotation/gold/VALIDATION_CHOICE.json` and `FINAL_TEST.json`.
+
+Read them for your "feedback to §5" (§9.3 step 5). Never recompute them. Ori's per-instance §5 output folders stay
+on his computer (`data/`, not in git); §6 does not need them.
 
 ### I3 — Output tables (Parquet + CSV copies with a UTF-8 BOM)
 
@@ -889,13 +996,17 @@ shows Efrat each result.
 
 ### 9.3 After R2 = tag `s56-v1` (CHECKPOINT 2; Ori announces it)
 
+**The exact commands of steps 1–3 and of E9 are in §7 "R2 release notes" (D-082). Their expected values are in the
+STAGES.md §6 announcement of `s56-v1`.**
+
 1. Take and pin the release (STAGES.md E7): `git fetch origin --tags`, `git merge --ff-only s56-v1`,
    `git diff --quiet s56-v1 HEAD -- src/ config/` must succeed, then `uv sync`, `uv run python -m pytest`,
-   `hebpack.verify`, `loc lexicon check` and `loc silver isolation-test`. Afterwards only documentation-only pulls
-   (the pull rule of §9.2 step 4) until Ori announces a new release.
-2. Run `loc extract --mode all-verbs`, then `loc resolve`, `loc classify` and `loc swap` on Modern from the
-   package. These are long runs: run them detached if the release notes say so.
-3. Run `loc verify` on the outputs. Any failure → STOP.
+   `hebpack.verify`, `loc lexicon check --ident frozen` and `loc silver isolation-test`. Afterwards only
+   documentation-only pulls (the pull rule of §9.2 step 4) until Ori announces a new release.
+2. Run `loc extract --mode all-verbs --ident frozen`, then `loc resolve --variant R0 --ident frozen`,
+   `loc classify --variant R0 --ident frozen` and `loc swap --variant R0` on Modern from the package. These are long
+   runs: run them detached if the announcement says so.
+3. Run `loc verify` on the extract folder, `roles-R0` and `classes-R0`. Any failure → STOP.
 4. **Analysis (Plan Mode; Efrat approves each step):**
    - the §6 tables;
    - evaluation against the paper and §8;

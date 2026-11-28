@@ -1,9 +1,24 @@
-# Session Handoff: stage 3 — O5b done: ★ §5 COMPLETE (docs/SECTION_5.md + supplement; D-081; S56_R2 §18); next: WAIT for Ori's ★ decision on G7 and the report sections; D4 / old EA / G7 paused
+# Session Handoff: stage 3 — G7 (CHECKPOINT 2) in progress (D-082): checkpoint A (docs) awaiting Ori; §5 COMPLETE (D-081); D4 / old EA paused
 
 ## ★ CURRENT POSITION (read first; updated by every `end-of-session`)
 
 - **The ordered workflow is [STAGES.md](STAGES.md).** Every session: `start` (STAGES.md §1) → one stage →
   `end-of-session` (STAGES.md §2: CONTINUE / SEND TO PARTNER / WAIT).
+- **G7 OPENED (2026-11-28; D-082): CHECKPOINT 2 = release R2 as tag `s56-v1` for Efrat's §6. In progress.**
+  - **Ori's decisions:**
+    - no historical test silver (Hazal / Medieval / Haskala stay descriptive; §5 unchanged);
+    - R2 = the frozen r2.0 pipeline with no `src/`, `config/` or methodology change;
+    - the I2 tag pin is enforced by Efrat's E7 git check plus Ori's manifest check at E-done (no code change);
+    - D4 and EA stay paused.
+  - **Step 0 OK:** tests 392; `hebloc check`; `loc lexicon check --ident frozen` `74940f4a…`; the 15 D-077 hashes;
+    `loc verify` Mikra + Modern; pinned files.
+  - **Checkpoint A (now):** D-082; the EFRAT_SECTION_6 R2 release notes (components + sha256, the exact E7–E9
+    commands, I3 confirmed against the real schemas, where the §5 results are); the §9.3 commands; the STAGES rows
+    (G7, E7, E8, B4) and the expanded M4. **Not committed until Ori approves.**
+  - **Then:**
+    - ★ B: a rehearsal of E7–E9 at the commit in a clean scratch clone, plus a hygiene inspection of the **full
+      history** of every unpushed commit;
+    - ★ C: tag + announcement + push, **only on Ori's explicit final release approval** → M4.
 - **O5b DONE (2026-11-28; D-081; [S56_R2.md](S56_R2.md) §18): ★ §5 COMPLETE.** Ori approved CP3.
   - **The chapter:** [SECTION_5.md](SECTION_5.md), Hebrew, RTL. Nine sections, about 3,800 words of prose, 6 tables,
     3 figures (identity, base rate, the §8.2 "lost alternation" verbs). Before CP3 Ori asked for an editorial and

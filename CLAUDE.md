@@ -146,8 +146,13 @@ completeness. Local docs commit; no push, no tag.
   (outputs `results/loc/section5_figures/`). Re-run `section5_qc.py` after any edit of the chapter.
 - Nothing frozen changed; local commit; no push, no tag.
 
-**Next: WAIT for Ori's ★ decisions.** G7 (paused; CHECKPOINT 2 = tag `s56-v1`, the only route to Efrat's E7) and the
-remaining report sections (§1, §7, §8, §9, §10). D4 and EA stay paused.
+**2026-11-28: G7 OPENED (D-082), in progress.** CHECKPOINT 2 = R2 as tag `s56-v1` for Efrat's §6.
+- Decisions: **no historical test silver** (§5 unchanged); R2 = the frozen r2.0 pipeline (no `src/` / `config/`
+  change); the I2 tag pin is enforced by Efrat's E7 git check plus Ori's manifest check (no code change).
+- Step 0 OK. Checkpoint A (docs: D-082, the EFRAT_SECTION_6 R2 release notes, STAGES rows, M4) awaits Ori.
+- Then ★ B (a rehearsal of E7–E9 in a scratch clone + a full-history hygiene inspection of the unpushed commits) and
+  ★ C (tag + push **only on Ori's explicit final release approval**).
+- The remaining report sections (§1, §7, §8, §9, §10) still need Ori's opening. D4 and EA stay paused.
 - **THE ORDERED WORKFLOW IS `docs/STAGES.md`** (both people, through §5 and §6 completion): every session starts with
   `start` (STAGES.md §1: sync, checks, the next eligible stage) and ends with `end-of-session` (STAGES.md §2: update
   the docs, then exactly one of CONTINUE / SEND TO PARTNER / WAIT). One stage per session. Plan files are not durable:
