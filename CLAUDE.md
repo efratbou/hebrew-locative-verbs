@@ -130,8 +130,24 @@ on the clean `70f3729`.
 header is a label only (no code change; `SECTION_5.md` cites the CSVs and states the status). Neither affects §5
 completeness. Local docs commit; no push, no tag.
 
-**Next: ★ O5** (needs Ori's approval; then a fresh session, `start`, Plan Mode): the central §5 statistics, the D-078
-reporting-only views, the cross-period table, the audit draws. D4, EA, G7 stay paused.
+**2026-11-25: O5a DONE** (D-080; `docs/S56_R2.md` §17).
+- **D-080:** no audit at O5; O5 is split into O5a (statistics) and O5b (`SECTION_5.md`); every table carries a status
+  label (primary / sensitivity / descriptive / exploratory).
+- **Code** `4f977fd` (`loc section5 run --ident frozen --input <x5>`; local).
+- **Run** `data/loc/section5/section5-o5-4f977fd` = `results/loc/section5/` (14 tables).
+- **Checks:** reconciliation OK × 5 (Mikra / Modern views byte-identical to D-076); determinism 16 / 16; nothing
+  frozen changed.
+- **Ori: the tables are reproducible pipeline outputs, NOT validated linguistic conclusions.**
+
+**Next: O5b** (fresh session, `start`, Plan Mode): `docs/SECTION_5.md` under Ori's six D-080 requirements.
+- Pipeline classifications are not linguistic facts.
+- The 8 §8 "lost alternation" disagreements are unresolved, not proof against the paper.
+- Discuss resolver errors, sense differences and identification ambiguity.
+- Table 1: 4 own-key violations vs 17 combined-key cases.
+- Exploratory analyses are labelled.
+- Name the conclusions that need auditing.
+
+No pipeline change, no new experiment, no audit. Then ★ §5 COMPLETE. D4, EA and G7 stay paused.
 - **THE ORDERED WORKFLOW IS `docs/STAGES.md`** (both people, through §5 and §6 completion): every session starts with
   `start` (STAGES.md §1: sync, checks, the next eligible stage) and ends with `end-of-session` (STAGES.md §2: update
   the docs, then exactly one of CONTINUE / SEND TO PARTNER / WAIT). One stage per session. Plan files are not durable:

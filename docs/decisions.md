@@ -2565,3 +2565,51 @@ Design: [m6_design.md](m6_design.md).
   Docs only (stage P4). No run, no annotation, no push, no tag.
 - *Supersedes in part:* D-056 ("Stage 2 (§5)", Adi's `start`) and D-078 (item 7, the options for Adi). Each carries a
   dated note; the original text is kept.
+
+### D-080 · O5: no audit at O5; O5 split into O5a (statistics) and O5b (write-up); the status labels of the §5 tables (2026-11-25) · accepted (Ori)
+- *Why.* The O5 row of [STAGES.md](STAGES.md) §3 still listed "the class / identity audit ids of every corpus → Efrat
+  (stage EA)", but D-078 item 5 says the old EA stays paused and that "any other audit needs a separate decision". O5
+  was also too large for one session (a new report module, its run and the full `docs/SECTION_5.md`). Ori decided
+  both at the O5 `start` (2026-11-25), in Plan Mode, before anything was built.
+- *Decision (Ori).*
+  1. **No audit at O5.**
+     - No draw is made and nothing goes to Efrat.
+     - The S56-v1 class / identity error-analysis audit (EFRAT_SECTION_6 §5.5, §5.6) is **not run**. The §5 write-up
+       states this as a limitation.
+     - The exploratory m = 2 / 3 and strong-evidence views are robustness evidence, never proof.
+     - The old EA (the 807-item draw `mikra-audit-0d6606657f`, M9) stays paused and unchanged.
+     - Any later audit needs its own decision.
+  2. **O5 is split:**
+     - **O5a** = the report code (`hebloc.loc.section5`, `loc section5 run`), its tests, one central run on a clean
+       commit and the tables in `results/loc/section5/`;
+     - **O5b** = `docs/SECTION_5.md`, written from those tables, then ★ §5 COMPLETE.
+  3. **Status labels** (approved at checkpoint A). Every O5a table has a `status` column:
+     - `primary`: S56-v1 on r2.0 R0, k = 1, m = 1 (D-078 item 1);
+     - `sensitivity`: pre-specified in S56-v1 (k = 2 / 3, the curated view);
+     - `descriptive`: a D-078 item 4 reporting-only addition (counts, no test);
+     - `exploratory`: the D-078 item 3 views (m = 2 / 3, the dominant family, strong-first classes);
+     - a column whose name starts with `expl_` is exploratory whatever the row's status. That includes the
+       strong-evidence Modern class in the §8 table, an addition Ori approved at checkpoint A.
+  4. **Reading of the O5a tables (Ori, checkpoint B):** they are approved as **reproducible outputs of the frozen
+     pipeline, not as independently validated linguistic conclusions.**
+- *Requirements for O5b (Ori, checkpoint B).* `docs/SECTION_5.md` must:
+  1. distinguish the pipeline's classifications from established linguistic facts;
+  2. present the **eight** Modern Hebrew disagreements with the paper's §8 "lost alternation, Frame A survives"
+     prediction as **unresolved findings, not proof that the paper is wrong**, with their evidence counts and
+     uncertainty;
+  3. discuss explicitly the possible causes: resolver errors, lexical sense differences, identification ambiguity;
+  4. separate the **4** Table 1 violations on a verb's own key (with or without `~` partners) from the **17**
+     combined-key cases (a Table 1 verb joined with another lexicon entry);
+  5. keep the primary results primary and label every exploratory sensitivity analysis;
+  6. name the conclusions that need further auditing before stronger claims can be made.
+
+  O5b changes no pipeline, runs no new experiment and starts no audit.
+- *Result of O5a* ([S56_R2.md](S56_R2.md) §17): code `4f977fd` (local); run `data/loc/section5/section5-o5-4f977fd`
+  (manifest sha256 `ca6aef82…a40c`) = `results/loc/section5/`. Reconciliation OK in all five corpora; determinism
+  16 / 16 files; `loc verify` OK; every frozen artefact unchanged.
+- *Unchanged:*
+  - S56-v1, `config/`, `annotation/`, every frozen job, extract, ledger and hash (the 16 D-077 hashes);
+  - the G5 / G6 results;
+  - **D4, the old EA and G7 stay paused.**
+
+  No push, no tag.

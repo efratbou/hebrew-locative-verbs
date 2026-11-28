@@ -1,9 +1,44 @@
-# Session Handoff: stage 3 — O4 done (coverage check, all five corpora complete and verified; S56_R2 §16); next: ★ O5 (needs Ori's approval); D4 / old EA / G7 paused
+# Session Handoff: stage 3 — O5a done (central §5 statistics, 14 tables in results/loc/section5; D-080; S56_R2 §17); next: O5b (docs/SECTION_5.md); D4 / old EA / G7 paused
 
 ## ★ CURRENT POSITION (read first; updated by every `end-of-session`)
 
 - **The ordered workflow is [STAGES.md](STAGES.md).** Every session: `start` (STAGES.md §1) → one stage →
   `end-of-session` (STAGES.md §2: CONTINUE / SEND TO PARTNER / WAIT).
+- **O5a DONE (2026-11-25; D-080; [S56_R2.md](S56_R2.md) §17).** Ori approved the plan, the code commit (checkpoint
+  A) and the tables (checkpoint B).
+  - **D-080, decided at the O5 `start`:**
+    - **No audit at O5.** No draw and nothing to Efrat; the S56-v1 audit is a stated limitation. The old EA stays
+      paused.
+    - **O5 = O5a (statistics) + O5b (`SECTION_5.md`).**
+    - Every table has a status column: primary / sensitivity (pre-specified k = 2 / 3, curated) / descriptive (D-078
+      item 4) / exploratory (D-078 item 3); `expl_` columns are exploratory.
+  - **Code and run:**
+    - code `4f977fd` (`hebloc.loc.section5`, `loc section5 run --ident frozen --input <x5>`; local; 4 tests, 392
+      pass);
+    - run on that clean commit: `data/loc/section5/section5-o5-4f977fd` (manifest `ca6aef82…a40c`), copied unchanged
+      to `results/loc/section5/` (14 tables + `summary.json` + `README.md`).
+  - **Checks:**
+    - reconciliation OK in all five corpora (classify manifests, `report-R0`; Mikra / Modern m-views and strong-first
+      views byte-identical to D-076);
+    - determinism 16 / 16;
+    - `loc verify` OK;
+    - the 16 D-077 hashes and the 20 primary manifests unchanged; tests and `hebloc check` OK.
+  - **Status (Ori): reproducible outputs of the frozen pipeline, not independently validated linguistic
+    conclusions.**
+  - **Key figures** (full view, k = 1):
+    - strict identity on our A/B keys (attested / counterexample / not testable): Mikra 39 / 22 / 39, Hazal
+      103 / 25 / 74, Medieval 84 / 22 / 53, Haskala 129 / 35 / 49, Modern 220 / 40 / 70;
+    - 85–96% of attested keys share ב or מן.
+  - **For O5b, with care:**
+    - §8: the 16 preserved alternations are consistent. **8 of the 9 "lost alternation, Frame A survives" verbs are
+      A/B in Modern** (also at k = 2 / 3 and strong-first). This is unresolved, not proof against the paper.
+    - "Never B": 2 of 148 entries violate it (מוש.C, מלק.S).
+    - Table 1: 4 violations on a verb's own key vs 17 on combined keys.
+  - Local commits: code `4f977fd` + this docs / results commit; no push, no tag.
+  - **Next: O5b** (fresh session, `start`, Plan Mode): `docs/SECTION_5.md` under Ori's six requirements (D-080).
+    - No pipeline change, no new experiment, no audit.
+    - Then ★ §5 COMPLETE.
+    - D4, EA and G7 stay paused.
 - **O4 DONE (2026-11-25; [S56_R2.md](S56_R2.md) §16; read-only on the clean `762eb82`).**
   - **Coverage:** all five corpora (Mikra, Modern, Hazal, Medieval, Haskala) have complete, frozen r2.0 outputs.
     `loc verify` gave 20 / 20 OK (extract, `roles-R0`, `classes-R0`, `report-R0` per corpus).
