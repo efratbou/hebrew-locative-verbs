@@ -4,6 +4,16 @@
 
 - **The ordered workflow is [STAGES.md](STAGES.md).** Every session: `start` (STAGES.md §1) → one stage →
   `end-of-session` (STAGES.md §2: CONTINUE / SEND TO PARTNER / WAIT).
+- **Review PDFs of §5 (2026-11-29; approved by Ori):** [pdf/SECTION_5.pdf](pdf/SECTION_5.pdf) (11 pages) and
+  [pdf/SECTION_5_SUPPLEMENT.pdf](pdf/SECTION_5_SUPPLEMENT.pdf) (22 pages), commit `18d0f24`, pushed (`main` only).
+  - Review copies only: the Markdown files stay authoritative; final report formatting is §9 (D-081).
+  - Built outside the repo: markdown-it-py → Edge headless print → PyMuPDF lossless re-save.
+    - David / Times New Roman / Courier New, all embedded.
+    - Vector SVG figures.
+    - Latin, formula and number-range runs pinned left-to-right.
+    - Relative links between the two PDFs; no local paths in either file.
+  - Known quirk: the pointed words מִלֵּא (×2) and סֵעֵר display correctly but copy out scrambled (Chromium text layer).
+  - `s56-v1`, the sources and every frozen artefact are unchanged. **Next for Ori: still WAIT** (below).
 - **G7 DONE (2026-11-28; D-082): R2 released as annotated tag `s56-v1` on the docs-only commit D, pushed with
   `main`.**
   - **★ B results (Ori approved):**

@@ -155,6 +155,8 @@ completeness. Local docs commit; no push, no tag.
   Efrat must pass the full test suite in her own environment.
 - **Next: WAIT** for Efrat's §6 delivery (E7–E12 → R → E-done). The remaining report sections (§1, §7, §8, §9, §10)
   need Ori's opening. D4 and EA stay paused.
+- **2026-11-29: review PDFs** `docs/pdf/SECTION_5.pdf` + `SECTION_5_SUPPLEMENT.pdf` (approved by Ori; commit `18d0f24`,
+  pushed, `main` only). Review copies: the Markdown stays authoritative; final formatting is §9. `s56-v1` unchanged.
 - **THE ORDERED WORKFLOW IS `docs/STAGES.md`** (both people, through §5 and §6 completion): every session starts with
   `start` (STAGES.md §1: sync, checks, the next eligible stage) and ends with `end-of-session` (STAGES.md §2: update
   the docs, then exactly one of CONTINUE / SEND TO PARTNER / WAIT). One stage per session. Plan files are not durable:

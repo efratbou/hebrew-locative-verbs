@@ -244,6 +244,9 @@ only orders the approved work, names who hands what to whom, and says when the n
       a pass.
     - Ori sends Efrat **M4** (§8). **Next for Ori: WAIT** for Efrat's §6 delivery (E12) → R → E-done; the remaining
       report sections (§1, §7, §8, §9, §10) need Ori's opening. §5 stays COMPLETE. D4 and EA stay paused.
+  - **Review PDFs (2026-11-29; not a stage):** `docs/pdf/SECTION_5.pdf` (11 pages) and `SECTION_5_SUPPLEMENT.pdf`
+    (22 pages), A4 review copies approved by Ori; commit `18d0f24`, pushed (`main` only). The Markdown files stay
+    authoritative; final formatting is §9 (D-081). `s56-v1` and everything frozen unchanged. Next for Ori: still WAIT.
 - §6: Efrat has done EF, E3, E4, ES (parts 1 and 2), E5 and **E6** (deliveries 4–6 received 2026-11-24).
   **`s56-v1` is released (2026-11-28): her next stage is E7** (the §6 announcement), then E8–E12. **The Mikra audit draw was delivered (`data/outbox/ori-g6/`, M9),
   but EA is ON HOLD (D-076) until Ori decides after D2.** Her progress is in her `STATE.md`.
