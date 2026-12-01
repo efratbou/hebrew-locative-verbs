@@ -10,3 +10,5 @@ config/locative_verbs.yaml -text
 config/ident/** -text
 # The §5 figures and evidence copies are hashed byte for byte (manifest.json, evidence_sources/COPIES.json; D-081)
 results/loc/section5_figures/** -text
+# The §6 results and their manifests are hashed byte for byte (D-083)
+results/s6/** -text

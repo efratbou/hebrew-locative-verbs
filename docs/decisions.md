@@ -2754,3 +2754,122 @@ Design: [m6_design.md](m6_design.md).
     Re-run on D before the push.
   - **Release:** a docs-only commit D (this addendum, the §6 announcement with the expected values, the E7 changes),
     then the annotated tag `s56-v1` → D (Ori: on D, not C), pushed with `main`.
+
+### D-083 · §6 completion: Efrat owns §6 end to end; publication by one pull request from her fork; restricted data stay off GitHub with a private backup; a light merge check replaces E-done (2026-12-01) · accepted (Ori)
+- *Why.*
+  - Ori wants Efrat to own §6 completely and does not want to receive data folders by hand without a technical or
+    scientific reason. What matters to him is that GitHub and both computers are in sync once §6 is done.
+  - No such reason remains:
+    - E8 is deterministic, and its expected ids, counts and hashes come from Ori's own run at the tag (D-082,
+      checkpoint B). A matching manifest is the recomputation.
+    - The review and template SILVER are §6 analysis inputs that only Efrat reads (PROTOCOL_R2 §3). The SG2 rule
+      "receive before any read" protects only silver that Ori's code scores.
+  - Two inconsistencies:
+    - The E9 row says AUTO, but the §6 announcement said "`deliver` → M2". Efrat followed the announcement and sent
+      Delivery 8 (`review-modern-91ce1bb5ed`, `template-modern-bf11721467`).
+    - The pull rule took docs-only commits while her runs needed HEAD at the tag. A manifest records `git_tag` from
+      `git tag --points-at HEAD` (`hebloc.loc.manifest.git_state`), so a docs-only descendant records `null`. She
+      reset to `s56-v1`, which is correct.
+  - The repo gives partners no write access, and only Ori pushes (D-041). A pull request from a fork keeps `main` and
+    the tags under Ori's control.
+- *Decision (Ori).*
+  1. **Responsibility.** Efrat owns all of §6:
+     - the computations, statistics, tables and figures;
+     - the scientific analysis;
+     - a complete Hebrew chapter `docs/SECTION_6.md`, a supplement `docs/SECTION_6_SUPPLEMENT.md` if needed, and
+       their review PDFs.
+
+     She approves her own analyses (Plan Mode). The chapter replaces the English `REPORT.md` of EFRAT §9.3 step 5 and
+     keeps its required content: research question, method, results, limitations (including the resolver's agreement
+     with the Modern test silver) and feedback to §5. Ori integrates the chapter into the §9 report.
+  2. **The conventions of §5 apply** (D-081, `docs/SECTION_5.md`):
+     - Hebrew, right to left, only what project.pdf §6 requires; technical detail goes in the supplement;
+     - every number traceable to a committed table;
+     - every table carries a status label (primary / sensitivity / descriptive / exploratory, D-080);
+     - SILVER comparisons are "agreement", never "accuracy";
+     - the AI disclosure of D-081 item 4;
+     - no internal stage names, gates or commits in the chapter;
+     - figures are deterministic, with Hebrew labels in logical order (matplotlib ≥ 3.11).
+  3. **No intermediate deliveries.** E9 continues straight to E10.
+     - **Delivery 8 is not received**: no stage R, no `FROZEN_SILVER.json` record. Ori's code never reads these
+       labels. It stays where Efrat put it, as a second copy.
+     - M2 by Drive / OneDrive / USB ends for §6 (EA and EN keep it if they are ever reopened).
+  4. **The tag during the computations.** From E7 until every §6 output exists (the end of E11):
+     - her checkout stays at `s56-v1`, on branch `main` (never a detached checkout);
+     - `start` fetches and reads the announcements with `git show origin/main:<file>`, but skips the docs-only pull.
+
+     **The D-082 rule is unchanged:** an output made at a docs-only descendant (`src/` and `config/` equal to the
+     tag, `dirty = false`) stays valid and is never rerun for that reason.
+  5. **Publication = E12 = one pull request from Efrat's fork** to `main`.
+     - **Permitted, as added files only:**
+       - `docs/SECTION_6.md` and `docs/SECTION_6_SUPPLEMENT.md`;
+       - `docs/pdf/SECTION_6.pdf` and `docs/pdf/SECTION_6_SUPPLEMENT.pdf`;
+       - `results/s6/**`: tables (CSV / JSON), figures (PNG / SVG), copies of the E8 and E9 `manifest.json` files, and
+         `RESTRICTED_DATA.json`;
+       - `scripts/section6_*.py`.
+     - **Never:**
+       - `src/`, `config/`, `annotation/`, `tests/`, `corpora/`, `data/`, `pyproject.toml`, `uv.lock`;
+       - any existing file (the shared docs, the §5 files, `.gitattributes`);
+       - parquet files, SILVER label / pass / job files, `items.json`, transcripts, access logs, QC files;
+       - any file over 2 MB;
+       - corpus text: no span of 8 or more corpus words. Tables hold ids, lemmas, counts and rates only.
+     - **Hygiene before anything is pushed.** `scripts/publication_hygiene.py --range origin/main..section6 --profile
+       s6` must report PASS, and `tests/test_repo_hygiene.py` must pass. Both run on every commit of the branch, not
+       only on the final tree.
+       - GitHub keeps a pull request's commits in the base repository (`refs/pull/<n>/head`), even after a force-push
+         or a deleted fork. A restricted file that reaches the fork or the pull request cannot be fully withdrawn by
+         us.
+       - Nothing is pushed before PASS. If restricted content ever reaches GitHub: STOP and tell Ori.
+     - **Git procedure** (EFRAT §9.3 step 6):
+       1. pull `main` fast-forward;
+       2. branch `section6`;
+       3. commit with her GitHub noreply email;
+       4. hygiene PASS;
+       5. `gh repo fork --remote --remote-name fork` (`origin` stays the shared repository);
+       6. `git push fork section6` (that branch only, never tags);
+       7. `gh pr create` against `main`.
+     - Her STOP rules S7 / T7 allow exactly this, and nothing else: commits on the local `section6` branch and pushes
+       of it to her fork.
+  6. **Restricted data: off GitHub, backed up privately.** Before the pull request:
+     - an archive of `data/outbox/efrat-s6/`, holding every frozen SILVER job (including the two E9 jobs; Delivery 8
+       already put them there), plus any of her own `data/` files that quote corpus text;
+     - stored in her private cloud storage, not shared publicly, available to Ori on request;
+     - checked by reopening it and comparing its files' sha256.
+
+     `results/s6/RESTRICTED_DATA.json` records, without labels, texts or links:
+     - every §6 SILVER job's id, task, item count, `items_sha256`, the sha256 of its `FROZEN.json` and final file, and
+       `accepted_stop`;
+     - the archive's name, bytes and sha256, and where it is kept ("Efrat's private cloud storage");
+     - the E8 output ids and their manifest sha256 (reproducible from the package at `s56-v1`; not backed up).
+  7. **Acceptance = Ori's merge check.** It replaces the E-done recomputation, the Drive review and the stage R of
+     §6. No data are handled:
+     1. `git fetch origin pull/<n>/head:pr-s6`, then `publication_hygiene.py --range origin/main..pr-s6 --profile s6`
+        → PASS (paths, add-only, size, secrets, user paths, corpus text, with its positive control);
+     2. **provenance from the committed manifests:**
+        - `git_commit` = the tag commit `f0f8b71` (or a D-082 docs-only descendant), `dirty` false;
+        - E8 ids, counts and `classes-R0` hashes = the §6 announcement;
+        - E9 job ids and `items_sha256` = the announcement;
+     3. **reading:** `SECTION_6.md` and the PDFs keep the conventions of item 2, and the PDFs come from
+        `scripts/review_pdf.py` with "CHECKS OK".
+
+     Then a **squash merge** (one commit on `main`), and **§6 is COMPLETE**. A finding is a review comment: Efrat
+     fixes it on her branch and passes the hygiene check again before she pushes.
+  8. **Synchronization after the merge.**
+     - Ori: `git pull --ff-only`, then a docs-only record commit (STAGES, HANDOFF, CLAUDE.md, roadmap), pushed, then
+       message M14.
+     - Efrat: `git switch main`, `git pull --ff-only`, `git branch -D section6`; optionally delete the fork.
+     - Both: `git rev-parse HEAD` = `git rev-parse origin/main`; `git status --porcelain --untracked-files=no` empty;
+       `git show-ref --tags` = `git ls-remote --tags origin` (`s56-v1` → `8daf26e`). Untracked `data/` stays.
+  9. **Tools** (report-only, outside `src/`, like D-081):
+     - `scripts/publication_hygiene.py`: the D-082 checkpoint-B inspection, generalized. It covers forbidden and
+       permitted paths, add-only, size, secrets, user paths and corpus 8-grams against `data/units` or the package's
+       `data/sentences`, with a built-in positive control. Tested: a planted 21-word Modern sentence, a modified
+       shared doc and a non-permitted path → FAIL; `s56-v1..origin/main` → PASS; control 10 / 10; 36 s.
+     - `scripts/review_pdf.py`: the review-PDF build of the §5 PDFs, generalized. It rebuilds
+       `docs/pdf/SECTION_5*.pdf` pixel-identical (0 changed pages of 11 + 22).
+     - `.gitattributes`: `results/s6/** -text` (hashed artefacts, as for the §5 figures).
+- *Unchanged:*
+  - `s56-v1` (`8daf26e` → `f0f8b71`), `src/`, `config/`, `annotation/` and every frozen artefact; the pinned silver
+    protocol; the D-082 docs-only-descendant rule;
+  - §5 COMPLETE: `SECTION_5*.md`, `results/loc/section5*/`, `docs/pdf/SECTION_5*.pdf`;
+  - **D4 and the old EA stay paused**; EN stays optional; Adi has no §5 role (D-079).

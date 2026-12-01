@@ -4,6 +4,27 @@
 
 - **The ordered workflow is [STAGES.md](STAGES.md).** Every session: `start` (STAGES.md §1) → one stage →
   `end-of-session` (STAGES.md §2: CONTINUE / SEND TO PARTNER / WAIT).
+- **D-083 (2026-12-01; approved by Ori): how §6 ends.**
+  - Efrat owns all of §6: the computations, statistics, tables, figures, analysis, the Hebrew chapter
+    `docs/SECTION_6.md` (+ supplement) and its review PDFs, with the §5 conventions.
+  - No intermediate deliveries. Delivery 8 (the E9 jobs) is not received; it stays with her as a second copy.
+  - She stays at `s56-v1` until the end of E11 (the D-082 descendant rule is unchanged).
+  - **E12 = one pull request from her fork.**
+    - Only new files are allowed: `docs/SECTION_6*.md`, `docs/pdf/SECTION_6*.pdf`, `results/s6/**`,
+      `scripts/section6_*.py`.
+    - It comes after a private backup of the restricted data (sha256 in `results/s6/RESTRICTED_DATA.json`) and
+      `scripts/publication_hygiene.py --profile s6` PASS, **before any push**.
+  - **E-done = Ori's merge check** (STAGES.md §4), with no data handled and nothing recomputed:
+    1. the hygiene check on the pull request's commits;
+    2. the manifests against the §6 announcement;
+    3. reading the chapter and the PDFs.
+
+    Then a squash merge, a record commit, M14, and both computers verify that they are in sync.
+  - New report-only tools:
+    - `scripts/publication_hygiene.py`: tested FAIL on planted violations and PASS on `s56-v1..origin/main`;
+      control 10 / 10.
+    - `scripts/review_pdf.py`: rebuilds the §5 PDFs pixel-identical.
+  - **Next for Ori: WAIT** for M13 (the pull request).
 - **Review PDFs of §5 (2026-11-29; approved by Ori):** [pdf/SECTION_5.pdf](pdf/SECTION_5.pdf) (11 pages) and
   [pdf/SECTION_5_SUPPLEMENT.pdf](pdf/SECTION_5_SUPPLEMENT.pdf) (22 pages), commit `18d0f24`, pushed (`main` only).
   - Review copies only: the Markdown files stay authoritative; final report formatting is §9 (D-081).

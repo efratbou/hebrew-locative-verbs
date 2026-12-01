@@ -157,6 +157,14 @@ completeness. Local docs commit; no push, no tag.
   need Ori's opening. D4 and EA stay paused.
 - **2026-11-29: review PDFs** `docs/pdf/SECTION_5.pdf` + `SECTION_5_SUPPLEMENT.pdf` (approved by Ori; commit `18d0f24`,
   pushed, `main` only). Review copies: the Markdown stays authoritative; final formatting is §9. `s56-v1` unchanged.
+- **2026-12-01: D-083, how §6 ends.**
+  - Efrat owns all of §6, including the Hebrew `docs/SECTION_6.md` and its review PDFs.
+  - No intermediate deliveries; Delivery 8 is not received.
+  - She stays at `s56-v1` until E11.
+  - E12 = one pull request from her fork, adding only new files, after a private backup of the restricted data and
+    `scripts/publication_hygiene.py --profile s6` PASS.
+  - E-done = Ori's light merge check (STAGES.md §4), then a squash merge and the sync of both computers.
+  - **Next for Ori: WAIT** for M13.
 - **THE ORDERED WORKFLOW IS `docs/STAGES.md`** (both people, through §5 and §6 completion): every session starts with
   `start` (STAGES.md §1: sync, checks, the next eligible stage) and ends with `end-of-session` (STAGES.md §2: update
   the docs, then exactly one of CONTINUE / SEND TO PARTNER / WAIT). One stage per session. Plan files are not durable:

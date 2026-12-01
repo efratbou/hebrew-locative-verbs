@@ -180,7 +180,7 @@ two alternants".
 | **Ori** | Leads §5. **Stage 1 = Mikra**: builds and validates the shared code. **D-061:** his Claude Code (in isolated silver workspaces) makes the Mikra and historical noun types, the verb-unit links and the 100-link AI audit; it never annotates sentences (it is the developer) | Now → CHECKPOINT 2 |
 | **Ori** | **§5 stage 2**: the remaining corpora (Hazal, Medieval, Haskala, Modern), all run **centrally** on Ori's computer (D-079, 2026-11-25: Ori is solely responsible for §5; this replaces the earlier Ori/Adi split) | Modern done (G6); the historical corpora in stage H1 |
 | **Efrat** | **All of §6, on Modern**: classify all verbs; find and characterize verbs in both structures. Also, for the shared validation, **D-061:** her Claude Code produces the **SILVER labels of both frozen samples** (Modern and Mikra), the paper anchor and the **Modern noun types**; Efrat manages and delivers | Preparation now; runs after R2 |
-| Ori | Computes the official §5 statistics **once, centrally**, reviews Efrat's §6 delivery, writes the report | After stage 2 |
+| Ori | Computes the official §5 statistics **once, centrally**; merges Efrat's §6 pull request after a light check (D-083); integrates the chapters into the report | After stage 2 |
 | — | §7 classifiers | Out of scope for now |
 
 ### Checkpoints and releases
@@ -1015,8 +1015,10 @@ STAGES.md §6 announcement of `s56-v1`.**
 1. Take and pin the release (STAGES.md E7): `git fetch origin --tags`, `git merge --ff-only s56-v1`,
    `git diff --quiet s56-v1 HEAD -- src/ config/` must succeed, then `uv sync`, `uv run python -m pytest`,
    `hebpack.verify`, `loc lexicon check --ident frozen` and `loc silver isolation-test --model opus` (D-082; the full
-   test suite must pass in your environment). Afterwards only
-   documentation-only pulls (the pull rule of §9.2 step 4) until Ori announces a new release.
+   test suite must pass in your environment). **Afterwards no pull at all until step 6 (D-083):** `main` stays at
+   `s56-v1`, so that every manifest records `git_tag` `s56-v1`. Read Ori's announcements with
+   `git show origin/main:<file>`. An output already made at a docs-only descendant stays valid (D-082) and is never
+   rerun for that reason.
 2. Run `loc extract --mode all-verbs --ident frozen`, then `loc resolve --variant R0 --ident frozen`,
    `loc classify --variant R0 --ident frozen` and `loc swap --variant R0` on Modern from the package. These are long
    runs: run them detached if the announcement says so.
@@ -1030,23 +1032,111 @@ STAGES.md §6 announcement of `s56-v1`.**
    - figures.
 
    Every analysis reads only the output tables of step 2.
-5. **Write `REPORT.md`** in plain English:
-   - research question;
-   - method (by reference to this document);
-   - results;
-   - limitations: the `UNDETERMINED` share, parser errors, the resolver's **agreement with the Modern test silver**
-     (D-061: never called accuracy);
+   - **Where outputs go (D-083):**
+     - publication-safe outputs go to `results/s6/`, made by `scripts/section6_*.py`: tables of ids, lemmas, counts and
+       rates (CSV / JSON); deterministic figures (PNG / SVG, Hebrew labels in logical order, matplotlib ≥ 3.11);
+       copies of the E8 and E9 `manifest.json` files;
+     - anything that quotes corpus text or SILVER labels stays in your `data/`;
+     - **no intermediate delivery:** E9's jobs stay local (Delivery 8 needs nothing more).
+5. **Write the Hebrew chapter** `docs/SECTION_6.md`, plus `docs/SECTION_6_SUPPLEMENT.md` for technical detail if
+   needed. It replaces `REPORT.md` (D-083). It contains:
+   - the research question;
+   - the method (briefly, by reference to §5 and this document);
+   - the results;
+   - the limitations: the `UNDETERMINED` share, parser errors, the resolver's **agreement with the Modern test
+     silver** (D-061: never called accuracy);
    - feedback to §5.
-6. **Package and deliver** (§10), with message M2 (STAGES.md §8). §6 is **complete** when Ori has verified the
-   hashes, recomputed at least one output, checked the cross-checks of §7 and accepted `REPORT.md` (STAGES.md
-   E-done).
+
+   The §5 conventions apply (`docs/SECTION_5.md`, D-081):
+   - only what project.pdf §6 requires, in natural Hebrew;
+   - every number traceable to a table in `results/s6/`;
+   - every table labelled primary / sensitivity / descriptive / exploratory;
+   - "agreement with SILVER", never "accuracy";
+   - the AI disclosure of D-081 item 4;
+   - no internal stage names, gates or commits;
+   - **no corpus text:** short paper examples or a few words of a construction at most, never a corpus sentence
+     (8 or more corpus words fail the hygiene check).
+6. **Publish by one pull request (D-083; STAGES.md E12).** Nothing is pushed before step 6.6 passes.
+   1. **Sync:** `git status` clean, `git fetch origin --tags`, `git pull --ff-only`. This brings the docs-only
+      commits after `s56-v1`; `git diff --quiet s56-v1 HEAD -- src/ config/` must still succeed.
+   2. **Review PDFs:** `uv run --no-project --python 3.12 --with markdown-it-py --with beautifulsoup4 --with pymupdf
+      python scripts/review_pdf.py docs/SECTION_6.md [docs/SECTION_6_SUPPLEMENT.md] --out docs/pdf` → "CHECKS OK".
+      Render and inspect every page (clipped text, overlaps, page breaks, right-to-left order). The Markdown stays
+      authoritative.
+   3. **Private backup of the restricted data:**
+      - an archive of `data/outbox/efrat-s6/` (every frozen SILVER job, the two E9 jobs included), plus any of your
+        `data/` files that quote corpus text;
+      - stored in your private cloud storage, not shared publicly;
+      - reopen it and compare every file's sha256.
+
+      Then write `results/s6/RESTRICTED_DATA.json` (no labels, texts or links):
+      - per §6 SILVER job: id, task, items, `items_sha256`, sha256 of `FROZEN.json` and of the final file,
+        `accepted_stop`;
+      - the archive: name, bytes, sha256, "Efrat's private cloud storage";
+      - the E8 output ids and their manifest sha256.
+   4. **Branch and commit:** `git switch -c section6`; set your GitHub noreply address with `git config user.email
+      <id>+<user>@users.noreply.github.com`; `git add` **only** the permitted files (§10); one commit.
+   5. **Local checks:** `uv run python -m pytest -q tests/test_repo_hygiene.py`; `git diff --name-status
+      origin/main...section6` shows only `A` lines in the permitted paths.
+   6. **Hygiene:** `uv run python scripts/publication_hygiene.py --range origin/main..section6 --profile s6` →
+      `PUBLICATION HYGIENE: PASS` (the corpus source is `data/units`, or `--corpus-root <package>/data/sentences`).
+      - On FAIL, fix the files and rewrite the local commit (`git reset --soft origin/main`, then commit again).
+      - Never push a failing commit: a pull request's commits stay on GitHub for good.
+   7. **Fork and pull request:**
+      - `gh repo fork oribitan258/hebrew-locative-verbs --remote --remote-name fork` (`origin` stays the shared
+        repository);
+      - `git push fork section6` (that branch only, never tags, never `main`);
+      - `gh pr create --repo oribitan258/hebrew-locative-verbs --base main --head <your user>:section6`, with the
+        file list, the hygiene summary and the backup sha256 in the body;
+      - then message M13 to Ori.
+   8. **Review:** a comment from Ori is fixed on `section6`, checked again by step 6.6, then pushed.
+   9. **After the merge (M14):** `git switch main`, `git pull --ff-only`, `git branch -D section6`. Then check that
+      `git rev-parse HEAD` = `git rev-parse origin/main`, that `git status --porcelain --untracked-files=no` is empty,
+      and that `git show-ref --tags` = `git ls-remote --tags origin`. Keep the backup; the fork may be deleted.
+
+   §6 is **complete** when Ori merges the pull request after his check (STAGES.md E-done).
 
 ---
 
 ## 10. Outputs and how they come back to Ori
 
-Everything goes into `data/outbox/efrat-s6/` in her repo. It travels by Google Drive, OneDrive or USB, and **never
-by git**.
+**Since D-083 (2026-12-01), §6 comes back as one pull request from Efrat's fork, and its restricted data stay with
+her.**
+
+**In git (the pull request; added files only, each ≤ 2 MB):**
+
+```
+docs/SECTION_6.md                     # the Hebrew chapter (replaces REPORT.md)
+docs/SECTION_6_SUPPLEMENT.md          # if needed: method details, extra tables, traceability
+docs/pdf/SECTION_6.pdf                # review PDFs, made by scripts/review_pdf.py ("CHECKS OK")
+docs/pdf/SECTION_6_SUPPLEMENT.pdf
+results/s6/                           # tables (ids, lemmas, counts, rates), figures (PNG/SVG), the E8/E9 manifest.json
+                                      #   copies, RESTRICTED_DATA.json (ids and hashes only)
+scripts/section6_*.py                 # the scripts that made results/s6/ (report-only, outside src/)
+```
+
+**Never in git, not even in the fork's history:**
+- `src/`, `config/`, `annotation/`, `tests/`, `data/`, `corpora/`, `pyproject.toml`, `uv.lock`, or any existing file;
+- parquet files, SILVER label / pass / job files, `items.json`, transcripts, access logs, QC files;
+- corpus text (8 or more corpus words in a row).
+
+`scripts/publication_hygiene.py --profile s6` enforces this list before any push (§9.3 step 6.6).
+
+**Kept privately by Efrat (backup, available to Ori on request):** an archive of `data/outbox/efrat-s6/`, holding
+every frozen SILVER job, plus her `data/` files that quote corpus text. Its sha256 is in
+`results/s6/RESTRICTED_DATA.json`. The E8 folders are not backed up: they are reproducible byte for byte from the
+package at `s56-v1`.
+
+**What Ori does (STAGES.md E-done; no data handled, nothing recomputed):**
+1. the hygiene check on the pull request's commits;
+2. the committed manifests: `f0f8b71` (or a D-082 docs-only descendant), clean, ids / counts / hashes = the §6
+   announcement;
+3. reading the chapter and the PDFs for the §5 conventions.
+
+Then a squash merge: §6 is COMPLETE, and both computers sync (§9.3 step 6.9).
+
+*Before D-083 (kept as the record of deliveries 1–8):* everything went into `data/outbox/efrat-s6/` in her repo. It
+travelled by Google Drive, OneDrive or USB, and **never by git**.
 
 ```
 data/outbox/efrat-s6/
@@ -1065,13 +1155,13 @@ data/outbox/efrat-s6/
 
 Each delivery has its own `DELIVERY.json`.
 
-**What Ori does on receipt:**
+**What Ori did on receipt (before D-083; for §6 it is replaced by the merge check above):**
 - verifies the hashes and manifests;
 - recomputes at least one output from the package;
 - checks the cross-checks of §7;
 - reviews `REPORT.md`.
 
-§6 results enter the project report only after Ori's review.
+§6 results enter the project report through the merged pull request.
 
 ---
 
@@ -1102,7 +1192,7 @@ these happens:
 | S4 | A step would create own frame definitions, extraction rules, role rules or classes. Write it down as feedback instead. |
 | S5 | A step would use a paid or external API, or download BHSA. |
 | S6 | A step would delete or modify parse data, bundles or package files, or re-run Dicta. |
-| S7 | A step would put corpus text or data in git, or `git commit`/`git push`. Efrat never commits; only Ori pushes. |
+| S7 | A step would put corpus text or data in git, or `git commit`/`git push`. Efrat never commits; only Ori pushes to the shared repository. **Only exception (D-083, §9.3 step 6):** commits on the local branch `section6` and `git push fork section6` to her own fork, after `publication_hygiene.py --profile s6` reports PASS. Never `main`, never tags, never `origin`. Restricted content that reached GitHub is a STOP. |
 | S8 | (D-061) A step would present AI labels as human gold, omit `label_source`, change a FROZEN silver job, or label anything outside an isolated silver workspace. |
 | S9 | `git status` shows modified tracked files before `git pull`. |
 | S10 | The data or results look surprising: e.g. a paper A/B verb never alternates, or most instances are `UNDETERMINED`. **Report it; don't "fix" it.** |
@@ -1112,7 +1202,7 @@ these happens:
 | T4 | Frame κ between the first-run passes is below 0.6, or abstention is above 30% after recovery, in any split. |
 | T5 | More than 5% of a split's items fail the format or consistency check after their rerun. |
 | T6 | The isolation test fails, a chunk is breached twice, or a step would open extractor or resolver code or outputs inside an annotator session. |
-| T7 | A step would edit a tracked file, `config/` or a frozen dataset, or commit or push. |
+| T7 | A step would edit a tracked file, `config/` or a frozen dataset, or commit or push (the S7 exception of D-083 adds new files only, on `section6`). |
 
 To report to Ori, send him:
 - what was run;

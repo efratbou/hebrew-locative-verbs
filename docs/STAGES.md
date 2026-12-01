@@ -247,6 +247,16 @@ only orders the approved work, names who hands what to whom, and says when the n
   - **Review PDFs (2026-11-29; not a stage):** `docs/pdf/SECTION_5.pdf` (11 pages) and `SECTION_5_SUPPLEMENT.pdf`
     (22 pages), A4 review copies approved by Ori; commit `18d0f24`, pushed (`main` only). The Markdown files stay
     authoritative; final formatting is §9 (D-081). `s56-v1` and everything frozen unchanged. Next for Ori: still WAIT.
+  - **D-083 (2026-12-01): how §6 ends.**
+    - Efrat owns all of §6, including the Hebrew chapter `SECTION_6.md` and its review PDFs.
+    - No intermediate deliveries: Delivery 8 (the E9 jobs) is not received.
+    - She stays at `s56-v1` until the end of E11.
+    - E12 is one pull request from her fork, after a private backup of the restricted data and a publication-hygiene
+      PASS.
+    - E-done is Ori's light merge check (no data, no recomputation), then the squash merge and the sync of both
+      computers.
+    - New report-only tools: `scripts/publication_hygiene.py`, `scripts/review_pdf.py`.
+    - **Next for Ori: WAIT** for M13 (the pull request).
 - §6: Efrat has done EF, E3, E4, ES (parts 1 and 2), E5 and **E6** (deliveries 4–6 received 2026-11-24).
   **`s56-v1` is released (2026-11-28): her next stage is E7** (the §6 announcement), then E8–E12. **The Mikra audit draw was delivered (`data/outbox/ori-g6/`, M9),
   but EA is ON HOLD (D-076) until Ori decides after D2.** Her progress is in her `STATE.md`.
@@ -296,6 +306,10 @@ Claude Code does these steps in order and shows each result.
        that announcement lists.
      - Never `git checkout` a tag (a detached checkout breaks later pulls), and never pull pinned files in any other
        way.
+     - **From E7 until the end of E11 (D-083): no pull at all, not even a documentation-only one.** `main` stays at
+       `s56-v1`, so that every manifest records `git_tag` `s56-v1`. Fetch, and read the announcements with
+       `git show origin/main:docs/STAGES.md`. E12 starts with the fast-forward pull. An output already made at a
+       docs-only descendant stays valid (D-082) and is never rerun for that reason.
 3. **Environment:** `uv sync`, then `uv run python -m pytest -q` (all pass), then `uv run python -m hebloc whoami`.
 4. **Read the state:**
    - **Ori:** this file and `docs/HANDOFF.md` "Current position"; list deliveries waiting in `data/incoming/`
@@ -384,13 +398,13 @@ centrally).
 | **ES** | A G3 announcement in §6 | `git merge --ff-only s56-r1.3`; check `git diff --quiet s56-r1.1 HEAD -- annotation/S56_SILVER_PROTOCOL.md annotation/S56_GUIDELINE.md annotation/silver/prompts/ annotation/silver/worked_examples.csv annotation/silver/anchor_ids.csv` (D-065); place Ori's G3 folder (the candidate files + the screen ids; check `G3.json`); redraw the announced supplement from the package (`items_sha256` = the announced one, `items_match`); jobs: supplement `sentence-<supplement id>-<split>` (dev first), screen `create --task instances --purpose screen --ids <Ori's screen folder>` (the screen is drawn by Ori, D-070) → `deliver` | `items_match`; QC; frozen | **SEND TO PARTNER** (M2) | WAIT |
 | **E7** | `s56-v1` announced (§8 M4) | §9.3 step 1: `git merge --ff-only s56-v1`, `uv sync`, tests, `hebpack.verify`, `loc lexicon check --ident frozen`, `loc silver isolation-test --model opus` (exact commands: EFRAT_SECTION_6 §7 "R2 release notes", D-082) | All OK; **the full test suite passes in her environment**; `git diff --quiet s56-v1 HEAD -- src/ config/`; the values of the §6 announcement | — | AUTO |
 | **E8** | E7 | §9.3 steps 2–3: `loc extract --mode all-verbs --ident frozen` → `resolve --variant R0 --ident frozen` → `classify --variant R0 --ident frozen` → `swap --variant R0` on Modern from the package → `loc verify` (extract, `roles-R0`, `classes-R0`) | Verify OK; output ids, counts and hashes = the §6 announcement | `results/` | AUTO |
-| **E9** | E8 | §5.9(2) candidate review (`loc draw review --input <all-verbs extract> --variant <chosen>` → `create --task instances --purpose review`) and §5.9(3) template-proxy check (`loc draw template --input <all-verbs extract>` → `create --task template`), by the silver protocol and its addendum `annotation/silver/r2/PROTOCOL_R2.md` (D-065) | QC; frozen | `silver/` | AUTO |
-| **E10** | E9 | §9.3 step 4: analyses (Plan Mode; Efrat approves each) | Each table re-runs from its script | `analyses/` | AUTO |
-| **E11** | E10 | §9.3 step 5: `REPORT.md` (limitations include R2's agreement with the Modern test silver; feedback to §5) | Complete | `REPORT.md` | AUTO |
-| **E12** | E11 | §9.3 step 6: deliver (§10) | `DELIVERY.json` | **SEND TO PARTNER** (M2) | WAIT: Ori's review |
+| **E9** | E8 | §5.9(2) candidate review (`loc draw review --input <all-verbs extract> --variant <chosen>` → `create --task instances --purpose review`) and §5.9(3) template-proxy check (`loc draw template --input <all-verbs extract>` → `create --task template`), by the silver protocol and its addendum `annotation/silver/r2/PROTOCOL_R2.md` (D-065) | QC; frozen | `data/loc/silver/` (local; **no delivery**, D-083: Delivery 8 was sent before D-083 and is not received) | AUTO |
+| **E10** | E9 | §9.3 step 4: analyses (Plan Mode; Efrat approves each) | Each table re-runs from its script | `results/s6/` (publication-safe) and her private `data/` | AUTO |
+| **E11** | E10 | §9.3 step 5 (D-083): the Hebrew chapter `docs/SECTION_6.md` (+ `docs/SECTION_6_SUPPLEMENT.md` if needed), with the §5 conventions; limitations include R2's agreement with the Modern test silver; feedback to §5 | Complete; every number traceable to `results/s6/` | the chapter | AUTO |
+| **E12** | E11 | §9.3 step 6 (D-083): the fast-forward pull; the review PDFs (`scripts/review_pdf.py`); the private backup + `results/s6/RESTRICTED_DATA.json`; branch `section6`; **hygiene PASS before any push**; fork; one pull request to `main` | `review_pdf.py` "CHECKS OK"; `publication_hygiene.py --profile s6` PASS; `tests/test_repo_hygiene.py`; backup reopened and its sha256 checked | **SEND TO PARTNER** (§8 M13: the pull request link) | WAIT: Ori's merge check |
 | **EN** | Ori's D3c folder (`ori-d3c`, §8 M11; D-077) | No `git` step (the pin `s56-r1.3` is unchanged): check `D3C.json` (sha256 of `nouns_to_label.csv`); place the list at `data/loc/nouns/modern/modern-nouns-r3-74940f4a88/`; `loc silver create --task noun --corpus modern --list <that folder>/nouns_to_label.csv` → `noun-modern-r3` (2,000 items, `items_sha256` = `D3C.json`) → `step` until `finalized` → `deliver` | `items_sha256` = Ori's; QC; frozen | **SEND TO PARTNER** (M2) | Back to the current stage (EA stays on hold) |
 | **EA** | An audit draw folder from Ori (§8 M9; Mikra after G6; *no draw at O5, D-080*; on hold, D-076 / D-078) | Class / identity audit (EFRAT §5.5, §5.6; D-065): `loc silver create --task instances --purpose audit --ids <folder> --source package --package <package>` → `step` until `finalized` → `deliver` | `items_sha256` = Ori's; QC; frozen | **SEND TO PARTNER** (M2) | Back to the current stage |
-| **E-done** | E12 received | Ori verifies the hashes, recomputes at least one output, checks the cross-checks, reviews `REPORT.md` | Ori's acceptance (★) | **§6 COMPLETE** | — |
+| **E-done** | E12's pull request (M13) | **Ori's merge check (D-083 item 7; no data handled, nothing recomputed):** (1) `git fetch origin pull/<n>/head:pr-s6`; `uv run python scripts/publication_hygiene.py --range origin/main..pr-s6 --profile s6` → PASS; (2) the committed manifests: `git_commit` `f0f8b71` (or a D-082 docs-only descendant), `dirty` false, the E8 ids / counts / `classes-R0` hashes and the E9 job ids / `items_sha256` = the §6 announcement; (3) reading `SECTION_6.md` + the PDFs for the §5 conventions. A finding → a review comment, fixed on her branch. Then **squash merge**, `git pull --ff-only`, a docs-only record commit, push, M14; both computers then verify the sync (D-083 item 8) | Ori's acceptance (★) = the merge | **§6 COMPLETE** | — |
 
 **§6 depends on §5 only through releases:** `s56-r1.1` (now), `s56-r1.2` (the D-062 noun-ID fix), `s56-r1.2.1` (D-063 outages + D-064 checks), `s56-r1.3` (only
 if Ori requests a supplement), and
@@ -613,9 +627,22 @@ if Ori requests a supplement), and
     - `loc silver create --task template --ids data/loc/draws/template/modern/modern-template-f1a58cb0a3` → job
       `template-modern-bf11721467`, 200 items, `items_sha256`
       `c9fcc96061b68ef11bb21579aff182729ffddd01f010b4534e792ab11c13fd92`.
-    - Then `step` each job until `finalized` (the protocol and `annotation/silver/r2/PROTOCOL_R2.md`) → `deliver` → M2.
-  - **E10–E12** as in EFRAT §9.3 steps 4–6.
+    - Then `step` each job until `finalized` (the protocol and `annotation/silver/r2/PROTOCOL_R2.md`). *(Superseded by
+      D-083: no `deliver` and no M2 after E9; continue with E10.)*
+  - **E10–E12** as in EFRAT §9.3 steps 4–6 (as revised by D-083, below).
   - **Unchanged:** EA stays on hold; EN (`noun-modern-r3`) stays optional.
+- **2026-12-01: D-083, how §6 is finished. Documentation only: `s56-v1`, `src/`, `config/` and the protocol are
+  unchanged. Read it with `git show origin/main:docs/STAGES.md` and `git show origin/main:docs/EFRAT_SECTION_6.md`.
+  Do not pull yet.**
+  - **You own all of §6:** computations, statistics, tables, figures, analysis, and a complete Hebrew chapter
+    `docs/SECTION_6.md` (+ `docs/SECTION_6_SUPPLEMENT.md` if needed) with review PDFs. The chapter replaces `REPORT.md`
+    and follows the §5 conventions (EFRAT §9.3 step 5).
+  - **No intermediate deliveries.** E9 goes straight to E10. Delivery 8 needs nothing more; Ori does not receive it.
+  - **Stay at `s56-v1` until the end of E11** (§1 step 2). Your reset to the tag was right.
+  - **E12 = one pull request from your fork,** after a private backup of the restricted data and a hygiene PASS. The
+    exact steps, the permitted files and the checks are in EFRAT §9.3 step 6 and §10. **Nothing is pushed anywhere
+    before `publication_hygiene.py` reports PASS:** a pull request's commits stay on GitHub for good.
+  - **Then:** Ori's merge check (E-done) → merge → M14 → you pull, and both computers verify that they are in sync.
 
 ## 7. Efrat's `STATE.md` (local: `data/outbox/efrat-s6/STATE.md`, never git)
 
@@ -624,7 +651,8 @@ if Ori requests a supplement), and
 Current stage: E<n> — <done | in progress | waiting>
 Last session: <date> — <what was done, checks passed>
 Deliveries sent: <n>. <date> <jobs> DELIVERY.json sha256 <hash> via <Drive/OneDrive/USB>
-Waiting for: <nothing | Ori's decision on QC_STOP <job> | announcement s56-r1.3 | s56-v1 | Ori's review>
+Waiting for: <nothing | Ori's decision on QC_STOP <job> | announcement s56-r1.3 | s56-v1 | Ori's merge check>
+Backup (D-083): <archive name> <bytes> sha256 <hash>, checked <date>; pull request: <link> <open | merged>
 Next: start → E<n+1>
 ```
 
@@ -672,6 +700,18 @@ Next: start → E<n+1>
   `data/loc/nouns/modern/<list id>/`, check the sha256, then `loc silver create --task noun --corpus modern --list
   <that folder>/nouns_to_label.csv` → job `noun-modern-r3` → `step` until `finalized` → `deliver` → M2. No `git` step;
   your pin is unchanged. EA stays on hold."
+- **M12 (Ori → Efrat, after D-083's push; sent once):** "D-083 changes how §6 ends: you own all of §6, there are no
+  intermediate deliveries, and E12 is one pull request from your fork. Stay at `s56-v1` until the end of E11. Read
+  D-083 with `git show origin/main:docs/decisions.md`, then the §6 announcement of 2026-12-01 and EFRAT §9.3 / §10 /
+  §12 with `git show origin/main:<file>`, and continue your current stage." (The full message for her Claude Code was
+  given with D-083.)
+- **M13 (Efrat → Ori, E12):** "§6 is ready for your merge check: pull request `<link>` (branch `section6`, commit
+  `<sha>`). `publication_hygiene.py --profile s6`: PASS, positive control `<k>/<k>`. `review_pdf.py`: CHECKS OK. Backup
+  `<archive>` sha256 `<hash>`, kept privately."
+- **M14 (Ori → Efrat, after the merge):** "Merged; §6 is COMPLETE, and my record commit is pushed. At the start of your
+  next session: `git switch main`, `git pull --ff-only`, `git branch -D section6`, then check that `git rev-parse HEAD`
+  = `git rev-parse origin/main`, that `git status --porcelain --untracked-files=no` is empty and that
+  `git show-ref --tags` = `git ls-remote --tags origin`. Keep your backup. You may delete your fork."
 - **M6 (Efrat → Ori, a STOP):** "STOP `<rule>` at `<stage>`: `<message>`; `git describe --tags --always`; `<job>`
   `QC_STOP.md` / `DELIVERY.json`." Efrat then WAITs for Ori's project-level decision.
 
@@ -689,5 +729,8 @@ Next: start → E<n+1>
 - B6 (O3, information): of the 125 cross-corpus conflicts in `noun_types.yaml` v1, only 13 are type vs type; 112 are
   UNCLEAR in one corpus vs a type in another. The released merge rule (`s56-r1.1`, G1) counts both as conflicts →
   UNCLEAR. Kept as is; a change would need a decision entry and a code change.
+- B8 (D-083, information): Delivery 8 (`review-modern-91ce1bb5ed`, `template-modern-bf11721467`) followed the old E9
+  announcement. It is not received (no stage R; Ori's code never reads these labels) and stays with Efrat as a second
+  copy. The jobs' hashes reach git in `results/s6/RESTRICTED_DATA.json` with the pull request.
 - B7 (O3, information): the historical `--exclude-typed` lists held 727 rows (Hazal 213, Medieval 199, Haskala 315;
   497 distinct lemmas), not the ~110 estimated in `S56_R1.md`; the pre-registered 85% cut was applied unchanged.
